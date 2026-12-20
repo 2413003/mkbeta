@@ -17,6 +17,10 @@ us what to change. Every new service is built in this repo, listed on the MK Bet
 - `config.js`: MK Beta's own settings: where joins and feedback are sent.
 - `<short-name>/`: one folder per service site (`index.html` for the words, `config.js` for dates, prices and sign-ups).
 - `assets/`: the shared design, font and scripts every page uses.
+- `favicon.ico`, `apple-touch-icon.png` and `assets/images/favicon.svg`: MK Beta's icon, the MK mark (nine white dots on
+  #1d1d1f), for browser tabs, bookmarks and phone home screens. Keep the first two at the top level, where browsers and
+  phones look for them, and remake both from the SVG if the mark changes. A service page's icon is the same mark on its
+  accent colour, written into its `index.html`.
 - `_template/`: the starting point for a new site. Not published, because its name starts with an underscore.
 
 ## Add a service
