@@ -1,7 +1,7 @@
-# mk
+# mkbeta
 
 MK Beta and every new MK service site. Plain HTML, CSS and JavaScript. No build step.
-Published by GitHub Pages from `main` at https://2413003.github.io/mk/.
+Published by GitHub Pages from `main` at https://mkbeta.co.uk/.
 
 ## MK Beta
 
@@ -71,4 +71,5 @@ ask nothing with `data-question="off"`. Count the answers by `service` to see wh
 
 ## Keep
 
-Do not add a `.nojekyll` file: it would publish `_template/`.
+- Do not add a `.nojekyll` file: it would publish `_template/`.
+- Do not delete `CNAME`: it holds the domain, mkbeta.co.uk.
