@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Form check</title><script src="config.js"></script><script src="assets/js/mk.js"></script></head><body>
+<button id="a">Same as the live form</button> <button id="b">No visitor email</button> <button id="c">Plain, default referrer</button><pre id="out">Ready</pre>
+<script>
+var M=window.MK,out=document.getElementById('out');
+function go(name,extra,ref){out.textContent=name+': sending';var t=Date.now();var body=Object.assign({service:'MK Beta',kind:'test',message:'Test from Claude, please ignore'},extra);
+var o={method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)};if(ref)o.referrerPolicy=ref;
+fetch('https://formsubmit.co/ajax/'+M.address(),o).then(function(r){return r.text().then(function(x){out.textContent=name+': HTTP '+r.status+' in '+(Date.now()-t)+'ms\n'+x.slice(0,1500)})},function(e){out.textContent=name+': network error in '+(Date.now()-t)+'ms: '+e})}
+document.getElementById('a').onclick=function(){go('A',{email:'test@mkbeta.co.uk',_subject:'MK Beta: test',_template:'table',_captcha:'false'},'origin')};
+document.getElementById('b').onclick=function(){go('B',{_subject:'MK Beta: test',_template:'table',_captcha:'false'},'origin')};
+document.getElementById('c').onclick=function(){go('C',{})};
+</script></body></html>
