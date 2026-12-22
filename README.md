@@ -9,22 +9,24 @@ MK Beta is the public home of every new MK service: residents try a service here
 us what to change. Every new service is built in this repo, listed on the MK Beta page and reached from it
 (Galen, 16 Dec 2026).
 
-## Every service runs itself
+## The bar for a service
 
-A page that only takes names is not a service. A service counts as open when a resident can use it today, from start to
-finish, and nobody at MK has to do anything for them (Galen, 22 Dec 2026: deliver the services, with as close to no
-input from him as possible). So each service here has a page that does the host's job:
+On 22 Dec 2026 Galen turned down three services that were good web pages and nothing more (MK Adventure, MK Backgammon and
+MK Languages). A service belongs here only if all of these are true:
 
-- `adventure/`: `challenges.js` holds the challenges; `go/` runs one step by step in a park. Add a challenge there and it
-  appears on the front page by itself.
-- `backgammon/`: `play/` is a board for two people on one phone (`game.js` is the rules, `board.js` the screen). The dates
-  are MK Chess's Thursday adults' evening, which has no host. `thursdays.ics` is the same dates for a calendar.
-- `languages/`: `table/` runs a conversation for two people; `cards.js` holds the questions in eight languages.
-- `assets/css/run.css` and `assets/js/run.js` are shared by those pages: big type, countdowns, keeping the screen on, and
-  "How was it?", which posts one tap as `kind` `feedback` with no name.
+- Milton Keynes people already spend money or real effort on the problem, with a source.
+- It is the best option they have for that problem, better than what they use now, and you can say why in one line.
+- Someone with an AI tool could not copy it in an afternoon. A page alone always can be. What can't be copied quickly:
+  rooms, hosts and insurance MK Chess already has; what we learn from the people who use it; a hard thing done very well
+  and tested; approvals; a reputation.
+- It gets better each time someone uses it, so they come back.
+- It needs as little from Galen as possible.
 
-To give a new service the same: use a public place or a session MK already runs, let the phone be the host and the kit,
-and publish changes on the page, because nobody is going to email people about them.
+So MK goes deep on one service at a time. That is now MK Math, in its own repo, `2413003/mkmath-site`: it writes each
+student their own GCSE paper from the marks they drop.
+
+`_retired/` holds the three closed services, complete with their tests, and isn't published. Each one's old address says
+it has closed.
 
 ## What is here
 
@@ -39,13 +41,14 @@ and publish changes on the page, because nobody is going to email people about t
   phones look for them, and remake both from the SVG if the mark changes. A service page's icon is the same mark on its
   accent colour, written into its `index.html`.
 - `_tests/`: checks to run before every push. Not published either.
+- `_retired/`: closed services, kept whole. Not published.
 - `_template/`: the starting point for a new site. Not published, because its name starts with an underscore.
 
 ## Add a service
 
 1. Copy `_template/` to `<short-name>/`.
 2. Replace every `REPLACE` in its two files and set its accent colour. No `REPLACE` may remain.
-3. Build the part that runs it (see "Every service runs itself"), so it opens on the day it goes live.
+3. Build the part that runs it (see "The bar for a service"), so it opens on the day it goes live.
 4. Add its tile to the top of the "In beta now" list in `index.html`, marked `Open now`: copy the first tile and
    change its link, its two colours (the `--blue` and `--blue-deep` of the service's own page), its name and its one
    line. Add the service to `sitemap.xml`.
