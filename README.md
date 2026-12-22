@@ -53,17 +53,18 @@ Then change the status on its tile to `Open now`.
 ## Joins and feedback
 
 Every form sends straight from the page to the MK contact address, through FormSubmit (formsubmit.co), which emails each
-one on. It is free and has no account; the address was given one "Activate Form" link to click on 22 December 2026, and
-FormSubmit holds messages until it is clicked. People must never have to email MK to sign up (Galen), so keep
+one on. It is free and has no account. An address is activated once: its first message makes FormSubmit email it an "Activate
+Form" link, and messages are held until that is clicked. People must never have to email MK to sign up (Galen), so keep
 `signupUrl: 'formsubmit'` in every `config.js`, new services included. A changed contact address needs activating again.
 
 Never send a real message when testing: answer `https://formsubmit.co/**` inside the test browser (Playwright's
-`page.route`), or every test lands in Galen's inbox.
+`page.route`), or every test lands in Galen's inbox. FormSubmit also
+limits the cloud browser's shared connection (HTTP 429, "Rate limit exceeded"), so a failure there is not a fault in the form.
 
 Another form service's address can go in `signupUrl` instead. That page's forms then post there, as JSON: `service`, `kind` (`signup`,
 `join`, `feedback` or `question`), `email` and `message`.
 
-If a post fails, or has had no answer after 20 seconds, the form says so and offers two ways to send the same message to
+If a post fails, or has had no answer after 30 seconds, the form says so and offers two ways to send the same message to
 the MK contact address: a link that opens the person's email app with everything filled in, and a copy button. The send
 button comes back too, so they can try again. If they change an answer, the message goes until the next try, so the link
 and the copy button never carry out-of-date answers. So when a form address is down, or a Supabase project has been

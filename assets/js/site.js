@@ -59,7 +59,7 @@
   // When a post fails. The form says so, which a screen reader reads out, and offers the visitor's email app with the
   // same message ready to send, as well as the copy button. A post that has had no answer after WAIT counts as failed,
   // so nobody is left looking at "Sending…".
-  var QUESTION = 'What nearly stopped you?', shown = 0, WAIT = 20000;
+  var QUESTION = 'What nearly stopped you?', shown = 0, WAIT = 30000;
   var viaFS = M.signupUrl === 'formsubmit';
   function post(kind, email, text) {
     var stop = window.AbortController ? new AbortController() : null, timer = stop ? setTimeout(function () { stop.abort(); }, WAIT) : 0;
