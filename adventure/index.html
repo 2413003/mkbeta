@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MK Adventure | An outdoor club for Milton Keynes families</title>
+<meta name="description" content="We’re planning an outdoor club for Milton Keynes children aged 5 to 11, each with a parent or carer. Put your name down and help choose when and where.">
+<link rel="canonical" href="https://mkbeta.co.uk/adventure/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MK Adventure">
+<meta property="og:title" content="MK Adventure | An outdoor club for Milton Keynes families">
+<meta property="og:description" content="We’re planning an outdoor club for Milton Keynes children aged 5 to 11, each with a parent or carer. Put your name down and help choose when and where.">
+<meta property="og:url" content="https://mkbeta.co.uk/adventure/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#ffffff">
+<!-- Accent: one colour per service. Use the same colour in the icon below (%23 is #); its nine dots stay white. -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23b0430c'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='16' cy='16' r='5'/%3E%3Ccircle cx='32' cy='16' r='5'/%3E%3Ccircle cx='48' cy='16' r='5'/%3E%3Ccircle cx='16' cy='32' r='5'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3Ccircle cx='48' cy='32' r='5'/%3E%3Ccircle cx='16' cy='48' r='5'/%3E%3Ccircle cx='32' cy='48' r='5'/%3E%3Ccircle cx='48' cy='48' r='5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/sora.woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/mk.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<!-- blue is the accent, blue-deep its darker shade for hover, wash and square its two pale tints. White text must stay readable on the accent. -->
+<style>:root { --blue: #b0430c; --blue-deep: #863107; --wash: #fdf1ea; --square: #f8dfd0; }
+/* A long name: on phones the quick link in the bar gives way, so the Menu button stays on screen. */
+@media (max-width: 419px) { .mkh-nav { display: none; } }</style>
+<script src="config.js" defer></script>
+<script src="../assets/js/mk.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+<script src="../assets/js/header.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mkh-host"><div class="mkh"><div class="mkh-bar">
+<a class="mkh-brand" href="./"><svg viewBox="0 0 13 13" aria-hidden="true" focusable="false"><rect width="13" height="13" rx="3.4"/></svg><span>MK Adventure</span></a>
+<nav class="mkh-nav" aria-label="Main"><a href="#join" data-sessions>Sessions</a><a class="mkh-md" href="#get">What you get</a><a class="mkh-md" href="#questions">Questions</a></nav>
+<button class="mkh-btn" type="button" aria-expanded="false" aria-controls="mkh-menu" data-mkh-toggle><svg class="mkh-ico mkh-bars" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h16M4 12h16M4 16.5h16"/></svg><svg class="mkh-ico mkh-x" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg><span class="mkh-label">Menu</span></button>
+</div>
+<nav class="mkh-panel" id="mkh-menu" aria-label="Menu" hidden><div class="mkh-panel-in">
+<div class="mkh-group"><p class="mkh-gh" id="mkh-g0">MK Adventure</p><ul aria-labelledby="mkh-g0"><li><a href="#join" data-sessions>Sessions<small>An outdoor challenge for you and your child</small></a></li><li><a href="#get">What you get</a></li><li><a href="#why">Why choose it</a></li><li><a href="#questions">Common questions</a></li></ul></div>
+<div class="mkh-group"><p class="mkh-gh" id="mkh-g1">MK Beta</p><ul aria-labelledby="mkh-g1"><li><a href="../">All beta services<small>New MK services to try first</small></a></li><li><a href="../#feedback" data-feedback>Give feedback<small>Tell us what to change</small></a></li><li><a href="#join" data-contact>Contact</a></li></ul></div>
+</div></nav><div class="mkh-scrim" aria-hidden="true"></div></div></header>
+
+<main id="main">
+<section class="hero squared on-blue"><div class="hero-in">
+<div><a class="tag" href="../"><b>MK Beta</b>New. Help shape it</a>
+<h1>The adventure club you join together.</h1>
+<p class="hero-lede">We’re planning a regular outdoor club for Milton Keynes children aged 5 to 11. Every child brings a parent or carer, and you take on each challenge side by side.</p>
+<div class="btns"><a class="btn light" href="#join" data-sessions data-cta>Join the first session</a><a class="btn ghost" href="#get">What you get</a></div></div>
+<ul class="facts">
+<li><span>Who it is for</span><strong>Children aged 5 to 11, each with a parent or carer</strong></li>
+<li><span>Where</span><strong data-next-where>Outdoors in Milton Keynes. Place being chosen</strong></li>
+<li><span>When</span><strong data-next-when>First dates being planned</strong></li>
+</ul>
+</div></section>
+
+<section class="sec" id="sessions" aria-labelledby="sessions-h" hidden><div class="wrap">
+<h2 id="sessions-h">Upcoming sessions</h2>
+<ol class="rows" id="session-list"></ol>
+</div></section>
+
+<section class="sec" id="get" aria-labelledby="get-h"><div class="wrap split">
+<div><h2 id="get-h">A new challenge every time.</h2>
+<p class="sub">This is how we plan to run it. A leader sets the challenge, and families work it out together.</p></div>
+<article class="card"><h3>Adventure session</h3><p class="price" data-price="session" hidden></p>
+<p>The plan for the first sessions. The details will be on this page before they start.</p>
+<ul class="ticks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13.5l5.5 6.5L21 4.5"/></svg>Build a den, follow a map or track wildlife</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13.5l5.5 6.5L21 4.5"/></svg>A parent or carer with every child</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13.5l5.5 6.5L21 4.5"/></svg>No experience needed, for either of you</li></ul>
+<a class="btn" href="#join" data-sessions data-cta>Join the first session</a></article>
+</div></section>
+
+<!-- Why it is the better option. Every line must be true today and backed by the source named underneath.
+     If nothing can honestly be compared yet, delete this whole section and its two menu links. -->
+<section class="sec" id="why" aria-labelledby="why-h"><div class="wrap">
+<h2 id="why-h">Milton Keynes needs more places like this.</h2>
+<ul class="why">
+<li><strong>Nearly 450 were waiting</strong><span>That’s how many young people were on the waiting list to join Scouts in Milton Keynes in February 2025.</span></li>
+<li><strong>You come too</strong><span>Scouts need more volunteers to open more places. Here, every child brings their own grown-up.</span></li>
+<li><strong>You help shape it</strong><span>Put your name down now and help choose where and when it starts.</span></li>
+</ul>
+<p class="src">Waiting list figure from MKPulse, 26 February 2025 (<a href="https://mkpulse.co.uk/?p=44239">source</a>), checked 22 December 2026.</p>
+</div></section>
+
+<section class="end squared on-blue" aria-label="Get started"><div class="end-in">
+<div class="pitch" data-before-live><h2>Ready for an adventure?</h2><p>Put your name down and we’ll email you as soon as the first session is set. It costs nothing and commits you to nothing.</p></div>
+<div class="pitch" data-when-live hidden><h2>Save your place.</h2><p>Pick a date above, or tell us you’re coming.</p></div>
+<form class="join" id="join" novalidate aria-labelledby="join-h">
+<header><h3 id="join-h">Join the first session</h3><p id="join-p">We’re choosing the first dates now. Tell us what suits you and we’ll email you the details.</p></header>
+<p class="picked" id="picked" hidden></p>
+<label class="field"><span>Your first name <small>The parent or carer</small></span><input type="text" name="name" autocomplete="given-name" data-label="Name" data-required="Add your first name."></label>
+<label class="field" id="join-email" hidden><span>Email address</span><input type="email" name="email" autocomplete="email" data-label="Email"></label>
+<fieldset data-label="Children’s ages"><legend class="legend">How old are your children? <small>Pick any</small></legend><div class="chips"><label class="chip"><input type="checkbox" name="age" value="Under 5"><span>Under 5</span></label><label class="chip"><input type="checkbox" name="age" value="5 to 7"><span>5 to 7</span></label><label class="chip"><input type="checkbox" name="age" value="8 to 11"><span>8 to 11</span></label><label class="chip"><input type="checkbox" name="age" value="12 or over"><span>12 or over</span></label></div></fieldset>
+<fieldset data-label="Best times" data-before-live><legend class="legend">When could you come? <small>Pick any</small></legend><div class="chips"><label class="chip"><input type="checkbox" name="time" value="After school"><span>After school</span></label><label class="chip"><input type="checkbox" name="time" value="Saturdays"><span>Saturdays</span></label><label class="chip"><input type="checkbox" name="time" value="Sundays"><span>Sundays</span></label><label class="chip"><input type="checkbox" name="time" value="School holidays"><span>School holidays</span></label></div></fieldset>
+<fieldset data-label="Best place" data-before-live><legend class="legend">Where is easiest? <small>Pick any</small></legend><div class="chips"><label class="chip"><input type="checkbox" name="place" value="Central MK"><span>Central MK</span></label><label class="chip"><input type="checkbox" name="place" value="Bletchley"><span>Bletchley</span></label><label class="chip"><input type="checkbox" name="place" value="Wolverton"><span>Wolverton</span></label><label class="chip"><input type="checkbox" name="place" value="Anywhere in MK"><span>Anywhere in MK</span></label></div></fieldset>
+<div><p class="err" id="join-err" role="alert" hidden></p><button class="btn" id="join-send">Write my email</button><p class="note" id="join-how">This opens your email app with everything filled in. Just press send.</p></div>
+<div class="after" id="join-after" hidden><p id="join-lead"></p><button type="button" class="btn quiet small" id="join-copy">Copy message</button></div>
+</form>
+</div></section>
+
+<section class="sec" id="questions" aria-labelledby="faq-h"><div class="wrap ask"><h2 id="faq-h">Common questions</h2>
+<div class="faq">
+<details data-before-live><summary>When does it start?</summary><p>We’re choosing the first dates now. Put your name down and we’ll email you as soon as they’re set.</p></details>
+<details data-before-live><summary>What does it cost?</summary><p>The price will be on this page before the first session. Putting your name down costs nothing and commits you to nothing.</p></details>
+<details><summary>Do I have to stay?</summary><p>Yes. Every child needs a parent or carer with them the whole time. You look after your own child and join in.</p></details>
+<details><summary>What if my child is under 5 or over 11?</summary><p>We’re planning it for ages 5 to 11 first. Put your name down with your child’s age, and it helps us decide what to add.</p></details>
+<details><summary>Is it part of the Scouts?</summary><p>No, it’s separate. If you’d like to help Scouts in Milton Keynes open more places, they <a href="https://waitinglist.mkscouts.org/volunteering-opportunities/group-opportunities">list where volunteers are needed</a>.</p></details>
+<details><summary>What does beta mean?</summary><p>MK Adventure is new, so it starts in <a href="../">MK Beta</a>, where new MK services are tried first. Join early, then <a href="../#feedback" data-feedback>tell us what to change</a>.</p></details>
+<details><summary>Who runs it?</summary><p>MK Adventure is one of the MK services for Milton Keynes, alongside MK Chess.</p></details>
+</div></div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+<nav aria-label="Footer"><a href="#join" data-sessions>Sessions</a><a href="#get">What you get</a><a href="#questions">Questions</a><a href="#join" data-contact>Contact</a><a href="../#feedback" data-feedback>Feedback</a><a href="../">MK Beta</a></nav>
+<p>© MK Chess Ltd</p>
+</div></footer>
+</body>
+</html>
