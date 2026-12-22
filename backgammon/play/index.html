@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Backgammon board for two | MK Backgammon</title>
+<meta name="description" content="Lay your phone flat between you and play backgammon face to face. It rolls the dice and shows every move you can make. Free, with nothing to install.">
+<link rel="canonical" href="https://mkbeta.co.uk/backgammon/play/">
+<meta property="og:title" content="Backgammon board for two | MK Backgammon">
+<meta property="og:description" content="Lay your phone flat between you and play backgammon face to face. Free, with nothing to install.">
+<meta property="og:url" content="https://mkbeta.co.uk/backgammon/play/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%238e1b3c'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='16' cy='16' r='5'/%3E%3Ccircle cx='32' cy='16' r='5'/%3E%3Ccircle cx='48' cy='16' r='5'/%3E%3Ccircle cx='16' cy='32' r='5'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3Ccircle cx='48' cy='32' r='5'/%3E%3Ccircle cx='16' cy='48' r='5'/%3E%3Ccircle cx='32' cy='48' r='5'/%3E%3Ccircle cx='48' cy='48' r='5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/sora.woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/mk.css">
+<link rel="stylesheet" href="../../assets/css/run.css">
+<style>:root { --blue: #8e1b3c; --blue-deep: #6a1029; --wash: #fbeef2; --square: #f3dbe3; }
+body.run { height: 100%; height: 100dvh; overflow: hidden; touch-action: manipulation; }
+.r-bar { min-height: 48px; padding-top: 2px; padding-bottom: 2px; }
+.table { flex: 1; min-height: 0; display: flex; flex-direction: column; width: 100%; max-width: 760px; margin: 0 auto; }
+.seat { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; min-height: 78px; padding: 8px 12px; }
+.seat.far { transform: rotate(180deg); }
+.seat .who { flex: 1 1 auto; min-width: 0; }
+.seat .who strong { display: flex; align-items: center; gap: 8px; font: 700 18px/1.2 var(--font); }
+.seat .who strong::before { content: ''; flex: 0 0 16px; height: 16px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); }
+.seat[data-p="b"] .who strong::before { background: var(--ink); }
+.seat .who span { display: block; margin-top: 2px; font-size: 15px; line-height: 1.3; color: var(--mute); }
+.seat .btn { min-height: 48px; padding: 8px 20px; }
+.seat .btn.quiet { padding: 8px 14px; }
+.seat .off { -webkit-appearance: none; appearance: none; min-width: 64px; min-height: 48px; padding: 4px 10px; border: 2px dashed #c7c7cc; border-radius: 14px; background: #fff; font: 600 15px/1.2 var(--font); color: var(--mute); }
+.seat .off.go { border: 3px solid var(--blue); color: var(--blue); cursor: pointer; }
+.dice { display: flex; gap: 6px; }
+.dice svg { width: 40px; height: 40px; }
+.dice .used { opacity: .28; }
+.board { flex: 1; min-height: 0; position: relative; background: var(--wash); }
+.board svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hit { fill: transparent; cursor: default; outline: none; }
+.hit.can { cursor: pointer; }
+.hit:focus-visible { stroke: var(--ink); stroke-width: 3; }
+dialog { width: min(92vw, 440px); max-height: 86vh; padding: 24px; border: 0; border-radius: 24px; color: var(--ink); overflow-y: auto; }
+dialog::backdrop { background: rgba(0, 0, 0, .45); }
+dialog h2 { font-size: 30px; }
+dialog p { margin-top: 10px; }
+dialog ol { display: grid; gap: 12px; margin: 18px 0 22px; padding-left: 1.3em; list-style: decimal; }
+dialog li::marker { font-weight: 700; color: var(--blue); }
+dialog .btn { width: 100%; margin-top: 22px; }
+@media (max-width: 374px) { .seat { gap: 6px; padding: 6px 8px; } .dice svg { width: 34px; height: 34px; } }</style>
+<script src="../config.js" defer></script>
+<script src="../../assets/js/mk.js" defer></script>
+<script src="../../assets/js/run.js" defer></script>
+<script src="game.js" defer></script>
+<script src="board.js" defer></script>
+</head>
+<body class="run">
+<header class="r-bar"><a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>MK Backgammon</a><button type="button" id="help">How to play</button></header>
+<main class="table" id="main">
+<h1 class="sr">Backgammon board for two players</h1>
+<section class="seat far" data-p="b" aria-label="Black"><div class="who"><strong>Black</strong><span></span></div><div class="dice"></div><div class="do btns"></div><button type="button" class="off" disabled></button></section>
+<div class="board" id="board"></div>
+<section class="seat" data-p="w" aria-label="White"><div class="who"><strong>White</strong><span></span></div><div class="dice"></div><div class="do btns"></div><button type="button" class="off" disabled></button></section>
+<p class="sr" id="say" aria-live="polite"></p>
+</main>
+<dialog id="rules" aria-labelledby="rules-h"><h2 id="rules-h">How to play</h2>
+<ol><li>Put the phone flat between you. Each of you uses the buttons on your own side.</li>
+<li>Get all 15 of your checkers round to your home corner, then off the board. First to finish wins.</li>
+<li>Roll, then use each die to move a checker that many points. Doubles count four times. Checkers you can move have a ring round them.</li>
+<li>You can’t land where the other player has two or more checkers.</li>
+<li>Land on a single checker and you hit it. It goes to the bar in the middle, and has to come back on before that player can do anything else.</li>
+<li>Once all your checkers are home, the dice take them off.</li></ol>
+<p>White goes anticlockwise and finishes bottom right. Black goes the other way and finishes top right.</p>
+<form method="dialog"><button class="btn">Got it</button></form></dialog>
+<dialog id="end" aria-labelledby="end-h"><h2 id="end-h"></h2><p id="end-p"></p><div id="end-v"></div><button type="button" class="btn" id="again">Play again</button></dialog>
+</body>
+</html>

@@ -3,6 +3,10 @@ window.MK = {
 
   name: 'MK Backgammon',
 
+  /* The first line of the message when someone asks for another night. */
+  ask: 'I’d like a backgammon night nearer me.',
+  askLive: 'I’d like a backgammon night nearer me.',
+
   /* 1. SESSIONS
      While this is empty, the site says the first sessions are being planned and shows the sign-up form.
      Add one (remove the // marks and change the details) and the site switches to a live list of dates.
@@ -12,12 +16,14 @@ window.MK = {
            last of the month { type: 'lastWeekday', weekday: 5 }                     last Friday
            set dates         { type: 'dates', dates: ['2027-01-09', '2027-01-16'] }
      book: a Stripe payment link. Leave it out and "Join" opens the sign-up form instead. */
+  show: 4,   // how many dates the page lists
   sessions: {
-    // saturday: {
-    //   title: 'Session name', place: 'Venue name', address: 'Street, Milton Keynes MK1 1AA',
-    //   start: '10:00', end: '12:00', rule: { type: 'weekly', weekday: 6, from: '2027-01-09' },
-    //   book: 'https://buy.stripe.com/...'
-    // }
+    // Backgammon tables inside MK Chess's adults' evening, which has no host, so nobody has to staff it.
+    // dropIn: true shows no Join button. When dates change, change thursdays.ics as well.
+    thursday: {
+      title: 'Backgammon and chess', place: 'Lion & Sun Tavern', address: '17 Twizel Close, Stonebridge, MK13 0DX',
+      start: '18:00', end: '20:00', rule: { type: 'weekly', weekday: 4, from: '2027-01-07' }, dropIn: true
+    }
   },
 
   /* One-off cancellations: 'date|session': 'reason shown to visitors' */

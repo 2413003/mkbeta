@@ -3,3 +3,5 @@ The file here is a subset that keeps only the characters the sites need.
 
 Sora (sora.woff2)
   Copyright 2019 The Sora Project Authors (https://github.com/sora-xor/sora-font)
+
+Sora, Polish and Romanian letters (sora-ext.woff2): the same font and licence, used by languages/table/.

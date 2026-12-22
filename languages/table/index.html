@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Language table for two | MK Languages</title>
+<meta name="description" content="Sit down together, choose two languages, and the page gives you things to talk about and swaps the language halfway. Free, with nothing to install.">
+<link rel="canonical" href="https://mkbeta.co.uk/languages/table/">
+<meta property="og:title" content="Language table for two | MK Languages">
+<meta property="og:description" content="Choose two languages, and the page gives you things to talk about and swaps the language halfway. Free.">
+<meta property="og:url" content="https://mkbeta.co.uk/languages/table/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230f766e'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='16' cy='16' r='5'/%3E%3Ccircle cx='32' cy='16' r='5'/%3E%3Ccircle cx='48' cy='16' r='5'/%3E%3Ccircle cx='16' cy='32' r='5'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3Ccircle cx='48' cy='32' r='5'/%3E%3Ccircle cx='16' cy='48' r='5'/%3E%3Ccircle cx='32' cy='48' r='5'/%3E%3Ccircle cx='48' cy='48' r='5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/sora.woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/mk.css">
+<link rel="stylesheet" href="../../assets/css/run.css">
+<style>/* The Polish and Romanian letters that the main font file leaves out. */
+@font-face { font-family: 'Sora'; src: url('../../assets/fonts/sora-ext.woff2') format('woff2'); font-weight: 100 800; font-display: swap; unicode-range: U+0100-024F; }
+:root { --blue: #0f766e; --blue-deep: #0b5a54; --wash: #e7f5f3; --square: #d0ebe7; }
+.set { display: grid; gap: 26px; margin-top: 28px; }
+.now { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-radius: 18px; background: var(--blue); color: #fff; }
+.now.b { background: var(--ink); }
+.now strong { font: 700 24px/1.2 var(--font); letter-spacing: -.02em; }
+.now output { font: 700 24px/1 var(--font); font-variant-numeric: tabular-nums; }
+.say { margin-top: 32px; font: 700 clamp(30px, 8.4vw, 46px)/1.16 var(--font); letter-spacing: -.025em; text-wrap: balance; }
+.also { margin-top: 16px; font-size: 19px; line-height: 1.45; color: var(--mute); }
+.stuck { margin-top: 28px; border-top: 1px solid var(--line); }
+.stuck summary { min-height: 52px; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
+.stuck li { padding: 8px 0; }
+.stuck li b { display: block; font-weight: 600; }
+.stuck li span { color: var(--mute); font-size: 16px; }</style>
+<script src="../config.js" defer></script>
+<script src="cards.js" defer></script>
+<script src="../../assets/js/mk.js" defer></script>
+<script src="../../assets/js/run.js" defer></script>
+<script src="table.js" defer></script>
+</head>
+<body class="run">
+<header class="r-bar"><a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>MK Languages</a><button type="button" id="stop" hidden>Finish</button></header>
+<main class="r-main" id="main"><noscript><p>This page needs JavaScript.</p></noscript></main>
+</body>
+</html>

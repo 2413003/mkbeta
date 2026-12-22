@@ -9,6 +9,23 @@ MK Beta is the public home of every new MK service: residents try a service here
 us what to change. Every new service is built in this repo, listed on the MK Beta page and reached from it
 (Galen, 16 Dec 2026).
 
+## Every service runs itself
+
+A page that only takes names is not a service. A service counts as open when a resident can use it today, from start to
+finish, and nobody at MK has to do anything for them (Galen, 22 Dec 2026: deliver the services, with as close to no
+input from him as possible). So each service here has a page that does the host's job:
+
+- `adventure/`: `challenges.js` holds the challenges; `go/` runs one step by step in a park. Add a challenge there and it
+  appears on the front page by itself.
+- `backgammon/`: `play/` is a board for two people on one phone (`game.js` is the rules, `board.js` the screen). The dates
+  are MK Chess's Thursday adults' evening, which has no host. `thursdays.ics` is the same dates for a calendar.
+- `languages/`: `table/` runs a conversation for two people; `cards.js` holds the questions in eight languages.
+- `assets/css/run.css` and `assets/js/run.js` are shared by those pages: big type, countdowns, keeping the screen on, and
+  "How was it?", which posts one tap as `kind` `feedback` with no name.
+
+To give a new service the same: use a public place or a session MK already runs, let the phone be the host and the kit,
+and publish changes on the page, because nobody is going to email people about them.
+
 ## What is here
 
 - `index.html`: the MK Beta page, the front page of the site (also called the hub page). It lists the services in beta,
@@ -21,17 +38,20 @@ us what to change. Every new service is built in this repo, listed on the MK Bet
   #1d1d1f), for browser tabs, bookmarks and phone home screens. Keep the first two at the top level, where browsers and
   phones look for them, and remake both from the SVG if the mark changes. A service page's icon is the same mark on its
   accent colour, written into its `index.html`.
+- `_tests/`: checks to run before every push. Not published either.
 - `_template/`: the starting point for a new site. Not published, because its name starts with an underscore.
 
 ## Add a service
 
 1. Copy `_template/` to `<short-name>/`.
 2. Replace every `REPLACE` in its two files and set its accent colour. No `REPLACE` may remain.
-3. Add its tile to the top of the "In beta now" list in `index.html`, marked `Starting soon`: copy the first tile and
+3. Build the part that runs it (see "Every service runs itself"), so it opens on the day it goes live.
+4. Add its tile to the top of the "In beta now" list in `index.html`, marked `Open now`: copy the first tile and
    change its link, its two colours (the `--blue` and `--blue-deep` of the service's own page), its name and its one
    line. Add the service to `sitemap.xml`.
 
-A new site only takes sign-ups: it says the first sessions are being planned and shows no price, date or venue.
+A new page shows no date, price or venue that has not been agreed. Its sign-up form is for what comes next, such as a group
+day, and never the only thing on it.
 
 Its page already has the MK Beta tag above the headline, a link back to MK Beta and Feedback links. Keep them. The
 Feedback links find the service by its folder name. On the MK Beta page, the nine dots under the headline and the
@@ -39,8 +59,8 @@ feedback form's "Which service?" choices are read from the tiles, so nothing els
 
 ## A service's status on the MK Beta page
 
-- `<em>Starting soon</em>`: it takes names; no date, place or price is agreed.
-- `<em class="on">Open now</em>`: sessions are set in its `config.js` and people can come.
+- `<em>Starting soon</em>`: people can't use it yet.
+- `<em class="on">Open now</em>`: people can use it from start to finish.
 - Left beta: it has a repeatable sales path with measured results. Remove its tile, add a row for it to the "More from
   MK" list (a row has one colour), and take the MK Beta tag and the "What does beta mean?" question off its page.
 - Paused or stopped: say so on its page and remove its tile.
@@ -48,7 +68,7 @@ feedback form's "Which service?" choices are read from the tiles, so nothing els
 ## Open a service for booking
 
 Edit that service's `config.js`. Add a session and the site switches to a live list of dates. Add a price and it shows.
-Then change the status on its tile to `Open now`.
+`dropIn: true` on a session means just turn up, so it gets no Join button.
 
 ## Joins and feedback
 

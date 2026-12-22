@@ -4,10 +4,10 @@ window.MK = {
   name: 'MK Adventure',
 
   /* The first line of the email a parent sends when they put their name down. */
-  ask: 'I’d like to bring my child to the first session.',
-  askLive: 'I’d like to bring my child to a session.',
+  ask: 'I’d like to join a group day with my child.',
+  askLive: 'I’d like to join a group day with my child.',
 
-  /* 1. SESSIONS
+  /* 1. SESSIONS: group days only. The challenges themselves are in challenges.js and need no dates.
      While this is empty, the site says the first sessions are being planned and shows the sign-up form.
      Add one (remove the // marks and change the details) and the site switches to a live list of dates.
 

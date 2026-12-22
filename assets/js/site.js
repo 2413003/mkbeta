@@ -15,7 +15,7 @@
   if (live && $('session-list')) {
     var list = $('session-list'), month = -1, next = null;
     $('sessions').hidden = false;
-    M.upcoming(8).forEach(function (o) {
+    M.upcoming(M.show || 8).forEach(function (o) {
       if (!next && !o.cancelled) next = o;
       if (o.date.getMonth() !== month) { month = o.date.getMonth(); list.appendChild(el('li', 'month', M.MONTHS[month])); }
       var li = el('li', 'row' + (o.cancelled ? ' is-off' : '')), d = el('span', 'row-date'), main = el('span', 'row-main');
@@ -24,7 +24,7 @@
       main.appendChild(el('span', '', o.cancelled ? 'Cancelled: ' + o.cancelled : o.session.title + ', ' + M.timeRange(o.session)));
       if (o.session.address && !o.cancelled) main.appendChild(el('span', '', o.session.address));
       li.appendChild(d); li.appendChild(main);
-      if (!o.cancelled) {
+      if (!o.cancelled && !o.session.dropIn) {   // dropIn: true in config.js means just turn up, so there is nothing to join
         var a = el('a', 'btn small', o.session.book ? 'Book' : 'Join'); a.setAttribute('aria-label', a.textContent + ' ' + when(o));
         a.href = o.session.book || '#join';
         if (!o.session.book) a.addEventListener('click', function () { picked = when(o); $('picked').textContent = picked; $('picked').hidden = false; });
@@ -39,8 +39,9 @@
       each('[data-next-when]', function (n) { n.textContent = M.longDate(next.date) + ', ' + M.timeRange(next.session); });
       each('[data-next-where]', function (n) { n.textContent = next.session.place; });
     }
-    if ($('join-h')) $('join-h').textContent = 'Join a session';
-    if ($('join-p')) $('join-p').textContent = 'Tell us a little about yourself and we’ll save you a place.';
+    var dropIn = Object.keys(M.sessions).every(function (id) { return M.sessions[id].dropIn; });   // the form then keeps the page's own words
+    if (!dropIn && $('join-h')) $('join-h').textContent = 'Join a session';
+    if (!dropIn && $('join-p')) $('join-p').textContent = 'Tell us a little about yourself and we’ll save you a place.';
   }
 
   // ---------- forms: sign-up, and on the MK Beta page joining and feedback ----------
