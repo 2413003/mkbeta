@@ -20,10 +20,14 @@ MK Languages). A service belongs here only if all of these are true:
   rooms, hosts and insurance MK Chess already has; what we learn from the people who use it; a hard thing done very well
   and tested; approvals; a reputation.
 - It gets better each time someone uses it, so they come back.
-- It needs as little from Galen as possible.
+- Part of it happens in person, in Milton Keynes, and that part is why people choose it. An online competitor with no presence
+  here can't offer it (Galen, 22 Dec 2026: every service must have this).
+- Galen or a host may be part of the delivery. Fit it into evenings MK Chess already runs, at the same place and time, so it takes
+  little extra of their time, and let the site do everything else: booking, preparing, printing, following up.
+- It beats every online and local option its customer has, and the README can say on what: price, results, ease or enjoyment.
 
-So MK goes deep on one service at a time. That is now MK Math, in its own repo, `2413003/mkmath-site`: it writes each
-student their own GCSE paper from the marks they drop.
+So MK goes deep on one service at a time. That is now MK Math, in its own repo, `2413003/mkmath-site`: students
+sit a GCSE paper written for them at MK Chess's hosted evenings, mark it, fix it, and their next one is written from it.
 
 `_retired/` holds the three closed services, complete with their tests, and isn't published. Each one's old address says
 it has closed.
@@ -64,6 +68,7 @@ feedback form's "Which service?" choices are read from the tiles, so nothing els
 
 - `<em>Starting soon</em>`: people can't use it yet.
 - `<em class="on">Open now</em>`: people can use it from start to finish.
+- `<em class="on">Book now</em>`: the same, but on a date they book first.
 - Left beta: it has a repeatable sales path with measured results. Remove its tile, add a row for it to the "More from
   MK" list (a row has one colour), and take the MK Beta tag and the "What does beta mean?" question off its page.
 - Paused or stopped: say so on its page and remove its tile.
