@@ -52,8 +52,15 @@ Then change the status on its tile to `Open now`.
 
 ## Joins and feedback
 
-The two forms on the MK Beta page, like every sign-up form, write an email to the MK contact address for the person to
-send. Set `signupUrl` in a `config.js` and that page's forms post there instead, as JSON: `service`, `kind` (`signup`,
+Every form sends straight from the page to the MK contact address, through FormSubmit (formsubmit.co), which emails each
+one on. It is free and has no account; the address was given one "Activate Form" link to click on 22 December 2026, and
+FormSubmit holds messages until it is clicked. People must never have to email MK to sign up (Galen), so keep
+`signupUrl: 'formsubmit'` in every `config.js`, new services included. A changed contact address needs activating again.
+
+Never send a real message when testing: answer `https://formsubmit.co/**` inside the test browser (Playwright's
+`page.route`), or every test lands in Galen's inbox.
+
+Another form service's address can go in `signupUrl` instead. That page's forms then post there, as JSON: `service`, `kind` (`signup`,
 `join`, `feedback` or `question`), `email` and `message`.
 
 If a post fails, or has had no answer after 20 seconds, the form says so and offers two ways to send the same message to

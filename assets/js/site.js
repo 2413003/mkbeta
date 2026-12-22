@@ -46,6 +46,7 @@
   // ---------- forms: sign-up, and on the MK Beta page joining and feedback ----------
   // Every <form class="join"> works the same way. Each field or fieldset marked data-label becomes one line of a message.
   // The message is posted to signupUrl if config.js sets one; otherwise it opens the visitor's email app, ready to send.
+  // signupUrl: 'formsubmit' sends it to the MK contact address through FormSubmit (formsubmit.co), which emails it on.
   // A form can set its own words: data-ask (the opening line), data-subject, data-send and data-done (the button when it
   // posts directly), data-empty (said when nothing is filled in), data-kind (posted along; "signup" unless set),
   // data-email="optional" (an email address is asked for but not needed) and data-question (below).
@@ -59,10 +60,19 @@
   // same message ready to send, as well as the copy button. A post that has had no answer after WAIT counts as failed,
   // so nobody is left looking at "Sending…".
   var QUESTION = 'What nearly stopped you?', shown = 0, WAIT = 20000;
+  var viaFS = M.signupUrl === 'formsubmit';
   function post(kind, email, text) {
     var stop = window.AbortController ? new AbortController() : null, timer = stop ? setTimeout(function () { stop.abort(); }, WAIT) : 0;
-    return fetch(M.signupUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ service: M.name, kind: kind, email: email, message: text }), signal: stop ? stop.signal : undefined })
-      .then(function (r) { clearTimeout(timer); if (!r.ok) throw new Error(r.status); }, function (x) { clearTimeout(timer); throw x; });
+    var data = { service: M.name, kind: kind, email: email, message: text };
+    if (viaFS) { if (!email) delete data.email; data._subject = M.name + ': new ' + kind; data._template = 'table'; data._captcha = 'false'; }
+    // Every page sends the same referrer, the site's front address, so FormSubmit's one activation covers the whole site.
+    return fetch(viaFS ? 'https://formsubmit.co/ajax/' + M.address() : M.signupUrl, { method: 'POST', referrerPolicy: 'origin', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data), signal: stop ? stop.signal : undefined })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        // FormSubmit can answer 200 and still refuse. Until its activation link is clicked it holds each message, which counts as sent.
+        if (viaFS) return r.json().then(function (j) { if (String(j.success) !== 'true' && !/activation/i.test(j.message || '')) throw new Error(j.message); });
+      })
+      .then(function () { clearTimeout(timer); }, function (x) { clearTimeout(timer); throw x; });
   }
   function answers(form, kind) {
     var own = form.dataset.question;
@@ -82,7 +92,7 @@
     var kind = form.dataset.kind || 'signup', choices = direct ? answers(form, kind) : [], quick = null;
     if (emailBox) emailBox.hidden = !direct;
     send.textContent = direct ? sendWords : 'Write my email';
-    if (how) how.hidden = direct;
+    if (how) { how.hidden = direct && !viaFS; if (viaFS) how.textContent = 'We only use your details for MK services. They reach us through FormSubmit.'; }
     // The question's place, under the button: empty until the sign-up has posted, and read out by a screen reader when it fills.
     if (choices.length) { quick = el('div'); quick.setAttribute('aria-live', 'polite'); send.parentNode.appendChild(quick); }
 

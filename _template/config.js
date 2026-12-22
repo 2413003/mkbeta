@@ -29,9 +29,10 @@ window.MK = {
   prices: { session: '' },
 
   /* 3. SIGN-UPS
-     Blank = the form writes an email to the address below, ready for the person to send.
-     Or paste a form service address (Formspree, a Supabase function...) and it sends directly. */
-  signupUrl: '',
+     'formsubmit' = the form sends straight from the page to the address below, through FormSubmit (formsubmit.co).
+     Or paste another form service address and it posts there.
+     Blank = the form writes an email for the person to send themselves. */
+  signupUrl: 'formsubmit',
 
   /* Contact address, scrambled the same way as on mkchess.co.uk and mkmath.co.uk so spam bots can't read it. */
   mail: '6456505557545457240611070f0d0a030c05094a05074a110f'
