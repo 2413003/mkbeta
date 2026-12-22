@@ -14,6 +14,9 @@ us what to change. Every new service is built in this repo, listed on the MK Bet
 On 22 Dec 2026 Galen turned down three services that were good web pages and nothing more (MK Adventure, MK Backgammon and
 MK Languages). A service belongs here only if all of these are true:
 
+- It starts from the customer. You can say what they see as their biggest problem and what they truly want, in their own words, and
+  the evidence says this is it, detail by detail: the "Customers" tab of the MK Engine doc says how each one is judged (Galen,
+  22 Dec 2026).
 - Milton Keynes people already spend money or real effort on the problem, with a source.
 - It is the best option they have for that problem, better than what they use now, and you can say why in one line.
 - Someone with an AI tool could not copy it in an afternoon. A page alone always can be. What can't be copied quickly:
