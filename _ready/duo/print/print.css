@@ -1,0 +1,40 @@
+:root { --blue: #0b7a6b; --blue-deep: #075b50; --wash: #e6f5f2; }
+.screen { padding-top: 48px; padding-bottom: 72px; }
+.screen form { margin-top: 32px; display: grid; gap: 24px; }
+.screen input, .screen select { width: 100%; min-height: 50px; padding: 10px 14px; border: 1px solid #c7c7cc; border-radius: 12px; background: #fff; }
+.date { max-width: 260px; }
+#pairs { display: grid; gap: 16px; }
+.pair { display: grid; grid-template-columns: 1fr 84px; gap: 12px; padding: 20px; border-radius: 20px; background: var(--panel); }
+.pair .wide { grid-column: 1 / -1; }
+@media (min-width: 900px) { .pair { grid-template-columns: 1.4fr 84px 1.4fr 84px 1.6fr; } .pair .wide { grid-column: auto; } }
+
+/* ---------- The sheets, A4 ---------- */
+#sheets { display: none; }
+@page { size: A4; margin: 0; }
+@media print { .screen { display: none; } #sheets { display: block; } body { font-size: 12pt; } }
+body.look .screen { display: none; } body.look #sheets { display: block; }
+.a4 { position: relative; width: 210mm; height: 296.5mm; padding: 13mm 14mm; overflow: hidden; break-after: page; font: 400 13pt/1.45 var(--font); color: #000; background: #fff; }
+.a4:last-child { break-after: auto; }
+.a4 h1 { font-size: 27pt; } .a4 h2 { font-size: 16pt; margin: 0 0 2mm; letter-spacing: -.01em; }
+.a4 .lead { margin-top: 2mm; font-size: 13pt; }
+.shape { display: inline-block; width: .74em; height: .74em; margin-right: .3em; background: #000; vertical-align: -.02em; }
+.shape.a { border-radius: 50%; } .shape.b { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.part { margin-top: 9mm; }
+.own p { font-size: 14pt; margin-bottom: 2mm; } .own h2 { font-size: 18pt; }
+.calls { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2mm 8mm; font-size: 16pt; }
+.calls li { display: flex; gap: 4mm; border-bottom: .3mm solid #ccc; padding: .6mm 0; } .calls b { width: 22mm; font-weight: 600; } .calls span { letter-spacing: .06em; font-weight: 700; }
+.clues { display: grid; gap: 2.8mm; font-size: 16pt; } .clues li { display: flex; gap: 3mm; align-items: baseline; } .clues li::before { content: ''; flex: none; width: 4mm; height: 4mm; border: .4mm solid #000; border-radius: 1mm; transform: translateY(.5mm); }
+.key { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2.4mm; } .key li { border: .4mm solid #000; border-radius: 2mm; text-align: center; padding: 1mm 0 1.4mm; line-height: 1.15; } .key small { display: block; font-size: 14pt; } .key b { font-size: 22pt; }
+.two { display: grid; grid-template-columns: 98mm 1fr; gap: 8mm; margin-top: 7mm; }
+.grid { border-collapse: collapse; } .grid th { width: 8.8mm; height: 8.8mm; font: 600 11pt var(--font); padding: 0; } .grid td { width: 8.8mm; height: 8.8mm; border: .25mm solid #888; padding: 0; }
+.line { display: flex; align-items: flex-end; gap: 2mm; margin-top: 4mm; font-weight: 600; } .line::after { content: ''; flex: 1; border-bottom: .4mm solid #000; }
+.place { width: 100%; border-collapse: collapse; table-layout: fixed; } .place td { height: 21mm; border: .4mm solid #000; text-align: center; vertical-align: top; font-size: 20pt; line-height: 1.1; } .place .star { background: #e9e9ee; }
+.things { display: flex; flex-wrap: wrap; gap: 1.2mm 4mm; margin-top: 3.5mm; font-size: 11.5pt; } .things li { white-space: nowrap; }
+.codes { display: grid; gap: 6mm; margin-top: 3mm; } .codes li > b { display: block; font-size: 12.5pt; margin-bottom: .5mm; }
+.words { display: flex; flex-wrap: wrap; gap: 2mm 5mm; } .word { display: flex; gap: .9mm; } .word i { width: 7.2mm; font: 500 11.5pt/1 var(--font); text-align: center; } .word i::before { content: ''; display: block; height: 9mm; border-bottom: .4mm solid #000; margin-bottom: 1mm; }
+.end { position: absolute; left: 14mm; right: 14mm; bottom: 12mm; font-weight: 600; font-size: 14pt; }
+.cut { height: 135mm; } .cut + .cut { border-top: .4mm dashed #000; padding-top: 11mm; margin-top: 0; }
+.cut .row { display: grid; grid-template-columns: 84mm 1fr; gap: 9mm; margin-top: 5mm; } .cut .grid th, .cut .grid td { width: 7.4mm; height: 7.4mm; } .cut .calls { grid-template-columns: 1fr; font-size: 12.5pt; gap: 0; }
+.slip { font-size: 15pt; } .slip h1 { font-size: 24pt; } .tick { display: flex; gap: 14mm; margin: 9mm 0; font-weight: 600; } .tick span::before { content: ''; display: inline-block; width: 6mm; height: 6mm; margin-right: 3mm; border: .5mm solid #000; border-radius: 1mm; vertical-align: -1mm; }
+.host table { width: 100%; border-collapse: collapse; margin-top: 3mm; font-size: 11.5pt; } .host table th, .host table td { text-align: left; vertical-align: top; padding: 1.8mm 3mm 1.8mm 0; border-bottom: .3mm solid #aaa; } .host .when td:first-child { white-space: nowrap; font-weight: 600; width: 26mm; }
+@media screen { body.look { background: #ddd; } body.look .a4 { margin: 8mm auto; } }
