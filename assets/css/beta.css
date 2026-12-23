@@ -74,7 +74,6 @@
 /* The empty slot: what comes next is open. */
 .b-next { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 12px; margin-top: 12px; padding: 26px 22px; border: 2px dashed #c7c7cc; border-radius: 28px; text-align: center; text-decoration: none; transition: border-color .2s; }
 .b-next strong { font: 700 clamp(20px, 2.4vw, 26px)/1.2 var(--font); letter-spacing: -.02em; }
-.b-next span { color: var(--mute); }
 .b-next:hover { border-color: var(--ink); }
 
 /* ---------- How it works: three steps in order, set in type ---------- */
