@@ -39,7 +39,7 @@ it has closed.
 
 - `index.html`: the MK Beta page, the front page of the site (also called the hub page). It lists the services in beta,
   takes people who want to join MK Beta, and takes feedback. It is laid out like a product landing page (Galen,
-  16 Dec 2026: "like an Apple or Google landing page", in Sora); its own styles are in `assets/css/beta.css`.
+  16 Dec 2026: "like an Apple or Google landing page", in Sora). Titles have no full stop. Its own styles are in `assets/css/beta.css`.
 - `config.js`: MK Beta's own settings: where joins and feedback are sent.
 - `<short-name>/`: one folder per service site (`index.html` for the words, `config.js` for dates, prices and sign-ups).
 - `assets/`: the shared design, font and scripts every page uses.
