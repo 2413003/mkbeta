@@ -103,11 +103,10 @@
 /* ---------- More from MK: the services that are not in beta ---------- */
 .apps { max-width: 760px; margin: clamp(28px, 4vw, 52px) auto 0; border-top: 1px solid var(--line); }
 .app { display: grid; grid-template-columns: 52px minmax(0, 1fr) 20px; align-items: center; column-gap: 16px; min-height: 92px; padding: 18px 4px; border-bottom: 1px solid var(--line); text-decoration: none; }
-.app i { grid-row: 1 / span 2; width: 52px; height: 52px; border-radius: 15px; background: var(--c, var(--idle)); }
-.app strong { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; align-self: end; font: 700 clamp(19px, 2.2vw, 22px)/1.2 var(--font); letter-spacing: -.015em; }
+.app i { width: 52px; height: 52px; border-radius: 15px; background: var(--c, var(--idle)); }
+.app strong { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font: 700 clamp(19px, 2.2vw, 22px)/1.2 var(--font); letter-spacing: -.015em; }
 .app em { padding: 4px 10px; border-radius: 999px; background: var(--mist); font: 600 13px/1.2 var(--font); font-style: normal; letter-spacing: 0; }
-.app span { grid-column: 2; align-self: start; margin-top: 2px; font-size: 16px; line-height: 1.4; color: var(--mute); }
-.app svg { grid-column: 3; grid-row: 1 / span 2; width: 20px; height: 20px; fill: none; stroke: #a1a1a6; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: stroke .15s; }
+.app svg { width: 20px; height: 20px; fill: none; stroke: #a1a1a6; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: stroke .15s; }
 .app:hover svg { stroke: var(--ink); }
 
 /* ---------- Questions and footer ---------- */
