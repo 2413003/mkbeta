@@ -6,6 +6,7 @@ From the top of the repo:
     python3 -I -m http.server 8765 --directory . &
     export NO_PROXY=127.0.0.1,localhost NODE_PATH=/opt/npm-tools/node_modules
     node _tests/pages.js    # every page at 320, 390 and 1280px: script errors, sideways scrolling, dead links
+    node _tests/forms.js    # MK Beta's two forms: sending, mistakes, a failed post, feedback about one service
     node _tests/duo.js      # MK Duo (in _ready/): writes and solves 488 missions, then prints an evening and plays it from the paper
 
 Each prints "clean", or lists what is wrong. Pictures go to /tmp/mkbeta-shots. When a service is added here,

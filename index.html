@@ -42,7 +42,7 @@
 <div class="b-cta"><a class="btn" href="#join">Join MK Beta</a><a class="b-more" href="#services">See what’s new<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a></div>
 <!-- The MK mark, large. beta.js lights one dot for each service on this page, in the service's colour. Nothing to edit here. -->
 <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<p class="b-cap">Every colour is an MK service. <a href="#join">Help choose the next</a>.</p>
+<p class="b-cap">Every colour is an MK service. <a href="#feedback">Help choose the next</a>.</p>
 </div></section>
 
 <section class="b-sec b-mist" id="services" aria-labelledby="services-h"><div class="wrap">
@@ -52,12 +52,11 @@
      its two colours (c is the service's accent, c2 its darker shade: the --blue and --blue-deep of its own page), its name
      and its one line, a plain fact taken from the service's own page. White text must stay readable on both colours.
      The status is <em class="on">Open now</em> once people can use the service from start to finish, <em class="on">Book now</em> if they book a date first, and <em>Starting soon</em> until then.
-     The dots at the top of the page and the feedback form's "Which service?" choices are read from these tiles, so there
-     is nothing else to update. A service that has left beta moves to "More from MK" below; a paused or stopped one is removed. -->
+     The dots at the top of the page are read from these tiles, so there is nothing else to update. A service that has left beta moves to "More from MK" below; a paused or stopped one is removed. -->
 <div class="tiles">
 <a class="svc" href="https://2413003.github.io/mkmath-site/" style="--c:#2348f0;--c2:#1a36c4"><em class="on">Book now</em><strong>MK Math</strong><span>GCSE maths papers, in person. Sit one, mark it, fix what you dropped. Free until 31 January.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8.5 7H17v8.5"/></svg></a>
 </div>
-<a class="b-next" href="#join"><strong>What should we start next?</strong></a>
+<a class="b-next" href="#feedback"><strong>What should we start next?</strong></a>
 </div></section>
 
 <section class="b-sec" id="how" aria-labelledby="how-h"><div class="wrap">
@@ -71,27 +70,21 @@
 
 <section class="b-sec b-black" id="join" aria-labelledby="join-h"><div class="wrap">
 <div class="b-head"><h2 id="join-h">Try a new thing</h2>
-<p>Join MK Beta and we’ll email you when a new service is ready to try. It costs nothing and commits you to nothing.</p></div>
-<form class="join" novalidate aria-labelledby="join-h" data-kind="join">
-<label class="field"><span>Your first name</span><input type="text" name="name" autocomplete="given-name" data-label="Name" data-required="Add your first name."></label>
-<label class="field" hidden><span>Email address</span><input type="email" name="email" autocomplete="email" data-label="Email"></label>
-<fieldset data-label="Would like to try"><legend class="legend">What would you like to try? <small>Pick any</small></legend><div class="chips"><label class="chip"><input type="checkbox" name="try" value="Games and social nights"><span>Games and social nights</span></label><label class="chip"><input type="checkbox" name="try" value="Learning"><span>Learning</span></label><label class="chip"><input type="checkbox" name="try" value="Food"><span>Food</span></label><label class="chip"><input type="checkbox" name="try" value="Fitness and outdoors"><span>Fitness and outdoors</span></label><label class="chip"><input type="checkbox" name="try" value="Everyday help"><span>Everyday help</span></label><label class="chip"><input type="checkbox" name="try" value="Anything new"><span>Anything new</span></label></div></fieldset>
-<label class="field"><span>What should we start next? <small>Optional</small></span><input type="text" name="idea" data-label="Idea"></label>
-<div><p class="err" role="alert" hidden></p><button class="btn">Write my email</button><p class="note">This opens your email app with everything filled in. Just press send.</p></div>
+<p>We’ll email you when something new is ready.</p></div>
+<form class="join one" novalidate aria-labelledby="join-h" data-kind="join" data-send="Join" data-question="off">
+<div class="one-box"><input type="email" name="email" autocomplete="email" enterkeyhint="go" placeholder="Email address" aria-label="Email address" data-label="Email" data-required="Add your email address."><button class="btn">Join</button></div>
+<p class="err" role="alert" hidden></p>
+<p class="done" tabindex="-1" hidden>You’re in.</p>
 <div class="after" hidden><p></p><button type="button" class="btn quiet small">Copy message</button></div>
 </form>
 </div></section>
 
 <section class="b-sec b-mist" id="feedback" aria-labelledby="feedback-h"><div class="wrap">
-<div class="b-head"><h2 id="feedback-h">Tell us what you think.</h2>
-<p>Tried a beta service, or have a view on one? It takes a minute, and it’s how each service gets better.</p></div>
-<form class="join" novalidate aria-labelledby="feedback-h" data-kind="feedback" data-ask="Here’s my feedback." data-subject="MK Beta feedback" data-send="Send feedback" data-done="Thank you" data-email="optional" data-empty="Pick an answer or write a few words first.">
-<fieldset data-label="About"><legend class="legend">Which service? <small>Pick one</small></legend><div class="chips" id="about"></div></fieldset>
-<fieldset data-label="Verdict"><legend class="legend">What do you think of it? <small>Pick one</small></legend><div class="chips"><label class="chip"><input type="radio" name="verdict" value="Love it"><span>Love it</span></label><label class="chip"><input type="radio" name="verdict" value="It’s OK"><span>It’s OK</span></label><label class="chip"><input type="radio" name="verdict" value="Not for me"><span>Not for me</span></label></div></fieldset>
-<label class="field"><span>What would make it better?</span><textarea name="change" rows="4" data-label="Would change"></textarea></label>
-<label class="field"><span>Your first name <small>Optional</small></span><input type="text" name="name" autocomplete="given-name" data-label="Name"></label>
-<label class="field" hidden><span>Email address <small>Optional, if you’d like a reply</small></span><input type="email" name="email" autocomplete="email" data-label="Email"></label>
-<div><p class="err" role="alert" hidden></p><button class="btn">Write my email</button><p class="note">This opens your email app with everything filled in. Just press send.</p></div>
+<div class="b-head"><h2 id="feedback-h">Tell us what you think.</h2></div>
+<form class="join one" novalidate aria-labelledby="feedback-h" data-kind="feedback" data-ask="Here’s my feedback." data-subject="MK Beta feedback" data-send="Send">
+<div class="one-box is-tall"><textarea name="feedback" rows="3" placeholder="Your idea or feedback" aria-label="Your idea or feedback" data-label="Feedback" data-required="Write a few words first."></textarea><button class="btn">Send</button></div>
+<p class="err" role="alert" hidden></p>
+<p class="done" tabindex="-1" hidden>Thank you.</p>
 <div class="after" hidden><p></p><button type="button" class="btn quiet small">Copy message</button></div>
 </form>
 </div></section>
@@ -114,7 +107,7 @@
 <details><summary>What does “Starting soon” mean?</summary><p>You can’t use it yet. Put your name down on its page and we’ll email you when it opens.</p></details>
 <details><summary>What happens to a service after beta?</summary><p>One that people use and like leaves beta and opens to everyone as a full MK service. One that doesn’t is changed or stopped.</p></details>
 <details><summary>Who can join?</summary><p>Adults in and around Milton Keynes. Where a service is for children, a parent or carer joins for them.</p></details>
-<details><summary>How do I leave?</summary><p><a href="#join" data-contact>Email us</a> and we’ll take you off the list.</p></details>
+<details><summary>What happens to my email address?</summary><p>We only use it to tell you about MK services. It reaches us through FormSubmit. To leave, <a href="#join" data-contact>email us</a>.</p></details>
 </div>
 </div></section>
 </main>

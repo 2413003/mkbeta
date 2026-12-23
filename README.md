@@ -69,8 +69,8 @@ A new page shows no date, price or venue that has not been agreed. Its sign-up f
 day, and never the only thing on it.
 
 Its page already has the MK Beta tag above the headline, a link back to MK Beta and Feedback links. Keep them. The
-Feedback links find the service by its folder name. On the MK Beta page, the nine dots under the headline and the
-feedback form's "Which service?" choices are read from the tiles, so nothing else there needs editing.
+Feedback links find the service by its folder name. On the MK Beta page, the nine dots under the headline are read
+from the tiles, so nothing else there needs editing.
 
 ## A service's status on the MK Beta page
 
@@ -87,6 +87,11 @@ Edit that service's `config.js`. Add a session and the site switches to a live l
 `dropIn: true` on a session means just turn up, so it gets no Join button.
 
 ## Joins and feedback
+
+Forms ask for the least that works, as Apple's and Google's do (Galen, 23 Dec 2026: the long ones were overwhelming).
+MK Beta's two forms are one box and one button each: an email address to join, a few words for feedback. No name, no
+choices to tick, no small print around the box; what happens to an email address is in the page's questions. Add a field
+only if the service can't be delivered without the answer, and never for our own research.
 
 Every form sends straight from the page to the MK contact address, through FormSubmit (formsubmit.co), which emails each
 one on. It is free and has no account. An address is activated once: its first message makes FormSubmit email it an "Activate
@@ -108,13 +113,13 @@ paused, the person still has a way to send their sign-up.
 
 ## The question after a sign-up
 
-Once a sign-up or a join has posted, the form asks one thing: "What nearly stopped you?" One tap posts the answer to the
+Once a sign-up on a service's page has posted, the form asks one thing: "What nearly stopped you?" One tap posts the answer to the
 same `signupUrl` as `kind` `question`: `message` holds the question and the answer, and `email` is empty, so it carries
 no name and no email address. Nothing can be posted while `signupUrl` is blank, so the question does not show until it
 is set. It does not follow the feedback form.
 
 The answers offered are in `assets/js/site.js`: one set for a service with no dates yet, one for a service with sessions
-in its `config.js`, and one for joining MK Beta. A form can set its own with `data-question="First|Second|Third"`, or
+in its `config.js`. The form for joining MK Beta asks nothing more. A form can set its own with `data-question="First|Second|Third"`, or
 ask nothing with `data-question="off"`. Count the answers by `service` to see what holds people back.
 
 ## Keep

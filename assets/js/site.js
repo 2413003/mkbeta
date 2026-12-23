@@ -52,6 +52,8 @@
   // posts directly), data-empty (said when nothing is filled in), data-kind (posted along; "signup" unless set),
   // data-email="optional" (an email address is asked for but not needed) and data-question (below).
   //
+  // A one-box form (class "one", as on the MK Beta page) has its own .done line, which takes the box's place once it has sent.
+  //
   // One question after a sign-up. Once a sign-up or a join has posted, the form asks what nearly stopped the person.
   // One tap posts the answer to signupUrl as kind "question", with no name and no email. It needs somewhere to post, so
   // it never shows while signupUrl is blank, and it does not follow the feedback form. A form can set its own answers
@@ -80,7 +82,6 @@
     if (own === 'off') return [];
     if (own) return own.split('|').map(function (s) { return s.trim(); }).filter(Boolean);
     if (kind === 'feedback') return [];
-    if (kind === 'join') return ['Nothing', 'Not sure what I’d get', 'Nothing I want to try yet', 'Giving my email', 'Something else'];
     return live ? ['Nothing', 'The day or time', 'The place', 'The price', 'Not sure it’s for me', 'Something else']
       : ['Nothing', 'No date or price yet', 'Not sure it’s for me', 'Giving my email', 'Something else'];
   }
@@ -88,7 +89,7 @@
   each('form.join', function (form) {
     var q = function (sel) { return form.querySelector(sel); };
     var out = q('.after'), send = q('button:not([type="button"])'), err = q('.err'), how = q('.note'), direct = !!M.signupUrl;
-    var emailIn = q('input[type="email"]'), emailBox = emailIn ? emailIn.closest('.field') : null;
+    var nameIn = q('input[name="name"]'), done = q('.done'), emailIn = q('input[type="email"]'), emailBox = emailIn ? emailIn.closest('.field') : null;
     var main = form.id === 'join', sendWords = form.dataset.send || 'Put my name down';
     var kind = form.dataset.kind || 'signup', choices = direct ? answers(form, kind) : [], quick = null;
     if (emailBox) emailBox.hidden = !direct;
@@ -118,15 +119,15 @@
       var first = q('[data-required]'), email = emailIn ? emailIn.value.trim() : '', need = null;
       if (first && !first.value.trim()) need = [first.dataset.required, first];
       else if (!rows().length) need = [form.dataset.empty || 'Fill in an answer first.', q('input, textarea')];
-      else if (direct && emailIn && (email || form.dataset.email !== 'optional') && !/^\S+@\S+\.\S+$/.test(email)) need = ['Add an email address so we can reply.', emailIn];
+      else if (direct && emailIn && (email || form.dataset.email !== 'optional') && !/^\S+@\S+\.\S+$/.test(email)) need = ['Check your email address.', emailIn];
       err.hidden = !need;
       if (need) { err.textContent = need[0]; need[1].focus(); return; }
-      var text = message(), who = first ? first.value.trim() : '';
+      var text = message(), who = nameIn ? nameIn.value.trim() : '';
       // The email link is put together only where it is used: half an emoji in an answer cannot go into a link, and that must not stop a post.
       var mailto = function () { return 'mailto:' + M.address() + '?subject=' + encodeURIComponent((form.dataset.subject || M.name) + (who ? ': ' + who : '')) + '&body=' + encodeURIComponent(text); };
       if (direct) {
         send.disabled = true; send.textContent = 'Sending…'; out.hidden = true;
-        post(kind, email, text).then(function () { form.reset(); send.textContent = form.dataset.done || 'You’re on the list'; question(); },
+        post(kind, email, text).then(function () { form.reset(); send.textContent = form.dataset.done || 'You’re on the list'; if (done) { q('.one-box').hidden = true; done.hidden = false; done.focus({ preventScroll: true }); } question(); },
           function () {
             var mail = ''; try { mail = mailto(); } catch (x) { /* no link then: the copy button still carries the message */ }
             send.disabled = false; send.textContent = sendWords;

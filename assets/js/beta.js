@@ -1,4 +1,4 @@
-/* MK Beta page only. Both jobs read the page's own lists, so a service added there appears here by itself. */
+/* MK Beta page only. Both jobs read the page's own list of services, so a service added there is picked up by itself. */
 (function () {
   'use strict';
   var all = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
@@ -15,24 +15,17 @@
     dots[i].classList.add('on');
   });
 
-  // ---------- the feedback form asks which service the feedback is about ----------
-  // The choices are the services in the "In beta now" list. A Feedback link on a service's page arrives as
-  // ?about=<its folder name>, and that service is picked.
-  var box = document.getElementById('about');
-  if (!box) return;
-  var want = (/[?&]about=([\w-]+)/.exec(location.search) || [])[1] || '';
-  function chip(name, on) {
-    var label = document.createElement('label'), input = document.createElement('input'), span = document.createElement('span');
-    label.className = 'chip';
-    input.type = 'radio'; input.name = 'about'; input.value = name; input.checked = on;
-    span.textContent = name;
-    label.appendChild(input); label.appendChild(span);
-    box.appendChild(label);
-  }
+  // ---------- feedback about one service ----------
+  // A Feedback link on a service's page arrives as ?about=<its folder name>. The box then asks about that service,
+  // and its name is sent with the answer, so nobody has to pick it from a list.
+  var want = (/[?&]about=([\w-]+)/.exec(location.search) || [])[1], box = document.querySelector('#feedback textarea');
+  if (!want || !box) return;
   all('#services .svc').forEach(function (a) {
-    var name = a.querySelector('strong').cloneNode(true), status = name.querySelector('em');
-    if (status) status.remove();
-    chip(name.textContent.trim(), !!want && a.getAttribute('href').replace(/\/$/, '').split('/').pop() === want);
+    if (a.getAttribute('href').replace(/\/$/, '').split('/').pop() !== want) return;
+    var name = a.querySelector('strong').textContent.trim(), about = document.createElement('input');
+    about.type = 'hidden'; about.name = 'about'; about.value = name; about.dataset.label = 'About';
+    box.form.insertBefore(about, box.form.firstChild);
+    box.placeholder = 'What would make ' + name + ' better?';
+    box.setAttribute('aria-label', box.placeholder);
   });
-  chip('MK Beta itself', false);
 })();

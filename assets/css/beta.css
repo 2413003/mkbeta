@@ -1,7 +1,7 @@
 /* MK Beta page only: the landing page, set out like a product page.
    One idea carries it: the nine-dot MK mark under the headline, where every colour is a service.
    The rest of the page stays black, white and grey, so the services bring the colour.
-   Type, buttons, fields, the header and the footer come from mk.css; the form card comes from site.css. */
+   Type, buttons, fields, the header and the footer come from mk.css; site.css has what the forms share with the service pages. */
 :root { --blue: #1d1d1f; --blue-deep: #000; --wash: #f0f0f3; --square: #e3e3e8; --mist: #f5f5f7; --idle: #e8e8ed; }
 
 /* ---------- Header: the name, the page's sections on wide screens, and one thing to do ---------- */
@@ -83,9 +83,22 @@
 .b-steps strong { font: 700 clamp(28px, 4.6vw, 54px)/1.03 var(--font); letter-spacing: -.045em; }
 .b-steps span { grid-column: 2; margin-top: clamp(8px, 1vw, 14px); max-width: 32em; font-size: clamp(17px, 1.8vw, 20px); line-height: 1.45; color: var(--mute); text-wrap: pretty; }
 
-/* ---------- The two forms: joining (on black) and feedback (on mist) ---------- */
-.beta .join { max-width: 640px; margin: clamp(36px, 5vw, 64px) auto 0; padding: clamp(22px, 4vw, 40px); border-radius: 28px; text-align: left; }
-.beta .join .btn { width: 100%; min-height: 54px; }
+/* ---------- The two forms: one box and one button each. Joining is on black, feedback on mist. ---------- */
+.beta .one { display: block; max-width: 480px; margin: clamp(28px, 4vw, 48px) auto 0; padding: 0; border-radius: 0; background: none; color: inherit; }
+.one-box { display: flex; gap: 8px; padding: 6px; border-radius: 32px; background: #fff; color: var(--ink); }
+.one-box:focus-within { box-shadow: 0 0 0 3px #a1a1a6; }
+.one-box input, .one-box textarea { -webkit-appearance: none; appearance: none; flex: 1 1 auto; width: 100%; min-width: 0; margin: 0; padding: 0 0 0 18px; border: 0; background: none; font: 400 17px/1.45 var(--font); }
+.one-box input:focus-visible, .one-box textarea:focus-visible { outline: 0; }      /* the whole box shows the focus instead */
+.one-box ::placeholder { color: var(--mute); opacity: 1; }
+.beta .one-box .btn { flex: none; width: auto; min-height: 52px; padding: 12px 26px; }
+.one-box.is-tall { flex-direction: column; border-radius: 28px; }
+.one-box textarea { display: block; padding: 14px 16px 0; resize: none; }
+.one-box.is-tall .btn { align-self: flex-end; }
+.one .err { margin: 14px 0 0; text-align: center; }
+.b-black .one .err { color: #ff8a80; }
+.one .done { font: 700 clamp(24px, 3vw, 30px)/1.2 var(--font); letter-spacing: -.02em; text-align: center; outline: 0; }
+.one .after { margin-top: 16px; background: #fff; color: var(--ink); }
+.b-black .one .btn:focus-visible { outline-color: #a1a1a6; }
 
 /* ---------- More from MK: the services that are not in beta ---------- */
 .apps { max-width: 760px; margin: clamp(28px, 4vw, 52px) auto 0; border-top: 1px solid var(--line); }
