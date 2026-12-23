@@ -24,48 +24,32 @@
 <script src="config.js" defer></script>
 <script src="assets/js/mk.js" defer></script>
 <script src="assets/js/site.js" defer></script>
-<script src="assets/js/beta.js" defer></script>
 <script src="assets/js/header.js" defer></script>
 </head>
 <body class="beta">
 <a class="skip" href="#main">Skip to content</a>
 <header class="mkh-host"><div class="mkh"><div class="mkh-bar">
 <a class="mkh-brand" href="./"><svg viewBox="0 0 13 13" aria-hidden="true" focusable="false"><circle cx="1.6" cy="1.6" r="1.6"/><circle cx="6.5" cy="1.6" r="1.6"/><circle cx="11.4" cy="1.6" r="1.6"/><circle cx="1.6" cy="6.5" r="1.6"/><circle cx="6.5" cy="6.5" r="1.6"/><circle cx="11.4" cy="6.5" r="1.6"/><circle cx="1.6" cy="11.4" r="1.6"/><circle cx="6.5" cy="11.4" r="1.6"/><circle cx="11.4" cy="11.4" r="1.6"/></svg><span>MK Beta</span></a>
-<nav class="mkh-nav" aria-label="Main"><a href="#services">Services</a><a href="#how">How it works</a><a href="#feedback">Feedback</a><a href="#questions">Questions</a></nav>
-<a class="mkh-join" href="#join">Join</a>
 </div></div></header>
 
 <main id="main">
-<section class="b-hero"><div class="wrap">
+<!-- The page has one job: get someone to try a service. So it is what they can try now, then an email box for anyone
+     who didn't find something. Nothing else goes on it. -->
+<section class="b-try"><div class="wrap">
 <h1>Try new things</h1>
-<p class="b-lede">MK Beta is where new local services for Milton Keynes start. Join early, try them before everyone else and tell us what to change.</p>
-<div class="b-cta"><a class="btn" href="#join">Join MK Beta</a><a class="b-more" href="#services">See what’s new<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a></div>
-<!-- The MK mark, large. beta.js lights one dot for each service on this page, in the service's colour. Nothing to edit here. -->
-<div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<p class="b-cap">Every colour is an MK service. <a href="#feedback">Help choose the next</a>.</p>
-</div></section>
-
-<section class="b-sec b-mist" id="services" aria-labelledby="services-h"><div class="wrap">
-<div class="b-head"><h2 id="services-h">In beta now</h2>
-<p>Every new MK service starts here.</p></div>
-<!-- MK Beta's list: one tile per new service, newest first. To add a service, copy a tile to the top and change its link,
-     its two colours (c is the service's accent, c2 its darker shade: the --blue and --blue-deep of its own page), its name
-     and its one line, a plain fact taken from the service's own page. White text must stay readable on both colours.
-     The status is <em class="on">Open now</em> once people can use the service from start to finish, <em class="on">Book now</em> if they book a date first, and <em>Starting soon</em> until then.
-     The dots at the top of the page are read from these tiles, so there is nothing else to update. A service that has left beta moves to "More from MK" below; a paused or stopped one is removed. -->
+<p class="b-lede">New services for Milton Keynes.</p>
+<!-- Services in beta: one tile each, newest first. To add one, copy a tile to the top and change its link, its two colours
+     (c is the service's accent, c2 its darker shade: the --blue and --blue-deep of its own page), its name and its one
+     line, a plain fact taken from the service's own page. White text must stay readable on both colours. The status is
+     <em class="on">Open now</em> once people can use the service from start to finish, <em class="on">Book now</em> if they book a date first, and <em>Starting soon</em> until then. A paused or stopped service is removed. -->
 <div class="tiles">
 <a class="svc" href="https://2413003.github.io/mkmath-site/" style="--c:#2348f0;--c2:#1a36c4"><em class="on">Book now</em><strong>MK Math</strong><span>GCSE maths papers, in person. Sit one, mark it, fix what you dropped. Free until 31 January.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8.5 7H17v8.5"/></svg></a>
 </div>
-<a class="b-next" href="#feedback"><strong>What should we start next?</strong></a>
-</div></section>
-
-<section class="b-sec" id="how" aria-labelledby="how-h"><div class="wrap">
-<div class="b-head"><h2 id="how-h">How it works</h2></div>
-<ol class="b-steps">
-<li><strong>Pick a service</strong><span>If it says “Open now” or “Book now”, it’s ready for you.</span></li>
-<li><strong>Try it early</strong><span>Beta services are new, so details can change.</span></li>
-<li><strong>Tell us what to change</strong><span>What you tell us decides what we fix, what we keep and what we start next.</span></li>
-</ol>
+<!-- Services that have left beta: a name and its colour. -->
+<div class="apps">
+<a class="app" href="https://mkchess.co.uk/" style="--c:#1ed760"><i aria-hidden="true"></i><strong>MK Chess</strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+<a class="app" href="https://mkride.co.uk/#contact" style="--c:#fbbc2c"><i aria-hidden="true"></i><strong>MK Ride</strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+</div>
 </div></section>
 
 <section class="b-sec b-black" id="join" aria-labelledby="join-h"><div class="wrap">
@@ -78,42 +62,10 @@
 <div class="after" hidden><p></p><button type="button" class="btn quiet small">Copy message</button></div>
 </form>
 </div></section>
-
-<section class="b-sec b-mist" id="feedback" aria-labelledby="feedback-h"><div class="wrap">
-<div class="b-head"><h2 id="feedback-h">Tell us what you think</h2></div>
-<form class="join one" novalidate aria-labelledby="feedback-h" data-kind="feedback" data-ask="Here’s my feedback." data-subject="MK Beta feedback" data-send="Send">
-<div class="one-box is-tall"><textarea name="feedback" rows="3" placeholder="Your idea or feedback" aria-label="Your idea or feedback" data-label="Feedback" data-required="Write a few words first."></textarea><button class="btn">Send</button></div>
-<p class="err" role="alert" hidden></p>
-<p class="done" tabindex="-1" hidden>Thank you.</p>
-<div class="after" hidden><p></p><button type="button" class="btn quiet small">Copy message</button></div>
-</form>
-</div></section>
-
-<section class="b-sec" id="more" aria-labelledby="more-h"><div class="wrap">
-<div class="b-head"><h2 id="more-h">More from MK</h2></div>
-<!-- MK services that are not in beta, each with its own colour (c), which also lights a dot at the top of the page.
-     A service that leaves beta is added here. -->
-<div class="apps">
-<a class="app" href="https://mkchess.co.uk/" style="--c:#1ed760"><i aria-hidden="true"></i><strong>MK Chess</strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
-<a class="app" href="https://mkride.co.uk/#contact" style="--c:#fbbc2c"><i aria-hidden="true"></i><strong>MK Ride</strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
-</div>
-</div></section>
-
-<section class="b-sec b-after" id="questions" aria-labelledby="faq-h"><div class="wrap">
-<div class="b-head"><h2 id="faq-h">Common questions</h2></div>
-<div class="faq b-faq">
-<details><summary>What is MK Beta?</summary><p>It’s where new MK services start. Before a service opens to everyone, you can try it here and tell us what to change.</p></details>
-<details><summary>What does it cost to join?</summary><p>Nothing, and joining commits you to nothing. If a service has a price, it’s on that service’s page before you book.</p></details>
-<details><summary>What does “Starting soon” mean?</summary><p>You can’t use it yet. Put your name down on its page and we’ll email you when it opens.</p></details>
-<details><summary>What happens to a service after beta?</summary><p>One that people use and like leaves beta and opens to everyone as a full MK service. One that doesn’t is changed or stopped.</p></details>
-<details><summary>Who can join?</summary><p>Adults in and around Milton Keynes. Where a service is for children, a parent or carer joins for them.</p></details>
-<details><summary>What happens to my email address?</summary><p>We only use it to tell you about MK services. It reaches us through FormSubmit. To leave, <a href="#join" data-contact>email us</a>.</p></details>
-</div>
-</div></section>
 </main>
 
 <footer class="foot"><div class="wrap">
-<nav aria-label="Footer"><a href="#services">In beta now</a><a href="#how">How it works</a><a href="#join">Join</a><a href="#feedback">Feedback</a><a href="#questions">Questions</a><a href="#join" data-contact>Contact</a></nav>
+<nav aria-label="Footer"><a href="feedback/">Feedback</a><a href="privacy/">Privacy</a><a href="#join" data-contact>Contact</a></nav>
 <p>MK, Milton Keynes</p>
 </div></footer>
 </body>

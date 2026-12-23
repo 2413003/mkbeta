@@ -37,9 +37,14 @@ it has closed.
 
 ## What is here
 
-- `index.html`: the MK Beta page, the front page of the site (also called the hub page). It lists the services in beta,
-  takes people who want to join MK Beta, and takes feedback. It is laid out like a product landing page (Galen,
+- `index.html`: the MK Beta page, the front page of the site (also called the hub page). It has one
+  job, getting someone to try a service, so it is two things: what they can try now, then an email box for anyone who
+  didn't find something (Galen, 23 Dec 2026). Add no other sections. Judge it by how many people try a service and come
+  back, not by joins. It is laid out like a product landing page (Galen,
   16 Dec 2026: "like an Apple or Google landing page", in Sora). Titles have no full stop. Its own styles are in `assets/css/beta.css`.
+- `feedback/`: one box, for people who have tried a service. `feedback/?about=Math` asks about MK Math and sends its name
+  with the answer, so give people that link after they have tried it. The front page only links to it in the footer.
+- `privacy/`: what happens to an email address, and who can join.
 - `config.js`: MK Beta's own settings: where joins and feedback are sent.
 - `<short-name>/`: one folder per service site (`index.html` for the words, `config.js` for dates, prices and sign-ups).
 - `assets/`: the shared design, font and scripts every page uses.
@@ -61,7 +66,7 @@ it has closed.
 1. Copy `_template/` to `<short-name>/`.
 2. Replace every `REPLACE` in its two files and set its accent colour. No `REPLACE` may remain.
 3. Build the part that runs it (see "The bar for a service"), so it opens on the day it goes live.
-4. Add its tile to the top of the "In beta now" list in `index.html`, marked `Open now`: copy the first tile and
+4. Add its tile to the top of the tiles in `index.html`, marked `Open now`: copy the first tile and
    change its link, its two colours (the `--blue` and `--blue-deep` of the service's own page), its name and its one
    line. Add the service to `sitemap.xml`.
 
@@ -69,16 +74,15 @@ A new page shows no date, price or venue that has not been agreed. Its sign-up f
 day, and never the only thing on it.
 
 Its page already has the MK Beta tag above the headline, a link back to MK Beta and Feedback links. Keep them. The
-Feedback links find the service by its folder name. On the MK Beta page, the nine dots under the headline are read
-from the tiles, so nothing else there needs editing.
+Feedback links take the service's name from its `config.js`, so they need no editing.
 
 ## A service's status on the MK Beta page
 
 - `<em>Starting soon</em>`: people can't use it yet.
 - `<em class="on">Open now</em>`: people can use it from start to finish.
 - `<em class="on">Book now</em>`: the same, but on a date they book first.
-- Left beta: it has a repeatable sales path with measured results. Remove its tile, add a row for it to the "More from
-  MK" list (a row has one colour), and take the MK Beta tag and the "What does beta mean?" question off its page.
+- Left beta: it has a repeatable sales path with measured results. Remove its tile, add a row for it under the
+  tiles (a name and one colour), and take the MK Beta tag and the "What does beta mean?" question off its page.
 - Paused or stopped: say so on its page and remove its tile.
 
 ## Open a service for booking
@@ -90,7 +94,7 @@ Edit that service's `config.js`. Add a session and the site switches to a live l
 
 Forms ask for the least that works, as Apple's and Google's do (Galen, 23 Dec 2026: the long ones were overwhelming).
 MK Beta's two forms are one box and one button each: an email address to join, a few words for feedback. No name, no
-choices to tick, no small print around the box; what happens to an email address is in the page's questions. Add a field
+choices to tick, no small print around the box; what happens to an email address is on the privacy page. Add a field
 only if the service can't be delivered without the answer, and never for our own research.
 
 Every form sends straight from the page to the MK contact address, through FormSubmit (formsubmit.co), which emails each

@@ -9,8 +9,8 @@ async function open(q,ok,w){const c=await b.newContext({viewport:{width:w||390,h
 const is=(what,yes)=>{if(!yes)bad.push(what)};
 const shot=async(p,id,name)=>{await p.waitForTimeout(150);await (await p.$('#'+id)).screenshot({path:out+name+'.png'})};
 
-for(const w of [320,390,1280]){const p=await open('',true,w);await shot(p,'join','join-'+w);await shot(p,'feedback','feedback-'+w);
- for(const id of ['join','feedback'])is(id+' has more than one field',await p.$$eval('#'+id+' input,#'+id+' textarea',a=>a.length)===1);await p.context().close()}
+for(const w of [320,390,1280])for(const [u,id] of [['','join'],['feedback/','main']]){const p=await open(u,true,w);await shot(p,id,(u?'feedback-':'join-')+w);
+ is((u||'front page')+' has more than one field',await p.$$eval('main input,main textarea',a=>a.length)===1);await p.context().close()}
 
 let p=await open();
 await p.click('#join .btn');is('empty join',await p.innerText('#join .err')==='Add your email address.');
@@ -19,13 +19,13 @@ is('sent too early',p.sent.length===0);
 await p.fill('#join input','sam@example.com');await p.press('#join input','Enter');await p.waitForSelector('#join .done:visible');await shot(p,'join','join-done');
 is('join message',p.sent.length===1&&p.sent[0].kind==='join'&&p.sent[0].email==='sam@example.com');
 is('box still there',!await p.isVisible('#join .one-box'));is('question still there',!await p.$('#join .quick'));
-await p.click('#feedback .btn');is('empty feedback',await p.innerText('#feedback .err')==='Write a few words first.');
-await p.fill('#feedback textarea','Start a run club');await p.click('#feedback .btn');await p.waitForSelector('#feedback .done:visible');await shot(p,'feedback','feedback-done');
-is('feedback message',p.sent[1]&&p.sent[1].kind==='feedback'&&/Feedback: Start a run club/.test(p.sent[1].message)&&!/About/.test(p.sent[1].message));
 
-p=await open('?about=mkmath-site#feedback');is('asks about the service',await p.getAttribute('#feedback textarea','placeholder')==='What would make MK Math better?');
-await p.click('#feedback .btn');is('empty feedback about a service was sent',p.sent.length===0);
-await p.fill('#feedback textarea','Later start');await p.click('#feedback .btn');await p.waitForSelector('#feedback .done:visible');is('names the service',/About: MK Math\nFeedback: Later start/.test(p.sent[0].message));
+p=await open('feedback/');await p.click('main .btn');is('empty feedback',await p.innerText('main .err')==='Write a few words first.');
+await p.fill('textarea','Start a run club');await p.click('main .btn');await p.waitForSelector('main .done:visible');await shot(p,'main','feedback-done');
+is('feedback message',p.sent.length===1&&p.sent[0].kind==='feedback'&&/Feedback: Start a run club/.test(p.sent[0].message)&&!/About/.test(p.sent[0].message));
+p=await open('feedback/?about=Math');is('asks about the service',await p.getAttribute('textarea','placeholder')==='What would make MK Math better?');
+await p.click('main .btn');is('empty feedback about a service was sent',p.sent.length===0);
+await p.fill('textarea','Later start');await p.click('main .btn');await p.waitForSelector('main .done:visible');is('names the service',/About: MK Math\nFeedback: Later start/.test(p.sent[0].message));
 
 p=await open('',false);await p.fill('#join input','sam@example.com');await p.click('#join .btn');await p.waitForSelector('#join .after:visible');await shot(p,'join','join-failed');
 is('no way back after a failed post',await p.innerText('#join .btn')==='Join'&&await p.isEnabled('#join .btn')&&/^mailto:/.test(await p.getAttribute('#join .after a','href')));
