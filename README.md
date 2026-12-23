@@ -52,6 +52,8 @@ it has closed.
 - `_ready/<short-name>/`: a service being worked up. Not published. It moves out, and gets its tile, only once Galen has said yes.
 - `_ready/math/evening.py`: a tested change for `mkmath-site`, waiting for a session that can reach that repo. Run it there, run that
   repo's tests, push, then delete it from here. The reasons are in the MK Math tab under Customers in the MK Engine doc.
+- `_ready/pets/estates.py` and `test.js`: the same for `mkpets`. The live page promises visits "every day, even Christmas" and a free week if one is
+  missed, with nobody on record to make them. This says it hasn't started yet and asks which estate to start on. The reasons are in the MK Pets tab.
 - `_template/`: the starting point for a new site. Not published, because its name starts with an underscore.
 
 ## Add a service
