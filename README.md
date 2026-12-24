@@ -45,6 +45,12 @@ it has closed.
 - `feedback/`: one box, for people who have tried a service. `feedback/?about=Math` asks about MK Math and sends its name
   with the answer, so give people that link after they have tried it. The front page only links to it in the footer.
 - `privacy/`: what happens to an email address, and who can join.
+- `ride/`: MK Ride. Families who already know each other tap the days they can't drive, get a fair week with the same days every week and a
+  backup for illness, and send it to their chat. The other family opens the link, says yes in the chat, or changes it and sends it back. It isn't
+  a taxi and it introduces nobody: no parent we read found a lift share through a service, and the ones that last are between families who know
+  each other (24 December 2026; the evidence is in the MK Ride tab of the MK Engine doc). `week.js` works out the week, `ride.js` is the page. The whole
+  plan lives in the link after the `#`, so no name reaches us, and nothing is counted. The front page's MK Ride row opens it. mkride.co.uk is on
+  Carrd and can show the same page in a frame (`ride.js` tells the frame its height), once Galen has pasted the block in that tab.
 - `config.js`: MK Beta's own settings: where joins and feedback are sent.
 - `<short-name>/`: one folder per service site (`index.html` for the words, `config.js` for dates, prices and sign-ups).
 - `assets/`: the shared design, font and scripts every page uses.

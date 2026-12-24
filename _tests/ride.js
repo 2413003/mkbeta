@@ -1,0 +1,89 @@
+/* MK Ride: thousands of made-up weeks, then two families from the first tap to the changed plan sent back. */
+const {chromium}=require('playwright-core');const fs=require('fs');const assert=require('assert');
+const {MKWeek}=require('../ride/week.js');
+const errs=[];const ok=(v,m)=>{if(!v)errs.push(m)};
+const all=()=>[true,true,true,true,true];
+const f=(o={})=>({kids:1,seats:3,can:{am:all(),pm:all()},...o});
+
+/* The week: every driver can do the run, nobody who can't drive is given one, shares are as even as they can be. */
+function least(slots,n){                                  // smallest possible spread of drives, by trying everything (small cases only)
+  let best=Infinity;const l=new Array(n).fill(0);
+  (function go(i){if(i===slots.length){best=Math.min(best,l.reduce((a,x)=>a+x*x,0));return}for(const d of slots[i].can){l[d]++;go(i+1);l[d]--}})(0);return best}
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+let longest=0;
+for(let t=0;t<4000;t++){
+  const n=2+Math.floor(rnd()*4),p=[.3,.6,.9,1][t%4],row=()=>all().map(()=>rnd()<p),runs=[['am','pm'],['am'],['pm']][t%3];
+  const fams=Array.from({length:n},()=>f({kids:rnd()<.85?1:2,seats:3+Math.floor(rnd()*4),can:{am:row(),pm:row()}}));
+  const at=Date.now(),w=MKWeek.plan(fams,runs);longest=Math.max(longest,Date.now()-at);
+  const kids=fams.reduce((a,x)=>a+x.kids,0);
+  ok(w.slots.length===runs.length*5,'every run is listed');
+  for(const s of w.slots){
+    const can=fams.map((x,i)=>x.seats>=kids&&x.can[s.run][s.day]?i:-1).filter(i=>i>=0);
+    ok(!!s.who===can.length>0,'a run has a driver when somebody can drive it');
+    if(s.who){ok(s.who.every(d=>can.includes(d)),'only people who can drive are given it');ok(new Set(s.who).size===s.who.length,'nobody twice in a turn')}
+    if(s.backup!==undefined)ok(can.includes(s.backup)&&s.backup!==s.who[0],'the backup can drive and is somebody else');
+    if(s.who&&s.who.length===1&&can.length>1)ok(s.backup!==undefined,'there is a backup when there could be one')}
+  const slots=w.slots.filter(s=>s.who),turns=slots.some(s=>s.who.length>1);
+  if(turns)ok(new Set(w.drivers.map(d=>slots.reduce((a,s)=>a+(s.who.includes(d)?1/s.who.length:0),0).toFixed(6))).size===1,'taking turns makes it exactly equal');
+  else if(slots.length&&Math.pow(n,slots.length)<2e5)ok(w.low.reduce((a,x)=>a+x*x,0)===least(slots,n),'as fair as it can be')}
+ok(longest<400,'slow: '+longest+'ms');
+for(const [n,runs,lo,hi] of [[2,['am','pm'],5,5],[2,['pm'],2,3],[3,['pm'],1,2],[4,['pm'],1,2],[5,['pm'],1,1],[5,['am','pm'],2,2]]){
+  const w=MKWeek.plan(Array.from({length:n},()=>f({seats:5})),runs);ok(w.low.every(x=>x===lo)&&w.high.every(x=>x===hi),`${n} families ${runs}: ${w.low} ${w.high}`)}
+
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const base='http://127.0.0.1:8765/ride/',out='/tmp/mkbeta-shots/';fs.mkdirSync(out,{recursive:true});
+async function pg(w,h){const c=await b.newContext({viewport:{width:w,height:h},hasTouch:w<600,isMobile:w<600});await c.grantPermissions(['clipboard-read','clipboard-write']);const p=await c.newPage();
+  await p.route('https://formsubmit.co/**',r=>r.fulfill({status:200,contentType:'application/json',body:'{"success":"true"}'}));
+  await p.addInitScript(phone=>{window.shared=[];if(phone)navigator.share=async d=>{window.shared.push(d.text)};else navigator.share=undefined},w<600);
+  p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+  p.on('request',r=>{const u=r.url();if(!u.startsWith('http://127.0.0.1')&&!u.startsWith('data:'))errs.push('goes elsewhere '+u);if(/Priya|Tom/.test(decodeURIComponent(u)))errs.push('a name left the phone')});return p}
+const sentText=async(p,w)=>w<600?(await p.evaluate(()=>window.shared.slice(-1)[0])):p.evaluate(()=>navigator.clipboard.readText());
+for(const [w,h] of [[390,844],[1280,900],[320,640]]){
+  const p=await pg(w,h);await p.goto(base);
+  ok((await p.textContent('#week-h'))==='You each drive 5 runs a week, not 10','first sight '+await p.textContent('#week-h'));
+  if(w!==320)await p.screenshot({path:out+`ride-first-${w}.png`,fullPage:true});
+  await p.click('#send');ok(await p.isVisible('#err'),'asks for names');ok(!(await p.isVisible('.seats')),'seats stay out of the way');
+  await p.fill('#name-0','Priya');await p.fill('#name-1','Tom');
+  await p.click('label:has(#run-am)');                                     // only the run home
+  ok((await p.textContent('#week-h'))==='You each drive 2 or 3 runs a week, not 5','home only '+await p.textContent('#week-h'));
+  for(const d of ['Monday','Tuesday'])await p.click(`.f1 button[aria-label="${d}, home"]`);
+  const cell=async n=>(await p.textContent(`#days tr:nth-child(${n}) td`));
+  ok(/^Priya/.test(await cell(1))&&!/ill/.test(await cell(1)),'Priya Monday, no backup: '+await cell(1));
+  await p.click('#send');await p.waitForSelector('#sent:not([hidden])');
+  const text=await sentText(p,w),link=text.match(/https:\/\/mkbeta\.co\.uk\/ride\/#\S+/)[0];
+  ok(/^Shall we share the run home from school\? We’d each drive 2 or 3 a week instead of 5/.test(text)&&/Mon: Priya\n/.test(text)&&/Fri: take turns \(Priya, then Tom\)\n/.test(text),'text: '+text);
+  if(w===390)console.log(text+'\n');
+  if(w!==320)await p.screenshot({path:out+`ride-sent-${w}.png`,fullPage:true});
+  await p.reload();ok(await p.inputValue('#name-0')==='Priya'&&await p.isVisible('#send')&&await p.isVisible('#who'),'still theirs to change after a reload');
+
+  const q=await pg(w,h);await q.goto(base+'#'+link.split('#')[1]);         // the other family opens it
+  ok((await q.textContent('h1'))==='Your school run'&&await q.inputValue('#name-1')==='Tom'&&!(await q.isChecked('#run-am')),'opens as sent');
+  if(w!==320)await q.screenshot({path:out+`ride-got-${w}.png`,fullPage:true});
+  ok(!(await q.isVisible('#who'))&&!(await q.isVisible('#send'))&&/Say yes in your chat/.test(await q.textContent('#lede')),'only the week, and how to say yes');
+  await q.click('#change');ok(await q.isVisible('#who')&&await q.isVisible('#send'),'can change it');
+  await q.click('.f1 button[aria-label="Friday, home"]');await q.click('#send');await q.waitForSelector('#sent:not([hidden])');
+  const back=await sentText(q,w);ok(back&&back!==text&&/Fri: Priya/.test(back),'the change goes back: '+back);
+
+  await p.goto(base);await p.click('#add');await p.click('#add');                           // four children, three back seats
+  ok((await p.textContent('#week-h'))==='4 children won’t fit in one car','too many: '+await p.textContent('#week-h'));ok(!(await p.isVisible('#table'))&&await p.isVisible('#big')&&await p.isVisible('.f3 .seats'),'says what to do about it');
+  await p.click('#send');ok(await p.isVisible('#err'),'will not send that');
+  if(w===390)await p.screenshot({path:out+'ride-full-390.png',fullPage:true});
+  await p.click('.f2 .seats button:last-child');
+  ok(/^2 runs|^Your week|^You each/.test(await p.textContent('#week-h')),'one bigger car drives: '+await p.textContent('#week-h'));
+  await p.click('.f3 .gone');ok((await p.textContent('#week-h'))==='You each drive 3 or 4 runs a week, not 10','three families: '+await p.textContent('#week-h'));
+  if(w!==320)await p.screenshot({path:out+`ride-three-${w}.png`,fullPage:true});
+  ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no sideways scrolling '+w);
+  for(const s of ['button:visible','.chip:visible','input[type=text]:visible']){const small=await p.$$eval(s.replace(':visible',''),a=>a.filter(e=>e.offsetParent&&(e.getBoundingClientRect().height<43.5||e.getBoundingClientRect().width<30)).map(e=>e.outerHTML.slice(0,90)));ok(!small.length,`too small to tap at ${w}: ${small[0]}`)}
+
+  await p.goto('about:blank');await p.goto(base+'#not-a-plan-at-all');ok((await p.textContent('h1'))==='Share the school run','a broken link still works');
+  const bad=Buffer.from(JSON.stringify([1,3,['<img src=x onerror=alert(1)>',99,-4,31,31],['B',1,3,31,31]])).toString('base64url');
+  await p.goto('about:blank');await p.goto(base+'#'+bad);ok(!(await p.$('#days img')),'names are only ever text');
+  await p.context().close();await q.context().close()}
+
+/* The way mkride.co.uk shows it. */
+const p=await pg(390,844);await p.goto(base);
+await p.setContent(`<div style="margin:0 22px"><iframe id="mkr" src="${base}" title="MK Ride" allow="web-share; clipboard-write" style="width:100%;border:0;height:900px"></iframe></div><script>addEventListener('message',function(e){if(e.data&&e.data.type==='mkride-height')document.getElementById('mkr').style.height=e.data.height+'px'})</script>`);
+await p.waitForTimeout(800);const fr=p.frames()[1];
+ok(await fr.evaluate(()=>getComputedStyle(document.querySelector('.foot')).display==='none'&&document.documentElement.scrollHeight<=innerHeight+1),'fits its frame');
+await p.screenshot({path:out+'ride-inside-390.png',fullPage:true});
+console.log(errs.length?[...new Set(errs)].join('\n'):'ride clean');await b.close();process.exit(errs.length?1:0)})();

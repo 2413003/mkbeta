@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MK Ride | Share the school run with families you know</title>
+<meta name="description" content="Share the school run with families you already know in Milton Keynes. Get a fair week in a minute, the same days every week. Free.">
+<link rel="canonical" href="https://mkbeta.co.uk/ride/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MK Ride">
+<meta property="og:title" content="MK Ride | Share the school run">
+<meta property="og:description" content="A fair week with families you already know. The same days, every week.">
+<meta property="og:url" content="https://mkbeta.co.uk/ride/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23fbbc2c'/%3E%3Cg fill='%231d1d1f'%3E%3Ccircle cx='16' cy='16' r='5'/%3E%3Ccircle cx='32' cy='16' r='5'/%3E%3Ccircle cx='48' cy='16' r='5'/%3E%3Ccircle cx='16' cy='32' r='5'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3Ccircle cx='48' cy='32' r='5'/%3E%3Ccircle cx='16' cy='48' r='5'/%3E%3Ccircle cx='32' cy='48' r='5'/%3E%3Ccircle cx='48' cy='48' r='5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/sora.woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/mk.css">
+<link rel="stylesheet" href="ride.css">
+<script src="week.js" defer></script>
+<script src="ride.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mkh-host"><div class="mkh"><div class="mkh-bar">
+<a class="mkh-brand" href="./"><svg viewBox="0 0 13 13" aria-hidden="true" focusable="false"><rect width="13" height="13" rx="3.4"/></svg><span>MK Ride</span></a>
+</div></div></header>
+
+<main id="main" class="wrap">
+<h1 id="title">Share the school run</h1>
+<p class="lede" id="lede">With families you already know. The same days, every week.</p>
+
+<div class="cols" id="cols">
+<form class="who" id="who" novalidate aria-label="Who is sharing">
+<fieldset class="runs"><legend class="sr">Which runs do you share?</legend>
+<div class="chips"><label class="chip"><input type="checkbox" id="run-am" checked><span>To school</span></label><label class="chip"><input type="checkbox" id="run-pm" checked><span>Home</span></label></div></fieldset>
+<p class="hint">Tap off the days each family can’t drive.</p>
+<div id="families"></div>
+<button class="btn quiet small" type="button" id="add">Add a family</button>
+</form>
+
+<section class="week" id="week" aria-labelledby="week-h">
+<h2 id="week-h" aria-live="polite"></h2>
+<table id="table"><caption class="sr">Who drives each day</caption><thead><tr id="heads"></tr></thead><tbody id="days"></tbody></table>
+<p class="tally" id="tally"></p>
+<p class="tally" id="big" hidden>Got a bigger car? Set its back seats. If not, make a plan for each car.</p>
+<p class="err" id="err" role="alert" hidden></p>
+<button class="btn" type="button" id="send">Send the plan</button>
+<button class="btn" type="button" id="change" hidden>Change it</button>
+<p class="sent" id="sent" role="status" hidden></p>
+<textarea id="text" readonly hidden aria-label="The plan, to copy"></textarea>
+</section>
+</div>
+
+<div class="small">
+<p id="ask">Not sure who to ask? Your child knows who lives near.</p>
+<p>You do the driving. MK Ride doesn’t provide or check drivers. Names stay in the link you send, so we never see them.</p>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<nav aria-label="Footer"><a href="https://mkride.co.uk/#contact" id="contact">Contact</a><a href="../feedback/?about=Ride">Feedback</a><a href="../">MK Beta</a></nav>
+<p>© MK Chess Ltd</p>
+</div></footer>
+</body>
+</html>
