@@ -1,0 +1,578 @@
+diff --git a/index.html b/index.html
+index 37e15b4..dfde433 100644
+--- a/index.html
++++ b/index.html
+@@ -4,8 +4,8 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>MK Health</title>
+-<meta name="claude:search" content="MK Health is a health advice and local care web app for Milton Keynes. People search conditions, read guidance on symptoms, self-care and when to get help, and find A&amp;E, urgent care, pharmacies, GPs, dentists, mental health and sexual health services. A clean white Apple-style design in the Sora typeface with cobalt accents and a large red heart illustration, in the spirit of a national health service website.">
+-<meta name="description" content="Health advice and local care in Milton Keynes: a health A to Z, where to get help now, and local NHS services.">
++<meta name="claude:search" content="MK Health tells people in Milton Keynes who can see them today when they can’t get a GP appointment: a pharmacist, the urgent treatment centre, A&amp;E with a link to its live wait, a dentist, or NHS 111. It also has mental health support and guidance on 18 common conditions. A clean white design in the Sora typeface with cobalt accents and a large red heart illustration">
++<meta name="description" content="Can’t get a GP appointment? Who can see you today in Milton Keynes, whether to ring first, and the live A&amp;E wait.">
+ <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+ <meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+ <link rel="icon" href="/favicon.ico" sizes="32x32">
+@@ -58,16 +58,15 @@ svg{max-width:100%}
+ .links{display:flex;gap:2px}
+ .links a{padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px}
+ .iconbtn{width:44px;height:44px;border-radius:999px;border:0;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+-.hp{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:#d70015;color:#fff;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
++.hp{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#1f5bff;color:#fff;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+ @media (hover:hover){.links a:hover,.iconbtn:hover{background:var(--soft)}}
+ @media (max-width:860px){.links{display:none}}
+-@media (max-width:400px){.now{display:none}}
+ 
+ /* Hero */
+ .hero{padding-top:clamp(28px,5vw,72px);background:radial-gradient(1100px 520px at 85% -12%,var(--tint),transparent 70%)}
+ .hg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,72px);align-items:center}
+ .lede{font-size:clamp(17px,1.6vw,20px);color:var(--mut);margin-top:16px;max-width:36ch}
+-.search{position:relative;margin-top:28px;max-width:560px}
++.search{position:relative;margin-top:24px;max-width:560px}
+ .search>.ic{position:absolute;left:20px;top:19px;color:var(--mut);pointer-events:none}
+ #q{width:100%;height:58px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:500 16px Sora,system-ui,sans-serif;padding:0 20px 0 52px;outline:none;-webkit-appearance:none;appearance:none;transition:box-shadow .2s,background .2s,border-color .2s}
+ #q:focus{background:var(--bg);border-color:var(--brand);box-shadow:0 0 0 4px var(--tint)}
+@@ -80,10 +79,6 @@ svg{max-width:100%}
+ .r .ic{color:var(--brand)}
+ .r small{margin-left:auto;padding-left:8px;color:var(--mut);font-size:13px;white-space:nowrap}
+ .none{padding:12px 14px;color:var(--mut);font-size:15px}
+-.pop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+-.pop>span{color:var(--mut);font-size:14px;margin-right:2px}
+-.chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Sora,system-ui,sans-serif;cursor:pointer}
+-@media (hover:hover){.chip:hover{border-color:var(--brand);color:var(--brand)}}
+ .art svg{display:block;width:100%;height:auto}
+ .r1{fill:var(--ring1)}.r2{fill:var(--ring2)}.shd{fill:var(--shade)}
+ .spark{fill:none;stroke:var(--brand);stroke-width:4;stroke-linecap:round;opacity:.55}
+@@ -91,52 +86,47 @@ svg{max-width:100%}
+ @keyframes beat{0%,40%,100%{transform:scale(1)}10%{transform:scale(1.045)}20%{transform:scale(1)}28%{transform:scale(1.03)}}
+ .ecg{stroke-dasharray:560 560;animation:trace 2.6s linear infinite}
+ @keyframes trace{0%{stroke-dashoffset:560}50%{stroke-dashoffset:0}100%{stroke-dashoffset:-560}}
+-@media (max-width:820px){.hg{grid-template-columns:minmax(0,1fr)}.art{order:-1;width:min(62%,260px);margin-inline:auto}}
+-
+-/* Get help now */
+-.night{background:var(--night);color:#fff;--focus:#fff}
+-.night .sub{color:rgba(255,255,255,.74)}
+-.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:32px}
+-.hc{background:var(--card);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:12px}
+-.hc.e{background:#d70015}
+-.hc.u{background:#1f5bff}
+-.hc h3{font-size:20px}
+-.big{font-size:56px;font-weight:700;letter-spacing:-.045em;line-height:1}
+-.hc p,.hc li{color:rgba(255,255,255,.88);font-size:15px}
+-.hc ul{margin:0;padding-left:18px;display:grid;gap:4px}
+-.tile{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.12);display:grid;place-items:center}
+-.tile .ic{width:26px;height:26px}
+-.meta{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+-.meta .ic{width:18px;height:18px;margin-top:2px;opacity:.8}
+-.pf{list-style:none;padding:0!important;display:flex!important;flex-wrap:wrap;gap:6px!important}
+-.pf li{background:rgba(255,255,255,.12);border-radius:999px;padding:5px 11px;font-size:13px}
++@media (max-width:820px){.hero{position:relative;padding-top:24px}.hg{grid-template-columns:minmax(0,1fr)}.hero h1,.hero .lede{padding-right:104px}.lede{margin-top:10px}.art{position:absolute;top:20px;right:max(5vw,16px);width:96px}}
++
++/* Who can see you: one row for each way to be seen */
++.day{margin-top:18px;padding:14px 18px;border-radius:18px;background:var(--tint);font-size:15px;font-weight:500}
++.day[hidden]{display:none}
++.day a{color:var(--brand);font-weight:600}
++.risk{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 14px;margin-top:20px;padding:12px 12px 16px 18px;border-radius:20px;background:#d70015;color:#fff;--focus:#fff}
++.risk b{font-size:18px;font-weight:600}
++.risk p{grid-column:1/-1;padding-right:6px;font-size:14px;line-height:1.45}
++.doors{display:grid;gap:8px;margin-top:8px}
++.door{border:1px solid var(--line);border-radius:20px;background:var(--bg)}
++.door summary{display:flex;align-items:center;gap:14px;min-height:64px;padding:9px 16px 9px 10px;border-radius:20px;cursor:pointer;list-style:none}
++.door summary::-webkit-details-marker{display:none}
++.door summary b{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
++.door summary small{display:block;color:var(--mut);font-size:14px;line-height:1.4}
++.door summary>span:nth-child(2){flex:1}
++.door .go{width:18px;height:18px;color:var(--mut);transition:transform .2s}
++.door[open] .go{transform:rotate(90deg)}
++.door[open]{border-color:var(--brand)}
++@media (hover:hover){.door:hover{border-color:var(--brand)}}
++.in{display:grid;gap:12px;padding:4px 18px 18px;font-size:15px}
++.in .key{font-weight:600}
++.in .acts{margin:0;padding-top:2px}
++.pf a{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;background:var(--tint);color:var(--brand);font-size:14px;font-weight:600;text-decoration:none}
++.pf{margin:0}
++
++.pf{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+ .acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;padding-top:6px}
+ 
+ /* Health A to Z */
+ .sh2{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+ .more{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--brand);font-weight:600;text-decoration:none}
+ .more .ic{width:18px;height:18px}
+-.letters{display:flex;gap:6px;margin-top:28px;padding-bottom:4px}
+-@media (min-width:900px){.letters{flex-wrap:wrap}}
+-.lt{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:var(--soft);color:var(--ink);font:600 15px Sora,system-ui,sans-serif;cursor:pointer}
+-.lt.all{width:auto;padding:0 16px}
+-.lt[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+-.lt:disabled{opacity:.32;cursor:default}
+-.azgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;margin-top:20px}
+-@media (min-width:1000px){.azgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+-.cc{display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:20px;border:1px solid var(--line);background:var(--bg);text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}
+-@media (hover:hover){.cc:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(11,16,32,.09);border-color:transparent}}
+-.cc b{font-size:18px;font-weight:600;letter-spacing:-.01em}
+-.cc .s{color:var(--mut);font-size:15px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+-.tag{align-self:flex-start;margin-top:4px;font-size:13px;font-weight:600;background:var(--tint);color:var(--brand);border-radius:999px;padding:3px 10px}
++.azgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));column-gap:32px;margin-top:20px}
++.cc{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500}
++@media (hover:hover){.cc:hover{color:var(--brand)}}
++.tag{flex:none;font-size:13px;font-weight:600;background:var(--tint);color:var(--brand);border-radius:999px;padding:3px 10px}
+ .fine{margin-top:16px;font-size:13px;color:var(--mut)}
+ 
+ /* Find care */
+ .care{background:var(--soft)}
+-.chips{display:flex;gap:8px;margin-top:28px;padding-bottom:4px}
+-@media (min-width:900px){.chips{flex-wrap:wrap}}
+-.fc{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Sora,system-ui,sans-serif;cursor:pointer}
+-.fc[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+ .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;margin-top:20px}
+ .sc{background:var(--bg);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:12px;border:1px solid var(--line)}
+ .sc .top{display:flex;align-items:center;gap:12px}
+@@ -172,6 +162,7 @@ svg{max-width:100%}
+ /* Phone tab bar */
+ .tabs{display:none}
+ @media (max-width:760px){
++.hd .iconbtn{display:none}
+ .tabs{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;justify-content:space-around;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);padding:0 4px env(safe-area-inset-bottom)}
+ .tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:64px;min-height:58px;padding:0 6px;text-decoration:none;color:var(--mut);font-size:13px;font-weight:500;white-space:nowrap}
+ .tabs a[aria-current]{color:var(--brand)}
+@@ -199,6 +190,8 @@ body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+ .box{border-radius:20px;padding:20px 22px;margin-top:20px;background:var(--soft)}
+ .box h3{display:flex;gap:10px;align-items:flex-start;font-size:17px;line-height:1.3;margin:0 0 12px}
+ .box.u{background:var(--tint)}.box.u h3{color:var(--brand)}
++.box .acts{margin-top:14px;padding:0}
++.box .be{background:#d70015;color:#fff}
+ .box.e{background:var(--rtint)}.box.e h3{color:var(--red)}
+ .pfl{margin-top:10px}
+ .pfl b{font-weight:600;color:var(--brand)}
+@@ -214,6 +207,7 @@ body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
++<symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+@@ -236,12 +230,13 @@ body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+   <div class="bar">
+     <a class="logo" href="#top"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heartf"/></svg></span>MK Health</a>
+     <nav class="links" aria-label="Main">
+-      <a href="#a-z">Health A–Z</a>
+-      <a href="#care">Find care</a>
++      <a href="#top">Today</a>
+       <a href="#mental-health">Mental health</a>
++      <a href="#care">GP and dentist</a>
++      <a href="#a-z">Conditions</a>
+     </nav>
+     <button class="iconbtn" id="sbtn" type="button" aria-label="Search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button>
+-    <a class="hp" href="#help">Get help<span class="now">&nbsp;now</span></a>
++    <a class="hp" href="tel:111">Call 111</a>
+   </div>
+ </header>
+ 
+@@ -249,21 +244,64 @@ body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+ <section class="band hero" id="top">
+   <div class="wrap hg">
+     <div>
+-      <h1>Health advice and local care in Milton Keynes</h1>
+-      <p class="lede">Look up a condition, find the right service near you, or get help now.</p>
+-      <div class="search" role="search">
+-        <label class="sr" for="q">Search conditions, symptoms or services</label>
+-        <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+-        <input id="q" type="search" placeholder="Search conditions or services" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qres">
+-        <div class="results" id="qres" role="listbox" aria-label="Search results" hidden></div>
++      <h1>Who can see you today</h1>
++      <p class="lede">In Milton Keynes, when you can’t get a GP appointment.</p>
++      <p class="day" id="day" hidden></p>
++      <div class="risk" id="help">
++        <b>Life at risk?</b><a class="btn bw" href="tel:999">Call 999</a>
++        <p>Chest pain, severe trouble breathing, heavy bleeding that won’t stop, a fit, unconscious, or signs of a stroke: drooping face, weak arm, slurred speech.</p>
+       </div>
+-      <div class="pop">
+-        <span>Popular</span>
+-        <button class="chip" type="button" data-go="sore-throat">Sore throat</button>
+-        <button class="chip" type="button" data-go="earache">Earache</button>
+-        <button class="chip" type="button" data-go="uti">UTIs</button>
+-        <button class="chip" type="button" data-go="chickenpox">Chickenpox</button>
+-        <button class="chip" type="button" data-go="back-pain">Back pain</button>
++      <div class="doors">
++        <details class="door" name="door" id="d-pharmacy">
++          <summary><span class="tl"><svg class="ic" aria-hidden="true"><use href="#i-pill"/></svg></span><span><b>Sore throat, earache or UTI</b><small>Pharmacist. No GP needed</small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></summary>
++          <div class="in">
++            <p>Most can treat these seven. Ring first and ask if they can see you today.</p>
++            <ul class="pf"><li><a href="#sore-throat">Sore throat, 5+</a></li><li><a href="#earache">Earache, 1 to 17</a></li><li><a href="#uti">UTI, women 16 to 64</a></li><li><a href="#sinusitis">Sinusitis, 12+</a></li><li><a href="#impetigo">Impetigo, 1+</a></li><li><a href="#insect-bites">Infected bite, 1+</a></li><li><a href="#shingles">Shingles, 18+</a></li></ul>
++            <p class="key">Outside these ages, call 111 instead.</p>
++            <div class="acts"><a class="btn b1" href="https://www.nhs.uk/service-search/pharmacy/find-a-pharmacy">Find a pharmacy</a><a class="btn b2" href="tel:111">Call 111</a></div>
++          </div>
++        </details>
++        <details class="door" name="door" id="d-utc">
++          <summary><span class="tl"><svg class="ic" aria-hidden="true"><use href="#i-bandage"/></svg></span><span><b>Can’t wait for a GP</b><small>Urgent treatment centre</small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></summary>
++          <div class="in">
++            <p>For sprains, cuts, rashes, infections or a high temperature.</p>
++            <p class="key">People call it the walk-in, but ring first. It has no X-ray.</p>
++            <p class="m"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>Open 24 hours, every day</span></p>
++            <p class="m"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span>Hospital site, Standing Way, MK6&nbsp;5NG</span></p>
++            <div class="acts"><a class="btn b1" href="tel:01908303030"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>01908 303030</a><a class="btn b2" href="https://www.google.com/maps/search/?api=1&amp;query=Milton+Keynes+Urgent+Care+Centre+Standing+Way+MK6+5NG">Directions</a></div>
++          </div>
++        </details>
++        <details class="door" name="door" id="d-ae">
++          <summary><span class="tl e"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg></span><span><b>Might be broken</b><small>A&amp;E, for an X-ray</small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></summary>
++          <div class="in">
++            <p>See how busy it is now, on the hospital’s own page.</p>
++            <p class="m"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>Open 24 hours, every day</span></p>
++            <p class="m"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span>Milton Keynes University Hospital, Standing Way, MK6&nbsp;5LD</span></p>
++            <div class="acts"><a class="btn b1" href="https://edwaitingtimes.mkuh.nhs.uk/Home/IndexCorp/">Adults’ wait</a><a class="btn b1" href="https://edwaitingtimes.mkuh.nhs.uk/Home/IndexCorp/?UsageMode=Paeds">Children’s wait</a><a class="btn b2" href="https://www.google.com/maps/search/?api=1&amp;query=Milton+Keynes+University+Hospital+Standing+Way+MK6+5LD">Directions</a></div>
++          </div>
++        </details>
++        <details class="door" name="door" id="d-tooth">
++          <summary><span class="tl"><svg class="ic" aria-hidden="true"><use href="#i-tooth"/></svg></span><span><b>Toothache</b><small>Your dentist, or 111</small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></summary>
++          <div class="in">
++            <p>Ring your dentist. No dentist, or they’re shut? 111 can find you an urgent one.</p>
++            <p class="key">Severe pain, heavy bleeding, or an injury to your face, mouth or teeth: go to A&amp;E.</p>
++            <div class="acts"><a class="btn b1" href="tel:111"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call 111</a><a class="btn b2" href="https://www.nhs.uk/service-search/find-a-dentist">Find a dentist</a></div>
++          </div>
++        </details>
++        <details class="door" name="door" id="d-mind">
++          <summary><span class="tl"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><span><b>Mental health crisis</b><small>111, then option 2</small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></summary>
++          <div class="in">
++            <p>A trained mental health professional. Any age, day or night, free.</p>
++            <div class="acts"><a class="btn b1" href="tel:111"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call 111</a><a class="btn b2" href="#mental-health">More support</a></div>
++          </div>
++        </details>
++        <details class="door" name="door" id="d-111">
++          <summary><span class="tl"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><span><b>Not sure</b><small>111</small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></summary>
++          <div class="in">
++            <p>They’ll tell you who can see you. Day or night, free.</p>
++            <div class="acts"><a class="btn b1" href="tel:111"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call 111</a><a class="btn b2" href="https://111.nhs.uk/">111 online</a></div>
++          </div>
++        </details>
+       </div>
+     </div>
+     <div class="art">
+@@ -287,83 +325,6 @@ body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+   </div>
+ </section>
+ 
+-<section class="band night" id="help" aria-labelledby="help-t">
+-  <div class="wrap">
+-    <h2 id="help-t">Get help now</h2>
+-    <p class="sub">If you’re not sure which to use, start with 111.</p>
+-    <div class="hgrid">
+-      <article class="hc e">
+-        <div class="big">999</div>
+-        <h3>Life-threatening emergency</h3>
+-        <p>Someone is seriously ill or injured and their life is at risk, such as:</p>
+-        <ul>
+-          <li>Chest pain or pressure</li>
+-          <li>Severe difficulty breathing</li>
+-          <li>Signs of a stroke – a drooping face, weak arm or slurred speech</li>
+-          <li>Heavy bleeding that won’t stop</li>
+-          <li>A seizure (fit), or someone who’s unconscious</li>
+-        </ul>
+-        <div class="acts"><a class="btn bw" href="tel:999"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call 999</a></div>
+-      </article>
+-      <article class="hc u">
+-        <div class="big">111</div>
+-        <h3>Urgent, but not an emergency</h3>
+-        <p>Get medical help fast, or find out where to go. Free, 24 hours a day.</p>
+-        <p>For urgent mental health help, call 111 and choose option 2.</p>
+-        <div class="acts"><a class="btn bw" href="https://111.nhs.uk/">111 online</a><a class="btn bg" href="tel:111"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call 111</a></div>
+-      </article>
+-      <article class="hc">
+-        <div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-bandage"/></svg></div>
+-        <h3>Urgent treatment centre</h3>
+-        <p>For injuries and illnesses that need care today, like sprains, suspected broken bones, cuts, burns and infections. Walk in – no appointment needed.</p>
+-        <p class="meta"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span>Milton Keynes Hospital site, Standing Way, Eaglestone, MK6 5NG</span></p>
+-        <p class="meta"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>Open 24 hours</span></p>
+-        <div class="acts"><a class="btn bg" href="https://www.google.com/maps/search/?api=1&amp;query=Milton+Keynes+Urgent+Care+Centre+Standing+Way+MK6+5NG">Directions</a></div>
+-      </article>
+-      <article class="hc">
+-        <div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-pill"/></svg></div>
+-        <h3>Pharmacy</h3>
+-        <p>Advice and treatment for minor illnesses. Most pharmacies can treat these without a GP appointment:</p>
+-        <ul class="pf">
+-          <li>Sore throat, 5+</li>
+-          <li>Earache, 1 to 17</li>
+-          <li>Sinusitis, 12+</li>
+-          <li>Impetigo, 1+</li>
+-          <li>Infected insect bites, 1+</li>
+-          <li>Shingles, 18+</li>
+-          <li>UTIs, women 16 to 64</li>
+-        </ul>
+-        <div class="acts"><a class="btn bg" href="https://www.nhs.uk/service-search/pharmacy/find-a-pharmacy">Find a pharmacy</a></div>
+-      </article>
+-    </div>
+-  </div>
+-</section>
+-
+-<section class="band" id="a-z" aria-labelledby="az-t">
+-  <div class="wrap">
+-    <div class="sh2">
+-      <div>
+-        <h2 id="az-t">Health A to Z</h2>
+-        <p class="sub">Common conditions: what to look for, how to treat them and when to get help.</p>
+-      </div>
+-      <a class="more" href="https://www.nhs.uk/conditions/">More conditions on nhs.uk<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+-    </div>
+-    <div class="letters scroll" id="letters" role="group" aria-label="Filter by first letter"></div>
+-    <div class="azgrid" id="azgrid"></div>
+-    <p class="fine">General guidance, not a diagnosis. Each page links to the full NHS guidance.</p>
+-  </div>
+-</section>
+-
+-<section class="band care" id="care" aria-labelledby="care-t">
+-  <div class="wrap">
+-    <h2 id="care-t">Find care in Milton Keynes</h2>
+-    <p class="sub">Local NHS services, what they’re for and how to reach them.</p>
+-    <div class="chips scroll" id="chips" role="group" aria-label="Filter services"></div>
+-    <div class="sgrid" id="sgrid"></div>
+-    <p class="note">Details checked December 2026. Check opening times before you travel.</p>
+-  </div>
+-</section>
+-
+ <section class="band mh" id="mental-health" aria-labelledby="mh-t">
+   <div class="wrap">
+     <h2 id="mh-t">Mental health support</h2>
+@@ -397,6 +358,35 @@ body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+     <p class="warn"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span>If someone’s life is at risk, call 999 or go to A&amp;E.</span></p>
+   </div>
+ </section>
++
++<section class="band care" id="care" aria-labelledby="care-t">
++  <div class="wrap">
++    <h2 id="care-t">When it can wait</h2>
++    <div class="sgrid" id="sgrid"></div>
++    <p class="note">Details checked December 2026. Check opening times before you travel.</p>
++  </div>
++</section>
++
++<section class="band" id="a-z" aria-labelledby="az-t">
++  <div class="wrap">
++    <div class="sh2">
++      <div>
++        <h2 id="az-t">Look up a condition</h2>
++        <p class="sub">18 common ones, and who can treat them.</p>
++      </div>
++      <a class="more" href="https://www.nhs.uk/conditions/">All conditions on nhs.uk<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
++    </div>
++    <div class="search" role="search">
++      <label class="sr" for="q">Search conditions, symptoms or services</label>
++      <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
++      <input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qres">
++      <div class="results" id="qres" role="listbox" aria-label="Search results" hidden></div>
++    </div>
++    <div class="azgrid" id="azgrid"></div>
++    <p class="fine">General guidance, not a diagnosis. Each one links to the full NHS guidance.</p>
++  </div>
++</section>
++
+ </main>
+ 
+ <footer class="band foot">
+@@ -407,10 +397,10 @@ body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+         <p>MK Health isn’t part of the NHS. The information here is general guidance, not a diagnosis – if you’re worried about your health, speak to a pharmacist, your GP or 111. In an emergency, call 999.</p>
+       </div>
+       <nav class="flinks" aria-label="Footer">
+-        <a href="#help">Get help now</a>
+-        <a href="#a-z">Health A to Z</a>
+-        <a href="#care">Find care</a>
++        <a href="#top">Today</a>
+         <a href="#mental-health">Mental health</a>
++        <a href="#care">GP and dentist</a>
++        <a href="#a-z">Conditions</a>
+       </nav>
+     </div>
+     <p class="legal">© 2026 MK Health</p>
+@@ -418,10 +408,10 @@ body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+ </footer>
+ 
+ <nav class="tabs" aria-label="Sections">
+-  <a href="#top" data-s="top"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Home</a>
+-  <a href="#a-z" data-s="a-z"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>A–Z</a>
+-  <a href="#care" data-s="care"><svg class="ic" aria-hidden="true"><use href="#i-care"/></svg>Find care</a>
++  <a href="#top" data-s="top"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Today</a>
+   <a href="#mental-health" data-s="mental-health"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Mental health</a>
++  <a href="#care" data-s="care"><svg class="ic" aria-hidden="true"><use href="#i-steth"/></svg>GP, dentist</a>
++  <a href="#a-z" data-s="a-z"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>Conditions</a>
+ </nav>
+ 
+ <div class="ov" id="ov" hidden>
+@@ -597,7 +587,7 @@ self:['Rest – stop exercising and try not to put weight on it','Ice – wrap a
+ no:['Heat, like hot baths or heat packs, for the first couple of days','Alcohol and massage for the first couple of days','Running or sport while it heals'],
+ ph:'A pharmacist can recommend painkillers, gels and supports.',
+ gp:['It hasn’t improved after treating it yourself','The pain or swelling is getting worse'],
+-urgT:'Go to an urgent treatment centre or A&E if',urgI:'bandage',
++urgT:'Go to A&E if',urgI:'bandage',ae:1,
+ urg:['You heard a crack or snap when you were injured','You can’t walk or put any weight on it','It has changed shape or looks unusual','You have severe pain','It’s numb, discoloured or cold to touch','You feel faint, dizzy or sick from the pain']},
+ 
+ {id:'uti',n:'Urinary tract infections (UTIs)',k:'uti utis cystitis bladder infection water infection pain peeing burning wee kidney infection',nhs:'urinary-tract-infections-utis',
+@@ -613,20 +603,21 @@ em:['Confusion, slurred speech or not making sense','Skin, lips or tongue that l
+ emN:'These can be signs of sepsis, a life-threatening reaction to an infection.'}
+ ];
+ 
+-/* Local services, checked December 2026 */
++/* Local services, checked December 2026. The ways to be seen today are the rows at the top of the page. */
+ const S=[
+-{id:'ae',c:'Emergency',n:'A&E, Milton Keynes University Hospital',d:'For life-threatening emergencies. There are separate emergency departments for adults and children.',a:'Standing Way, Eaglestone, Milton Keynes MK6 5LD',h:'Open 24 hours',l:[['Directions',maps('Milton Keynes University Hospital, Standing Way, MK6 5LD')]],k:'a&e accident and emergency hospital mkuh emergency department'},
+-{id:'utc',c:'Urgent care',n:'Urgent treatment centre',d:'For injuries and illnesses that need care today but aren’t life-threatening. Walk in – no appointment needed.',a:'Milton Keynes Hospital site, Standing Way, Eaglestone, MK6 5NG',h:'Open 24 hours',l:[['Directions',maps('Milton Keynes Urgent Care Centre, Standing Way, MK6 5NG')]],k:'utc walk-in centre urgent care centre minor injuries broken bone'},
+-{id:'nhs111',c:'Urgent care',n:'NHS 111',d:'Get help fast when it’s not an emergency, or when you’re not sure where to go.',h:'24 hours, free',p:'111',l:[['111 online','https://111.nhs.uk/'],['Call 111','tel:111']],k:'111 advice out of hours urgent'},
+-{id:'pharm',c:'Pharmacy',n:'Pharmacies',d:'Advice on minor illnesses and medicines, plus Pharmacy First treatment for 7 common conditions without a GP appointment.',l:[['Find a pharmacy','https://www.nhs.uk/service-search/pharmacy/find-a-pharmacy']],k:'pharmacy chemist pharmacist medicine prescription pharmacy first'},
+-{id:'gp',c:'GP',n:'GP surgeries',d:'For ongoing problems, check-ups and anything that isn’t urgent. You can register with a GP near where you live.',l:[['Find a GP','https://www.nhs.uk/service-search/find-a-gp']],k:'gp doctor surgery register appointment'},
++{id:'gp',c:'GP',n:'GP surgeries',d:'For ongoing problems and check-ups. You can register with one near where you live.',l:[['Find a GP','https://www.nhs.uk/service-search/find-a-gp']],k:'gp doctor surgery register appointment'},
+ {id:'dent',c:'Dental',n:'Dentists',d:'Find dentists that may be taking on NHS patients. For urgent dental pain, contact your dentist, or 111 if you don’t have one.',l:[['Find a dentist','https://www.nhs.uk/service-search/find-a-dentist']],k:'dentist dental teeth toothache'},
+-{id:'tt',c:'Mental health',n:'Milton Keynes NHS Talking Therapies',d:'Free, confidential therapy for anxiety and depression, for adults who live in Milton Keynes or have an MK GP. You can refer yourself.',p:'01908 725099',l:[['Refer yourself','https://cnwl.nhs.uk/services/mental-health-services/adult-and-older-adult/milton-keynes-nhs-talking-therapies'],['Call','tel:01908725099']],k:'talking therapies anxiety depression therapy counselling cbt stress low mood'},
+-{id:'mh111',c:'Mental health',n:'NHS 111, option 2',d:'Urgent help in a mental health crisis, for people of all ages, from a trained mental health professional.',h:'24 hours, free',p:'111, then option 2',l:[['Call 111','tel:111']],k:'mental health crisis urgent suicide self harm'},
+ {id:'icash',c:'Sexual health',n:'iCaSH Milton Keynes',d:'Contraception, STI testing and treatment, and HIV care. You can also order a free STI self-test kit.',a:'624 South Fifth Street, Milton Keynes MK9 2FX',p:'0300 300 3030',l:[['Website','https://www.icash.nhs.uk/where-to-go/icash-milton-keynes'],['Directions',maps('iCaSH Milton Keynes, 624 South Fifth Street, MK9 2FX')]],k:'sexual health sti std contraception hiv pill coil implant test kit'}
+ ];
+-const CI={'Emergency':'siren','Urgent care':'bandage','Pharmacy':'pill','GP':'steth','Dental':'tooth','Mental health':'chat','Sexual health':'heart'};
++const CI={'GP':'steth','Dental':'tooth','Sexual health':'heart'};
+ const H=[
++{t:'Pharmacist',k:'pharmacy chemist medicine prescription pharmacy first',to:'d-pharmacy',i:'pill'},
++{t:'Urgent treatment centre',k:'utc walk-in centre urgent care centre minor injuries',to:'d-utc',i:'bandage'},
++{t:'A&E',k:'a&e accident and emergency hospital mkuh emergency department broken bone fracture x-ray xray wait waiting time',to:'d-ae',i:'alert'},
++{t:'Toothache',k:'tooth dentist dental teeth emergency',to:'d-tooth',i:'tooth'},
++{t:'Mental health crisis – 111, option 2',k:'suicide self harm urgent',to:'d-mind',i:'chat'},
++{t:'NHS 111',k:'111 advice out of hours urgent not sure',to:'d-111',i:'phone'},
++{t:'Talking Therapies',k:'anxiety depression therapy counselling cbt stress low mood',to:'mental-health',i:'chat'},
+ {t:'Emergency – call 999',k:'999 emergency ambulance heart attack stroke chest pain bleeding unconscious',to:'help',i:'siren'},
+ {t:'Samaritans – 116 123',k:'samaritans talk listen lonely suicide crisis',to:'mental-health',i:'chat'},
+ {t:'Shout – text 85258',k:'shout text crisis anxiety panic',to:'mental-health',i:'chat'}
+@@ -636,63 +627,47 @@ C.sort((a,b)=>a.n.localeCompare(b.n));
+ const by={};
+ C.forEach(c=>{by[c.id]=c;});
+ 
+-/* Health A to Z */
+-const lettersEl=$('#letters'),azEl=$('#azgrid');
+-const has=new Set(C.map(c=>c.n[0].toUpperCase()));
+-let L='';
+-function drawLetters(){
+-  lettersEl.innerHTML=`<button class="lt all" type="button" data-l="" aria-pressed="${!L}">All</button>`+
+-    [...has].sort().map(x=>`<button class="lt" type="button" data-l="${x}" aria-pressed="${L===x}" aria-label="Conditions starting with ${x}">${x}</button>`).join('');
++/* Days when surgeries are shut. Add each year's from gov.uk/bank-holidays; 26 December always goes in. */
++const SHUT={'2026-12-25':'Christmas Day','2026-12-26':'Boxing Day','2026-12-28':'Bank holiday','2027-01-01':'New Year’s Day','2027-03-26':'Good Friday','2027-03-29':'Easter Monday','2027-05-03':'Bank holiday','2027-05-31':'Bank holiday','2027-08-30':'Bank holiday','2027-12-25':'Christmas Day','2027-12-26':'Boxing Day','2027-12-27':'Bank holiday','2027-12-28':'Bank holiday'};
++const day=n=>new Date(Date.now()+n*864e5).toLocaleDateString('sv-SE',{timeZone:'Europe/London'});
++{
++const now=SHUT[day(0)],next=SHUT[day(1)],d=$('#day');
++if(now||next){
++  d.innerHTML=(now?`${now}. GP surgeries are shut and fewer pharmacies open.`:`GP surgeries are shut tomorrow and fewer pharmacies open. Collect medicines today.`)+' <a href="https://www.nhs.uk/service-search/pharmacy/find-a-pharmacy">Check pharmacy hours</a>';
++  d.hidden=false;
++}
+ }
++/* Conditions */
++const azEl=$('#azgrid');
+ function drawAZ(){
+-  azEl.innerHTML=C.filter(c=>!L||c.n[0].toUpperCase()===L).map(c=>`<a class="cc" href="#${c.id}"><b>${esc(c.n)}</b><span class="s">${esc(c.sum)}</span>${c.pf?'<span class="tag">Pharmacy First</span>':''}</a>`).join('');
++  azEl.innerHTML=C.map(c=>`<a class="cc" href="#${c.id}">${esc(c.n)}${c.pf?'<span class="tag">Pharmacist</span>':''}</a>`).join('');
+ }
+-lettersEl.addEventListener('click',e=>{
+-  const b=e.target.closest('button[data-l]');
+-  if(!b||b.disabled)return;
+-  L=b.dataset.l===L?'':b.dataset.l;
+-  drawLetters();drawAZ();
+-  const f=lettersEl.querySelector(`[data-l="${L}"]`);
+-  if(f)f.focus();
+-});
+-
+-/* Find care */
+-const chipsEl=$('#chips'),sEl=$('#sgrid');
+-const CATS=['All','Emergency','Urgent care','Pharmacy','GP','Dental','Mental health','Sexual health'];
+-let K='All';
++/* GP, dentist, sexual health */
++const sEl=$('#sgrid');
+ const row=(i,t)=>`<p class="m">${ic(i)}<span>${esc(t)}</span></p>`;
+-function drawChips(){
+-  chipsEl.innerHTML=CATS.map(c=>`<button class="fc" type="button" data-c="${c}" aria-pressed="${K===c}">${c}</button>`).join('');
+-}
+ function card(s){
+   return `<article class="sc" id="s-${s.id}"><div class="top"><span class="tl${s.c==='Emergency'?' e':''}">${ic(CI[s.c])}</span><span class="cat">${esc(s.c)}</span></div><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p>${s.a?row('pin',s.a):''}${s.h?row('clock',s.h):''}${s.p?row('phone',s.p):''}<div class="acts">${s.l.map((x,i)=>`<a class="btn ${i?'b2':'b1'}" href="${esc(x[1])}">${esc(x[0])}</a>`).join('')}</div></article>`;
+ }
+ function drawCare(){
+-  sEl.innerHTML=S.filter(s=>K==='All'||s.c===K).map(card).join('');
++  sEl.innerHTML=S.map(card).join('');
+ }
+-chipsEl.addEventListener('click',e=>{
+-  const b=e.target.closest('button[data-c]');
+-  if(!b)return;
+-  K=b.dataset.c;
+-  drawChips();drawCare();
+-  const f=chipsEl.querySelector(`[data-c="${K}"]`);
+-  if(f)f.focus();
+-});
+ function showService(s){
+-  K=s.c;drawChips();drawCare();
+   const el=document.getElementById('s-'+s.id);
+-  if(!el)return;
+   el.scrollIntoView({behavior:sm(),block:'center'});
+   el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
+ }
+-
++function goTo(id){
++  const el=document.getElementById(id);
++  if(el.matches('details'))el.open=true;
++  el.scrollIntoView({behavior:sm(),block:'start'});
++}
+ /* Search */
+ const q=$('#q'),res=$('#qres');
+ let nav=false,last=null,isOpen=false;
+ const IDX=[
+   ...C.map(c=>({t:c.n,k:(c.n+' '+c.k).toLowerCase(),ty:'Condition',i:'book',go:()=>{nav=true;last=null;location.hash=c.id;}})),
+   ...S.map(s=>({t:s.n,k:(s.n+' '+s.k+' '+s.c).toLowerCase(),ty:s.c,i:CI[s.c],go:()=>showService(s)})),
+-  ...H.map(h=>({t:h.t,k:(h.t+' '+h.k).toLowerCase(),ty:'Help',i:h.i,go:()=>document.getElementById(h.to).scrollIntoView({behavior:sm(),block:'start'})}))
++  ...H.map(h=>({t:h.t,k:(h.t+' '+h.k).toLowerCase(),ty:'Help',i:h.i,go:()=>goTo(h.to)}))
+ ];
+ let hits=[],sel=-1;
+ function search(v){
+@@ -730,7 +705,7 @@ q.addEventListener('keydown',e=>{
+ });
+ res.addEventListener('mousedown',e=>{if(e.target.closest('.r'))e.preventDefault();});
+ res.addEventListener('click',e=>{const b=e.target.closest('.r');if(b)pick(hits[+b.dataset.i]);});
+-$('#sbtn').addEventListener('click',()=>{scrollTo({top:0,behavior:sm()});q.focus({preventScroll:true});});
++$('#sbtn').addEventListener('click',()=>{goTo('a-z');q.focus({preventScroll:true});});
+ 
+ /* Condition sheet, opened by #condition in the address */
+ const ov=$('#ov'),sheet=$('#sheet'),shT=$('#sh-t'),shB=$('#sh-b'),shX=$('#sh-x');
+@@ -739,13 +714,15 @@ const marks=(a,i)=>a.map(x=>`<li>${ic(i)}<span>${esc(x)}</span></li>`).join('');
+ const hd=(i,t)=>`<h3>${ic(i)}<span>${esc(t)}</span></h3>`;
+ function body(c){
+   let h=`<p class="sum">${esc(c.sum)}</p>`;
++  const ph=`<div class="box">${hd('pill',c.pf?'A pharmacist can treat this':'A pharmacist can help')}${c.pf?`<p>${esc(c.pf)}</p>`:`<p>${esc(c.ph)}</p>`}${c.pf?'<p class="pfl">Ring first and ask if they can see you today.</p>':''}<div class="acts"><a class="btn b1" href="https://www.nhs.uk/service-search/pharmacy/find-a-pharmacy">Find a pharmacy</a></div></div>`;
++  if(c.pf)h+=ph;
+   h+=`<h3 class="t">${esc(c.ckT||'Symptoms')}</h3><ul class="dots">${li(c.sx)}</ul>`;
+   h+=`<h3 class="t">Things you can do yourself</h3><ul class="mk">${marks(c.self,'check')}</ul>`;
+   if(c.no)h+=`<h3 class="t">Avoid</h3><ul class="mk no">${marks(c.no,'x')}</ul>`;
+-  h+=`<div class="box">${hd('pill','A pharmacist can help')}<p>${esc(c.ph)}</p>${c.pf?`<p class="pfl"><b>Pharmacy First.</b> ${esc(c.pf)}</p>`:''}</div>`;
++  if(!c.pf)h+=ph;
+   if(c.gp)h+=`<div class="box">${hd('steth','See a GP if')}<ul class="dots">${li(c.gp)}</ul></div>`;
+-  if(c.urg)h+=`<div class="box u">${hd(c.urgI||'phone',c.urgT||'Ask for an urgent GP appointment or contact 111 if')}<ul class="dots">${li(c.urg)}</ul></div>`;
+-  if(c.em)h+=`<div class="box e">${hd('siren','Call 999 or go to A&E if')}<ul class="dots">${li(c.em)}</ul>${c.emN?`<p class="emn">${esc(c.emN)}</p>`:''}</div>`;
++  if(c.urg)h+=`<div class="box u">${hd(c.urgI||'phone',c.urgT||'Ask for an urgent GP appointment or contact 111 if')}<ul class="dots">${li(c.urg)}</ul>${c.ae?'<p class="emn">Milton Keynes’ urgent treatment centre has no X-ray.</p>':''}<div class="acts">${c.ae?`<a class="btn b1" href="#d-ae">A&amp;E and its wait</a>`:'<a class="btn b1" href="tel:111">Call 111</a>'}</div></div>`;
++  if(c.em)h+=`<div class="box e">${hd('siren','Call 999 or go to A&E if')}<ul class="dots">${li(c.em)}</ul>${c.emN?`<p class="emn">${esc(c.emN)}</p>`:''}<div class="acts"><a class="btn be" href="tel:999">Call 999</a></div></div>`;
+   h+=`<a class="ext" href="https://www.nhs.uk/conditions/${c.nhs}/">Read the full guidance on nhs.uk${ic('arrow')}</a>`;
+   h+=`<p class="fine">General guidance, not a diagnosis. If you’re worried, speak to a pharmacist, your GP or 111.</p>`;
+   return h;
+@@ -774,6 +751,8 @@ function closeSheet(){
+ function route(){
+   const c=by[decodeURIComponent(location.hash.slice(1))];
+   if(c)show(c);else if(isOpen)hide();
++  const d=document.getElementById(location.hash.slice(1));
++  if(d&&d.matches('.door'))goTo(d.id);
+ }
+ addEventListener('hashchange',route);
+ document.addEventListener('click',e=>{
+@@ -796,7 +775,7 @@ document.addEventListener('keydown',e=>{
+ 
+ /* Phone tab bar follows the section in view */
+ const tabs=[...document.querySelectorAll('.tabs a')];
+-const zone={'top':'top','help':'top','a-z':'a-z','care':'care','mental-health':'mental-health'};
++const zone={'top':'top','a-z':'a-z','care':'care','mental-health':'mental-health'};
+ const spy=new IntersectionObserver(es=>{
+   es.forEach(en=>{
+     if(!en.isIntersecting)return;
+@@ -808,7 +787,7 @@ Object.keys(zone).forEach(id=>{const el=document.getElementById(id);if(el)spy.ob
+ 
+ addEventListener('claude:export',e=>e.detail.setRows('#azgrid',C.map(c=>({Condition:c.n,Summary:c.sum,'NHS guidance':'https://www.nhs.uk/conditions/'+c.nhs+'/'}))));
+ 
+-drawLetters();drawAZ();drawChips();drawCare();route();
++drawAZ();drawCare();route();
+ }
+ </script>
+ </body>
