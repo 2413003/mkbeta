@@ -4,15 +4,26 @@ Being worked up, not open. The evidence, the seven answers and every detail's Ye
 the MK Engine doc. This folder holds what is built.
 
 Who it is for: a child of 7 to 11 whose parent says "he has no friends". What they want: one friend, who asks to see them again.
-What it is: two children of about the same age who love the same thing meet at an MK Chess evening and finish a mission that
-needs them both. A parent stays with each.
+What it is: the parent invites one child theirs already knows. At an MK Chess evening the two get a mission made of what each of
+them loves, with half each, so neither can finish alone. A grown-up stays with each, and they sit together.
 
+Why invite, not match (24 December 2026): no parent we read had matched strangers. Those who got somewhere invited one child theirs
+already knew, gave them something to do, and kept arranging it. It also means one booking is enough to run an evening.
+
+- `index.html`, `duo.css`, `duo.js`: the page. Choose an evening, send the invite, book when they've said yes. How many missions a
+  pair has had is kept on that phone only.
+- `config.js`: the evenings and the price.
 - `mission.js` writes the mission. Each child holds half of a picture, half of a map's clues and half of a code, and it checks that
-  neither half is enough. Clues suit each child's own age.
-- `stuff.js` holds the interests: nine things, two pictures and two jokes each. Each interest has enough for one evening and one
-  picture to take home, so a pair's second evening on the same interest needs more pictures first.
-- `print/` is the host's page: type in the pairs, press Print. Out come the children's sheets, the parents' slips, the picture that
-  goes home in two halves, and the host's own page with what to do and say, minute by minute. Nothing is saved or sent.
-- `../../_tests/duo.js` checks 488 missions, then prints an evening and plays it from the paper.
+  neither half is enough. Clues suit each child's own age. The picture is the guest's favourite thing first, and they take turns after that.
+- `stuff.js` holds eight favourite things, with nine objects, four pictures and four jokes each. Two children with different ones get four
+  evenings before a picture comes round again; with the same one, two. More pictures here is all it takes to go further.
+- `print/` is the host's page. A booking's email has a link that fills it in, and Print does the rest: the children's sheets, a card
+  for each grown-up with the next three evenings, the picture that goes home in two halves, and the host's own page, minute by minute.
+  What it is given stays in the browser.
+- `../../_tests/duo.js` does all of it from the invite to the answer, at the address it will have.
 
-Not built yet: the sign-up page and the matching. Not known yet: how long a mission takes real children, and how loud the room is.
+To open it, once Galen has said yes: move this folder to `duo/` (nothing in it needs changing), set `from` in `config.js`, add its tile
+and its line in `sitemap.xml`, and say on the privacy page that a booking holds two children's first names and ages.
+
+Not known yet: how long a mission takes real children, how loud each room is, whether the other family says yes, and what a child
+with nobody to invite should do. Not built yet: paying, from the second evening on.

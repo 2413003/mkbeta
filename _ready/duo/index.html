@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MK Duo | A mission for two children, in Milton Keynes</title>
+<meta name="description" content="Invite one friend. They get half a mission each, so neither can finish without the other. Ages 7 to 11, three evenings a month in Milton Keynes.">
+<link rel="canonical" href="https://mkbeta.co.uk/duo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MK Duo">
+<meta property="og:title" content="A mission for two">
+<meta property="og:description" content="They get half each, so neither can finish without the other. Ages 7 to 11, in Milton Keynes.">
+<meta property="og:url" content="https://mkbeta.co.uk/duo/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230b7a6b'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='16' cy='16' r='5'/%3E%3Ccircle cx='32' cy='16' r='5'/%3E%3Ccircle cx='48' cy='16' r='5'/%3E%3Ccircle cx='16' cy='32' r='5'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3Ccircle cx='48' cy='32' r='5'/%3E%3Ccircle cx='16' cy='48' r='5'/%3E%3Ccircle cx='32' cy='48' r='5'/%3E%3Ccircle cx='48' cy='48' r='5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/sora.woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/mk.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="duo.css">
+<script src="config.js" defer></script>
+<script src="../assets/js/mk.js" defer></script>
+<script src="stuff.js" defer></script>
+<script src="mission.js" defer></script>
+<script src="duo.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+<script src="../assets/js/header.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mkh-host"><div class="mkh"><div class="mkh-bar">
+<a class="mkh-brand" href="./"><svg viewBox="0 0 13 13" aria-hidden="true" focusable="false"><rect width="13" height="13" rx="3.4"/></svg><span>MK Duo</span></a>
+</div></div></header>
+
+<main id="main">
+<section class="hero squared on-blue"><div class="hero-in">
+<div><a class="tag" href="../"><b>MK Beta</b>New. Help shape it</a>
+<h1>Invite one friend, we’ve got the rest</h1>
+<p class="hero-lede">A mission for two, ages 7 to 11. They get half each, so neither can finish without the other. Your first evening is free.</p></div>
+<form class="join" id="join" novalidate aria-label="Invite and book" data-ask="A table for two, please." data-send="Book our table" data-question="off">
+<div class="one-box">
+<label class="field"><span>Evening, 6 to 7.15pm</span><select id="evening" data-label="Evening"></select></label>
+<button type="button" class="btn" id="invite">Send an invite</button>
+<button type="button" class="btn quiet" id="yes" aria-expanded="false" aria-controls="book">They’ve said yes</button>
+<div id="book" hidden>
+<fieldset><legend class="legend">Your child</legend><div class="kid"><input name="name0" maxlength="14" autocomplete="off" placeholder="First name" aria-label="Your child’s first name"><select name="age0" aria-label="Your child’s age"></select><select name="love0" aria-label="What your child loves"></select></div></fieldset>
+<fieldset><legend class="legend">Their friend</legend><div class="kid"><input name="name1" maxlength="14" autocomplete="off" placeholder="First name" aria-label="Their friend’s first name"><select name="age1" aria-label="Their friend’s age"></select><select name="love1" aria-label="What their friend loves"></select></div></fieldset>
+<label class="field"><span>Your email</span><input type="email" name="email" autocomplete="email"></label>
+<input type="hidden" name="children" data-label="Children"><input type="hidden" name="print" data-label="Print their mission">
+<div><p class="err" role="alert" hidden></p><button class="btn">Book our table</button><p class="note"></p></div>
+</div>
+</div>
+<div class="done" tabindex="-1" hidden><h2>It’s booked</h2><p id="booked"></p><p>Just turn up. Everything’s on the table.</p></div>
+<div class="after" hidden><p></p><button type="button" class="btn quiet small">Copy message</button></div>
+</form>
+</div></section>
+
+<section class="sec" aria-labelledby="half-h"><div class="wrap">
+<h2 id="half-h">Half each</h2>
+<p class="sub">They tell each other what to colour, and find out what it is.</p>
+<div class="halves" id="halves" role="img" aria-label="One child’s squares, the other child’s squares, and the two together making a picture of a cat"></div>
+</div></section>
+
+<section class="sec" id="questions" aria-labelledby="faq-h"><div class="wrap ask"><h2 id="faq-h">Common questions</h2>
+<div class="faq">
+<details><summary>Do we stay?</summary><p>Yes. A grown-up stays with each child, and you sit together while they get on.</p></details>
+<details><summary>What does it cost?</summary><p>Your first evening is free. After that it’s <span data-price="pair"></span> for both children, and grown-ups are free.</p></details>
+<details><summary>What if one of them can’t read well?</summary><p>You can read their half out for them.</p></details>
+<details><summary>My child is autistic. Is it right for them?</summary><p>It’s for any child of 7 to 11. It’s one friend at one table, but there are other people in the room, and our hosts are DBS checked, not trained in autism.</p></details>
+<details><summary>What does beta mean?</summary><p>MK Duo is new, so it starts in <a href="../">MK Beta</a>. Try it, then <a href="../feedback/" data-feedback>tell us what to change</a>.</p></details>
+</div></div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+<nav aria-label="Footer"><a href="../feedback/" data-feedback>Feedback</a><a href="../privacy/">Privacy</a><a href="#join" data-contact>Contact</a><a href="../">MK Beta</a></nav>
+<p>MK, Milton Keynes</p>
+</div></footer>
+</body>
+</html>

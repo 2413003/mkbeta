@@ -7,7 +7,7 @@ From the top of the repo:
     export NO_PROXY=127.0.0.1,localhost NODE_PATH=/opt/npm-tools/node_modules
     node _tests/pages.js    # every page at 320, 390 and 1280px: script errors, sideways scrolling, dead links
     node _tests/forms.js    # MK Beta's two forms: sending, mistakes, a failed post, feedback about one service
-    node _tests/duo.js      # MK Duo (in _ready/): writes and solves 488 missions, then prints an evening and plays it from the paper
+    node _tests/duo.js      # MK Duo (in _ready/): invite, book, print from the booking's link, then play the printed missions; 240 more solved
 
 Each prints "clean", or lists what is wrong. Pictures go to /tmp/mkbeta-shots. When a service is added here,
 add it to pages.js and write a test that uses it from start to finish. MK Math's tests are in its own repo.

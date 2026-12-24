@@ -1,5 +1,9 @@
 /* MK Duo: writes a mission for two children that neither can finish alone.
-   mission({ seed, interest, ages: [7, 10] }) gives everything the sheets print. The same seed always gives the same mission.
+   mission({ seed, ages: [7, 10], loves: ['space', 'animals'], evening: 1 }) gives everything the sheets print. The first child is the
+   one whose parent booked and the second is their guest. The same words always give the same mission.
+
+   It is made of what both of them love. On their first evening the picture is the guest's, the joke is the other child's, and the
+   map has some of each; next time they swap. evenings(loves) says how many evenings they get before a picture comes round again.
 
    Every mission is checked before it is given out:
    - the picture: each child holds half the squares, mixed up, so half looks like nothing
@@ -57,7 +61,7 @@
   function map(things, levels, r) {
     var rows = Math.min(levels[0], levels[1]) === 1 ? 2 : 3, n = rows * COLS;
     for (var tries = 0; tries < 4000; tries++) {
-      var names = shuffle(things, r).slice(0, n), p = shuffle(names.map(function (_, i) { return i; }), r), star = Math.floor(r() * n);
+      var names = shuffle(things.slice(0, n), r), p = shuffle(names.map(function (_, i) { return i; }), r), star = Math.floor(r() * n);
       function clue(lv) { for (;;) { var k = KINDS[lv], t = k[Math.floor(r() * k.length)], x = Math.floor(r() * n), y = Math.floor(r() * n), c;
         if (/row$|col$/.test(t) && !/same|diff/.test(t)) c = { t: t, x: x, n: Math.floor(r() * (/row/.test(t) ? rows : COLS)) }; else { if (x === y) continue; c = { t: t, x: x, y: y }; }
         if (rows === 2 && t === 'notrow') continue; if (holds(c, p)) return c; } }
@@ -93,11 +97,24 @@
     throw new Error('no code for ' + answer);
   }
 
+  /* ---------- What each evening is about ---------- */
+  function per(loves) { return loves[0] === loves[1] ? 2 : 1; }
+  function evenings(loves) { return Math.min(STUFF[loves[0]].pictures.length, STUFF[loves[1]].pictures.length) / per(loves); }
+  function things(loves, r) {
+    if (loves[0] === loves[1]) return shuffle(STUFF[loves[0]].things, r);
+    var a = shuffle(STUFF[loves[0]].things, r), b = shuffle(STUFF[loves[1]].things, r).filter(function (x) { return a.indexOf(x) < 0; }), out = [];
+    for (var i = 0; i < 9; i++) out.push(i % 2 ? a[i >> 1] : b[i >> 1]); return out; }
+
   function mission(o) {
-    var s = STUFF[o.interest], r = random(o.seed + '|' + o.interest + '|' + o.ages.join()), levels = o.ages.map(level);
-    var pics = shuffle(s.pictures, r), m = map(s.things, levels, r);
-    return { seed: o.seed, interest: s.name, ages: o.ages, picture: picture(pics[0], r), map: m, code: code(shuffle(s.jokes, r)[0], m, r), home: picture(pics[1], r) };
+    var loves = o.loves, n = (o.evening || 1) - 1, id = o.seed + '|' + loves.join(), r = random(id + '|' + o.ages.join() + '|' + n);
+    /* The same order every evening, so nothing comes back until all of it has been used. */
+    var always = random(id), pics = loves.map(function (k) { return shuffle(STUFF[k].pictures, always); }), jokes = loves.map(function (k) { return shuffle(STUFF[k].jokes, always); });
+    var lead = n % 2 ? 0 : 1, other = 1 - lead, same = loves[0] === loves[1], at = same ? [2 * n, 2 * n + 1] : [n, n];
+    function pic(w, i) { var l = pics[same ? 0 : w]; return l[i % l.length]; }
+    var j = jokes[same ? 0 : other], m = map(things(loves, r), o.ages.map(level), r);
+    return { ages: o.ages, loves: loves.map(function (k) { return STUFF[k].name; }), picture: picture(pic(lead, at[0]), r), map: m,
+      code: code(j[(same ? n : n >> 1) % j.length], m, r), home: picture(pic(other, at[1]), r) };
   }
-  var api = { mission: mission, interests: Object.keys(STUFF).map(function (k) { return { id: k, name: STUFF[k].name }; }) };
+  var api = { mission: mission, evenings: evenings, interests: Object.keys(STUFF).map(function (k) { return { id: k, name: STUFF[k].name }; }) };
   if (typeof module !== 'undefined') module.exports = api; else root.DUO = api;
 })(this);
