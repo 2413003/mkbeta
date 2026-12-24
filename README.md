@@ -65,6 +65,10 @@ it has closed.
 - `_ready/music/together.patch` and `test.js`: the same for `mkmusic-site` (`git apply together.patch` there). The live page asks people to wait for a first
   jam with no date, and offers teachers when there are none. This sends them to the free sessions already on every week, offers to find someone to go
   with, and says there are no teachers yet. The reasons are in the MK Music tab.
+- `_ready/chess/schools.py` and `test.js`: the same for `mkchess-site`, which is what mkchess.co.uk shows since 24 December 2026 (`python3 schools.py` there). The
+  live site says MK Chess runs school clubs, gives no price, and turns an enquiry into an email the school has to send. This says what the school
+  gets and does, sends the enquiry itself, and puts the place under each evening on Home. `schools.py terms` also shows the price, once Galen says
+  yes. Update that repo's README to match. The reasons are in the "MK Chess for schools" tab.
 - `_template/`: the starting point for a new site. Not published, because its name starts with an underscore.
 
 ## Add a service
