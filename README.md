@@ -62,6 +62,9 @@ it has closed.
 - `_ready/health/today.patch` and `test.js`: the same for `mkhealth` (`git apply today.patch` there). The live page sends a suspected broken bone to
   the urgent treatment centre, which has no X-ray and asks people to ring first. This makes the first screen "Who can see you today", with the right
   place, the number to ring and the hospital's live waits. The reasons are in the MK Health tab.
+- `_ready/music/together.patch` and `test.js`: the same for `mkmusic-site` (`git apply together.patch` there). The live page asks people to wait for a first
+  jam with no date, and offers teachers when there are none. This sends them to the free sessions already on every week, offers to find someone to go
+  with, and says there are no teachers yet. The reasons are in the MK Music tab.
 - `_template/`: the starting point for a new site. Not published, because its name starts with an underscore.
 
 ## Add a service

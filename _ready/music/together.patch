@@ -1,0 +1,292 @@
+diff --git a/README.md b/README.md
+index f8c1179..6ae3ec1 100644
+--- a/README.md
++++ b/README.md
+@@ -1,6 +1,6 @@
+ # MK Music
+ 
+-Lessons, jam nights and live music in Milton Keynes. Plain HTML, CSS and JavaScript, with nothing to build or install.
++Where to play music with other people in Milton Keynes, what's on, and asking for a teacher. Plain HTML, CSS and JavaScript, with nothing to build or install.
+ 
+ ## Put it live
+ 
+@@ -20,9 +20,9 @@ Each one sends itself from the page to the MK contact address through FormSubmit
+ 
+ ## What the site promises
+ 
+-- You see the teacher and the price before you book.
+-- Teachers of under-18s are DBS checked.
+-- Everyone who joins gets an email when the first jam has a date.
++- There are no teachers yet, and the Lessons page says so. Only DBS-checked teachers for under-18s.
++- MK Music runs no jam of its own. The Jams page lists free sessions other people run, so check them when you check the gigs.
++- “Go with someone”: when two people pick the same session, MK emails both to introduce them. Over-18s only. Each sees the other's first name and email address, and nobody else does.
+ 
+ ## Files
+ 
+diff --git a/assets/css/site.css b/assets/css/site.css
+index 1f4d764..7052b00 100644
+--- a/assets/css/site.css
++++ b/assets/css/site.css
+@@ -111,6 +111,9 @@ section{padding:clamp(56px,8vw,112px) var(--gap)}
+ .head .lead{margin-top:clamp(12px,1.4vw,20px)}
+ .ask{display:grid;gap:clamp(40px,4.4vw,54px)}
+ @media(min-width:1000px){.ask{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);column-gap:clamp(48px,6vw,96px);align-items:start}.ask>*{grid-column:1}.ask>.mapq{grid-column:2;grid-row:1/span var(--rows);position:sticky;top:104px}}
++/* the questions beside their heading, when there's no map */
++.side{display:grid;gap:clamp(34px,3.6vw,44px)}
++@media(min-width:1000px){.ask>.side{grid-column:2;grid-row:1}}
+ fieldset{border:0;padding:0;min-width:0}
+ legend,.q{display:block;padding:0;font-weight:600;font-size:clamp(23px,2.4vw,30px);letter-spacing:-.042em;line-height:1.15;margin-bottom:18px}
+ .q+.small,legend+.small{margin:-10px 0 18px;font-size:16px}
+diff --git a/assets/js/gigs.js b/assets/js/gigs.js
+index ae3764c..1e52787 100644
+--- a/assets/js/gigs.js
++++ b/assets/js/gigs.js
+@@ -8,13 +8,18 @@ export const VENUES={
+   mk11:{n:'MK11',a:'Kiln Farm',sq:'Kiln Farm',u:'https://www.mk11kilnfarm.com/events'},
+   stables:{n:'The Stables',a:'Wavendon',sq:'Wavendon',u:'https://stables.org/whats-on/'},
+   nine:{n:'Unit Nine',a:'Old Wolverton',sq:'Old Wolverton',u:'https://www.skiddle.com/whats-on/Milton-Keynes/Unit-Nine/'},
+-  york:{n:'York House',a:'Stony Stratford',sq:'Stony Stratford',u:'https://www.ents24.com/stony-stratford-events/york-house'}
++  york:{n:'York House',a:'Stony Stratford',sq:'Stony Stratford',u:'https://www.ents24.com/stony-stratford-events/york-house'},
++  vaults:{n:'Vaults Bar',a:'Stony Stratford',sq:'Stony Stratford',u:'https://thesongloft.com/vaults-sunday-session/'},
++  galleon:{n:'The Galleon',a:'Old Wolverton',sq:'Old Wolverton',u:'https://folkmk.co.uk/'}
+ };
+ // where each venue's links start
+ const AT={crauf:'https://www.thecraufurdarms.com/events/',mk11:'https://fixr.co/event/',stables:'https://stables.org/',nine:'https://www.skiddle.com/whats-on/Milton-Keynes/Unit-Nine/',york:'https://www.ents24.com/stony-stratford-events/york-house/'};
+ 
+ // Nights that repeat. day: 0 Sunday to 6 Saturday · nth: only that one of the month · weeks: how far ahead to show
++// The Jams page lists them in this order, so the easiest one to walk into comes first.
+ export const REGULAR=[
++  {v:'vaults',t:'Acoustic session',time:'12:30',p:'Free',day:0,weeks:6,u:'https://thesongloft.com/vaults-sunday-session/',when:'Sundays, 12:30pm',say:'Free. Take turns round the room, or just listen.'},
++  {v:'galleon',t:'Acoustic session',time:'20:30',p:'',day:4,nth:2,weeks:14,u:'https://folkmk.co.uk/',when:'Second Thursday of the month, 8:30pm',say:'Play, sing or just listen.'},
+   {v:'crauf',t:'Open mic',time:'20:00',p:'Free',day:3,weeks:6,u:'https://www.thecraufurdarms.com/gigs',when:'Wednesdays, 8pm',say:'Free. Sign up on the night.'},
+   {v:'mk11',t:'Band-e-oke: sing with a live band',time:'20:00',p:'Free',day:5,nth:1,weeks:14,u:'https://fixr.co/event/band-e-oke-get-up-sing-with-a-live-band-free-entry-tickets-837053126',when:'First Friday of the month, 8pm',say:'Free. Over-18s.'}
+ ];
+@@ -47,6 +52,7 @@ const G=`
+ 2027-01-10|10:00|Latin percussion for beginners|stables|£60|1|workshops-courses/latin-percussion-for-beginners-course-2/
+ 2027-01-10|14:00|Cajon for beginners|stables|£32|1|workshops-courses/cajon-beginners-workshop-2/
+ 2027-01-15|20:00|Boss & The Hogs (country)|mk11|||boss-the-hogs-tickets-336862899
++2027-01-15||Big Live Band Sing-Along|mk11|Free|1|mk11s-big-live-band-sing-along-free-entry-tickets-474116447
+ 2027-01-15||90s Throwbacks Night|mk11|Free||90s-throwbacks-night-free-entry-tickets-209354681
+ 2027-01-15|20:30|Alt Disco: Telly Spesh + TV Party Tonight|crauf|£8||2027-01-15-alt-disco-telly-spesh-w-slash-tv-party-tonight-the-craufurd-arms
+ 2027-01-16|14:30,20:00|Dire Streets (Dire Straits tribute)|stables|£33||events/dire-streets-3/
+@@ -179,5 +185,7 @@ export function upcoming(now=new Date()){
+   const today=iso(new Date(now.getTime()-4*36e5)),L=G.trim().split('\n').map(l=>{const [d,time,t,v,p,j,u]=l.split('|');return {d,time:time.split(',').filter(Boolean),t,v,p,join:j==='1',u:u.startsWith('http')?u:AT[v]+u}});
+   for(const r of REGULAR)for(let i=0;i<r.weeks*7;i++){const d=add(today,i);if(day(d)===r.day&&(!r.nth||Math.ceil(+d.slice(8)/7)===r.nth)&&!(r.skip||[]).includes(d))L.push({d,time:[r.time],t:r.t,v:r.v,p:r.p,join:true,u:r.u})}
+   return L.filter(g=>g.d>=today).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:(a.time[0]||'19:59')<(b.time[0]||'19:59')?-1:1)}
++/** A lesson or workshop with a teacher */
++export const workshop=g=>g.u.includes('/workshops-courses/');
+ export const clock=t=>{const [h,m]=t.split(':').map(Number);return (h%12||12)+(m?':'+String(m).padStart(2,'0'):'')+(h<12?'am':'pm')};
+ export function dayName(d,now=new Date()){const today=iso(new Date(now.getTime()-4*36e5));if(d===today)return 'Today';if(d===add(today,1))return 'Tomorrow';return new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).replace(',','')}
+diff --git a/assets/js/jams.js b/assets/js/jams.js
+index ebddf88..3822d74 100644
+--- a/assets/js/jams.js
++++ b/assets/js/jams.js
+@@ -1,4 +1,6 @@
+-import {$,ask} from './mk.js';import {upcoming,REGULAR,ALSO,VENUES} from './gigs.js';import {withDay,night} from './rows.js';
+-ask($('form'),{subject:()=>'Join the first jam',done:'We’ll email you when the first jam has a date.',open:()=>'I’d like to join the first jam. Please email me when there’s a date.'});
+-$('#regular').innerHTML=[...REGULAR.map(r=>({...r,n:VENUES[r.v].n,a:VENUES[r.v].a})),...ALSO].map(night).join('');
++import {$,ask,esc} from './mk.js';import {upcoming,REGULAR,ALSO,VENUES} from './gigs.js';import {withDay,night} from './rows.js';
++const DAYS=['Sundays','Mondays','Tuesdays','Wednesdays','Thursdays','Fridays','Saturdays'],NTH=['','First ','Second ','Third ','Fourth '],N=REGULAR.map(r=>({...r,n:VENUES[r.v].n,a:VENUES[r.v].a}));
++$('#regular').innerHTML=[...N,...ALSO].map(night).join('');
++$('#which').innerHTML=N.map(r=>`<label class="opt"><input type="radio" name="which" value="${esc(r.n+', '+r.when)}"><span>${(NTH[r.nth]||'')+DAYS[r.day]}, ${esc(r.n)}</span></label>`).join('');
+ $('#joinin').innerHTML=upcoming().filter(g=>g.join&&!REGULAR.some(r=>r.t===g.t)).slice(0,6).map(withDay).join('');
++ask($('form'),{subject:get=>`Go with someone: ${get('which')[0]}`,done:'We’ll email you if someone else picks it too. If you don’t hear from us, nobody has yet.',open:()=>'I’d like someone to go with. You can share my first name and email address with one other person who picks the same session.'});
+diff --git a/assets/js/lessons.js b/assets/js/lessons.js
+index 63d9e7f..3de0746 100644
+--- a/assets/js/lessons.js
++++ b/assets/js/lessons.js
+@@ -1,5 +1,8 @@
+-import {$,$$,ask} from './mk.js';
++import {$,$$,ask} from './mk.js';import {upcoming,workshop} from './gigs.js';import {withDay} from './rows.js';
+ const form=$('form'),pick=new URLSearchParams(location.search).get('i'),r=pick&&$(`[data-i="${CSS.escape(pick)}"]`,form);if(r)r.checked=true;
+ const what=get=>{const w=get('what')[0];return w==='other'?get('other')[0]||'music':w},cap=s=>s[0].toUpperCase()+s.slice(1),age=$('[name=age]');
+ const who=()=>{const w=$('[name=who]:checked')?.value;age.hidden=!w||w==='Me';$('#dbs').hidden=w!=='My child'};form.addEventListener('change',who);who();
+-ask(form,{done:'We’ll email you with a teacher and a price. Nothing’s booked until you say yes.',skip:['Something else','Instrument'],subject:get=>`${cap(what(get))} lessons, ${get('square')[0]}`,open:get=>{const w=what(get);return `I’d like ${w==='Singing'?'singing':w.toLowerCase()} lessons${get('who')[0]==='Me'?'':get('who')[0]==='My child'?' for my child':' for someone else'}.`}});
++ask(form,{done:'If we find a teacher near you, we’ll email you their name and price. Please don’t wait for us.',skip:['Something else','Instrument'],subject:get=>`${cap(what(get))} lessons, ${get('square')[0]}`,open:get=>{const w=what(get);return `I’d like ${w==='Singing'?'singing':w.toLowerCase()} lessons${get('who')[0]==='Me'?'':get('who')[0]==='My child'?' for my child':' for someone else'}.`}});
++// Real workshops for the instrument they picked, which they can book today
++const WORDS={Guitar:/guitar/i,Piano:/piano|keyboard/i,Drums:/drum|cajon|percussion/i,Singing:/sing|vocal/i,Violin:/violin|fiddle/i,Ukulele:/ukulele/i,Bass:/bass/i,Saxophone:/sax/i};
++const now=()=>{const w=WORDS[$('[name=what]:checked')?.value],L=w?upcoming().filter(g=>workshop(g)&&w.test(g.t)):[];$('#now').hidden=!L.length;$('#now ul').innerHTML=L.map(withDay).join('')};form.addEventListener('change',now);now();
+diff --git a/assets/js/live.js b/assets/js/live.js
+index d9ab778..6c6cef7 100644
+--- a/assets/js/live.js
++++ b/assets/js/live.js
+@@ -1,13 +1,14 @@
+ import {city,PADS,index} from './city.js';import {$,$$,mailto} from './mk.js';import {upcoming,VENUES,CHECKED} from './gigs.js';import {inDay} from './rows.js';
+-const all=upcoming(),q=new URLSearchParams(location.search),SQ=Object.fromEntries(Object.entries(VENUES).map(([k,v])=>[v.sq,k]));let show=['play','free'].includes(q.get('show'))?q.get('show'):'all',venue=VENUES[q.get('at')]?q.get('at'):null;
++const all=upcoming(),q=new URLSearchParams(location.search),SQ={};Object.entries(VENUES).forEach(([k,v])=>(SQ[v.sq]||=[]).push(k));let show=['play','free'].includes(q.get('show'))?q.get('show'):'all',venue=VENUES[q.get('at')]?.sq||null; // the grid square that's picked
+ const day=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).replace(',','');
+-const c=city($('#city'),{on:Object.keys(SQ),lock:true,label:'Venues on the map',name:i=>{const v=SQ[PADS[i][0]];return v?VENUES[v].n+', '+PADS[i][0]:PADS[i][0]},tap:i=>{const v=SQ[PADS[i][0]];if(v){venue=venue===v?null:v;draw()}}});
++const names=s=>SQ[s].map(k=>VENUES[k].n).join(' and ');
++const c=city($('#city'),{on:Object.keys(SQ),lock:true,label:'Venues on the map',name:i=>{const v=PADS[i][0];return SQ[v]?names(v)+', '+v:v},tap:i=>{const v=PADS[i][0];if(SQ[v]){venue=venue===v?null:v;draw()}}});
+ let max=40;
+-function draw(more){if(!more)max=40;const F=all.filter(g=>(show==='all'||(show==='play'?g.join:g.p==='Free'))&&(!venue||g.v===venue)),L=F.filter((g,i)=>i<max||g.d===F[max-1].d),by=new Map();L.forEach(g=>by.has(g.d)?by.get(g.d).push(g):by.set(g.d,[g]));
++function draw(more){if(!more)max=40;const F=all.filter(g=>(show==='all'||(show==='play'?g.join:g.p==='Free'))&&(!venue||VENUES[g.v].sq===venue)),L=F.filter((g,i)=>i<max||g.d===F[max-1].d),by=new Map();L.forEach(g=>by.has(g.d)?by.get(g.d).push(g):by.set(g.d,[g]));
+   $('#list').innerHTML=[...by].map(([d,G])=>`<h2 class="date">${day(d)}</h2><ul class="on">${G.map(inDay).join('')}</ul>`).join('')||'<p class="lead" style="padding-top:30px">Nothing listed like that yet.</p>';
+   $('#morerow').hidden=L.length>=F.length;
+-  const at=$('#venue');at.hidden=!venue;if(venue)at.innerHTML=`Showing ${VENUES[venue].n}. <button class="link" type="button">Show every venue</button>`;const b=$('button',at);if(b)b.onclick=()=>{venue=null;draw()};
+-  c.all(venue?[VENUES[venue].sq]:Object.keys(SQ));const u=new URLSearchParams();if(show!=='all')u.set('show',show);if(venue)u.set('at',venue);history.replaceState(null,'',location.pathname+(u+''?'?'+u:''))}
++  const at=$('#venue');at.hidden=!venue;if(venue)at.innerHTML=`Showing ${names(venue)}. <button class="link" type="button">Show every venue</button>`;const b=$('button',at);if(b)b.onclick=()=>{venue=null;draw()};
++  c.all(venue?[venue]:Object.keys(SQ));const u=new URLSearchParams();if(show!=='all')u.set('show',show);if(venue)u.set('at',SQ[venue][0]);history.replaceState(null,'',location.pathname+(u+''?'?'+u:''))}
+ $$('[name=show]').forEach(r=>{r.checked=r.value===show;r.onchange=()=>{show=r.value;draw()}});draw();$('#moredates').onclick=()=>{max+=40;draw(true)};
+ $('#checked').textContent=`Checked ${new Date(CHECKED+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}. Check with the venue before you set off.`;
+ $('#add').href=mailto('Add a gig','What’s on:\nWhere:\nDate and time:\nPrice:\nLink:');
+diff --git a/index.html b/index.html
+index 5e4f276..b47da84 100644
+--- a/index.html
++++ b/index.html
+@@ -3,11 +3,11 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+-<title>MK Music: lessons, jam nights and live music in Milton Keynes</title>
+-<meta name="description" content="Find a music teacher near you, join a jam and see what’s on in Milton Keynes.">
++<title>MK Music: jams, live music and lessons in Milton Keynes</title>
++<meta name="description" content="Play music with other people in Milton Keynes this week, and see what’s on.">
+ <meta name="theme-color" content="#FFBF23">
+ <meta property="og:title" content="MK Music: lessons, jam nights and live music in Milton Keynes">
+-<meta property="og:description" content="Find a music teacher near you, join a jam and see what’s on in Milton Keynes.">
++<meta property="og:description" content="Play music with other people in Milton Keynes this week, and see what’s on.">
+ <meta property="og:type" content="website">
+ <meta property="og:image" content="https://2413003.github.io/mkmusic-site/assets/img/share.jpg">
+ <meta name="twitter:card" content="summary_large_image">
+@@ -31,8 +31,8 @@
+ <section class="hero brass">
+ <div>
+ <h1>From first note to first gig.</h1>
+-<p class="lead">Lessons, jam nights and live music in Milton Keynes.</p>
+-<div class="keys"><a class="key black" href="lessons/">Find a teacher</a><a class="key" href="jams/">Join a jam</a><a class="key" href="live/">See what’s on</a></div>
++<p class="lead">Play with other people in Milton Keynes this week. It’s free.</p>
++<div class="keys"><a class="key black" href="jams/">Join a jam</a><a class="key" href="live/">See what’s on</a><a class="key" href="lessons/">Ask for a teacher</a></div>
+ </div>
+ <div class="stage">
+ <div id="city"></div>
+@@ -43,9 +43,9 @@
+ <div class="tiles"><div class="tile" data-play="guitar"><img src="assets/img/guitar-800.webp" width="800" height="800" alt="" loading="lazy" decoding="async"><a href="lessons/?i=guitar">Guitar</a><button class="hear" type="button" aria-label="Hear it on guitar"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="p" d="M32 60.5C27.6 60.5 24.6 57.2 21.4 52.2C15.2 42.6 8.6 30.6 5.9 20.4C3.6 11.6 7.6 6.6 15.4 4.9C20.4 3.8 26.2 3.3 32 3.3C37.8 3.3 43.6 3.8 48.6 4.9C56.4 6.6 60.4 11.6 58.1 20.4C55.4 30.6 48.8 42.6 42.6 52.2C39.4 57.2 36.4 60.5 32 60.5Z" transform="rotate(-90 32 32)"/><path class="x" d="M23 23h18v18H23z" fill="#fff" hidden/></svg></button></div><div class="tile" data-play="piano"><img src="assets/img/piano-800.webp" width="800" height="800" alt="" loading="lazy" decoding="async"><a href="lessons/?i=piano">Piano</a><button class="hear" type="button" aria-label="Hear it on piano"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="p" d="M32 60.5C27.6 60.5 24.6 57.2 21.4 52.2C15.2 42.6 8.6 30.6 5.9 20.4C3.6 11.6 7.6 6.6 15.4 4.9C20.4 3.8 26.2 3.3 32 3.3C37.8 3.3 43.6 3.8 48.6 4.9C56.4 6.6 60.4 11.6 58.1 20.4C55.4 30.6 48.8 42.6 42.6 52.2C39.4 57.2 36.4 60.5 32 60.5Z" transform="rotate(-90 32 32)"/><path class="x" d="M23 23h18v18H23z" fill="#fff" hidden/></svg></button></div><div class="tile" data-play="drums"><img src="assets/img/drums-800.webp" width="800" height="800" alt="" loading="lazy" decoding="async"><a href="lessons/?i=drums">Drums</a><button class="hear" type="button" aria-label="Hear it on drums"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="p" d="M32 60.5C27.6 60.5 24.6 57.2 21.4 52.2C15.2 42.6 8.6 30.6 5.9 20.4C3.6 11.6 7.6 6.6 15.4 4.9C20.4 3.8 26.2 3.3 32 3.3C37.8 3.3 43.6 3.8 48.6 4.9C56.4 6.6 60.4 11.6 58.1 20.4C55.4 30.6 48.8 42.6 42.6 52.2C39.4 57.2 36.4 60.5 32 60.5Z" transform="rotate(-90 32 32)"/><path class="x" d="M23 23h18v18H23z" fill="#fff" hidden/></svg></button></div><div class="tile" data-play="voice"><img src="assets/img/singing-800.webp" width="800" height="800" alt="" loading="lazy" decoding="async"><a href="lessons/?i=singing">Singing</a><button class="hear" type="button" aria-label="Hear it on voice"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="p" d="M32 60.5C27.6 60.5 24.6 57.2 21.4 52.2C15.2 42.6 8.6 30.6 5.9 20.4C3.6 11.6 7.6 6.6 15.4 4.9C20.4 3.8 26.2 3.3 32 3.3C37.8 3.3 43.6 3.8 48.6 4.9C56.4 6.6 60.4 11.6 58.1 20.4C55.4 30.6 48.8 42.6 42.6 52.2C39.4 57.2 36.4 60.5 32 60.5Z" transform="rotate(-90 32 32)"/><path class="x" d="M23 23h18v18H23z" fill="#fff" hidden/></svg></button></div><div class="tile" data-play="violin"><img src="assets/img/violin-800.webp" width="800" height="800" alt="" loading="lazy" decoding="async"><a href="lessons/?i=violin">Violin</a><button class="hear" type="button" aria-label="Hear it on violin"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="p" d="M32 60.5C27.6 60.5 24.6 57.2 21.4 52.2C15.2 42.6 8.6 30.6 5.9 20.4C3.6 11.6 7.6 6.6 15.4 4.9C20.4 3.8 26.2 3.3 32 3.3C37.8 3.3 43.6 3.8 48.6 4.9C56.4 6.6 60.4 11.6 58.1 20.4C55.4 30.6 48.8 42.6 42.6 52.2C39.4 57.2 36.4 60.5 32 60.5Z" transform="rotate(-90 32 32)"/><path class="x" d="M23 23h18v18H23z" fill="#fff" hidden/></svg></button></div><div class="tile" data-play="ukulele"><img src="assets/img/ukulele-800.webp" width="800" height="800" alt="" loading="lazy" decoding="async"><a href="lessons/?i=ukulele">Ukulele</a><button class="hear" type="button" aria-label="Hear it on ukulele"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="p" d="M32 60.5C27.6 60.5 24.6 57.2 21.4 52.2C15.2 42.6 8.6 30.6 5.9 20.4C3.6 11.6 7.6 6.6 15.4 4.9C20.4 3.8 26.2 3.3 32 3.3C37.8 3.3 43.6 3.8 48.6 4.9C56.4 6.6 60.4 11.6 58.1 20.4C55.4 30.6 48.8 42.6 42.6 52.2C39.4 57.2 36.4 60.5 32 60.5Z" transform="rotate(-90 32 32)"/><path class="x" d="M23 23h18v18H23z" fill="#fff" hidden/></svg></button></div><div class="tile" data-play="bass"><img src="assets/img/bass-800.webp" width="800" height="800" alt="" loading="lazy" decoding="async"><a href="lessons/?i=bass">Bass</a><button class="hear" type="button" aria-label="Hear it on bass"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="p" d="M32 60.5C27.6 60.5 24.6 57.2 21.4 52.2C15.2 42.6 8.6 30.6 5.9 20.4C3.6 11.6 7.6 6.6 15.4 4.9C20.4 3.8 26.2 3.3 32 3.3C37.8 3.3 43.6 3.8 48.6 4.9C56.4 6.6 60.4 11.6 58.1 20.4C55.4 30.6 48.8 42.6 42.6 52.2C39.4 57.2 36.4 60.5 32 60.5Z" transform="rotate(-90 32 32)"/><path class="x" d="M23 23h18v18H23z" fill="#fff" hidden/></svg></button></div><div class="tile" data-play="sax"><img src="assets/img/saxophone-800.webp" width="800" height="800" alt="" loading="lazy" decoding="async"><a href="lessons/?i=saxophone">Saxophone</a><button class="hear" type="button" aria-label="Hear it on saxophone"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="p" d="M32 60.5C27.6 60.5 24.6 57.2 21.4 52.2C15.2 42.6 8.6 30.6 5.9 20.4C3.6 11.6 7.6 6.6 15.4 4.9C20.4 3.8 26.2 3.3 32 3.3C37.8 3.3 43.6 3.8 48.6 4.9C56.4 6.6 60.4 11.6 58.1 20.4C55.4 30.6 48.8 42.6 42.6 52.2C39.4 57.2 36.4 60.5 32 60.5Z" transform="rotate(-90 32 32)"/><path class="x" d="M23 23h18v18H23z" fill="#fff" hidden/></svg></button></div></div>
+ <section class="white else"><a class="key" href="lessons/?i=other">Something else</a></section>
+ <section class="white"><h2>On soon</h2><ul class="on" id="soon" style="margin-top:clamp(24px,3vw,40px)"></ul><p style="margin-top:28px"><a class="key" href="live/">See everything</a></p></section>
+-<section class="jam brass"><h2>Play with other people.</h2><p class="lead">Jam nights and groups for any level, even if you’ve just started.</p><div class="keys"><a class="key black" href="jams/">Join the first jam</a></div>
++<section class="jam brass"><h2>Don’t go alone.</h2><p class="lead">We’ll look for someone to go to your first jam with you.</p><div class="keys"><a class="key black" href="jams/#with">Find me someone</a></div>
+ <picture><source media="(max-width:700px)" srcset="assets/img/jam-900.webp"><img src="assets/img/jam-2200.webp" width="2200" height="1375" alt="A circle of instruments and empty stools around a cowhide rug" loading="lazy" decoding="async"></picture></section>
+-<section class="teachme brass"><div class="say"><h2>Teach music?</h2><p class="lead">Tell us what you teach and where, and we’ll match you with people nearby.</p><div class="keys"><a class="key black" href="teach/">Teach with MK Music</a></div></div>
++<section class="teachme brass"><div class="say"><h2>Teach music?</h2><p class="lead">We’re looking for our first teachers. Tell us what you teach and where.</p><div class="keys"><a class="key black" href="teach/">Teach with MK Music</a></div></div>
+ <picture><source media="(max-width:700px)" srcset="assets/img/teach-900.webp"><img src="assets/img/teach-2200.webp" width="2200" height="1375" alt="An upright piano with two stools, one for the teacher and one for you" loading="lazy" decoding="async"></picture></section>
+ </main>
+ <footer class="white">
+diff --git a/jams/index.html b/jams/index.html
+index 787c974..743e7ca 100644
+--- a/jams/index.html
++++ b/jams/index.html
+@@ -4,10 +4,10 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Jam nights and music groups in Milton Keynes | MK Music</title>
+-<meta name="description" content="Play music with other people in Milton Keynes. Join the first MK Music jam, or go to an open mic that’s already on.">
++<meta name="description" content="Free music sessions in Milton Keynes you can join this week. Play, sing or just listen.">
+ <meta name="theme-color" content="#FFBF23">
+ <meta property="og:title" content="Jam nights and music groups in Milton Keynes | MK Music">
+-<meta property="og:description" content="Play music with other people in Milton Keynes. Join the first MK Music jam, or go to an open mic that’s already on.">
++<meta property="og:description" content="Free music sessions in Milton Keynes you can join this week. Play, sing or just listen.">
+ <meta property="og:type" content="website">
+ <meta property="og:image" content="https://2413003.github.io/mkmusic-site/assets/img/share.jpg">
+ <meta name="twitter:card" content="summary_large_image">
+@@ -27,16 +27,15 @@
+ <a class="skip" href="#main">Skip to the page</a>
+ <header class="top"><a class="logo" href="../"><svg viewBox="0 0 64 64" aria-hidden="true"><clipPath id="c"><path d="M32 60.5C27.6 60.5 24.6 57.2 21.4 52.2C15.2 42.6 8.6 30.6 5.9 20.4C3.6 11.6 7.6 6.6 15.4 4.9C20.4 3.8 26.2 3.3 32 3.3C37.8 3.3 43.6 3.8 48.6 4.9C56.4 6.6 60.4 11.6 58.1 20.4C55.4 30.6 48.8 42.6 42.6 52.2C39.4 57.2 36.4 60.5 32 60.5Z"/></clipPath><path d="M32 60.5C27.6 60.5 24.6 57.2 21.4 52.2C15.2 42.6 8.6 30.6 5.9 20.4C3.6 11.6 7.6 6.6 15.4 4.9C20.4 3.8 26.2 3.3 32 3.3C37.8 3.3 43.6 3.8 48.6 4.9C56.4 6.6 60.4 11.6 58.1 20.4C55.4 30.6 48.8 42.6 42.6 52.2C39.4 57.2 36.4 60.5 32 60.5Z" fill="#fff"/><g clip-path="url(#c)"><path d="M0 0H31C35 7 31 12 33 18C35 25 28 30 21 28C15 26 12 31 5 30L0 28ZM64 20C55 18 48 22 46 29C44 36 48 39 43 44C38 48 33 47 32 53L34 64H64Z"/></g><path d="M32 60.5C27.6 60.5 24.6 57.2 21.4 52.2C15.2 42.6 8.6 30.6 5.9 20.4C3.6 11.6 7.6 6.6 15.4 4.9C20.4 3.8 26.2 3.3 32 3.3C37.8 3.3 43.6 3.8 48.6 4.9C56.4 6.6 60.4 11.6 58.1 20.4C55.4 30.6 48.8 42.6 42.6 52.2C39.4 57.2 36.4 60.5 32 60.5Z" fill="none" stroke="#000" stroke-width="4"/></svg>MK Music</a><nav aria-label="Main"><a href="../lessons/">Lessons</a><a href="../jams/" aria-current="page">Jams</a><a href="../live/">Live</a></nav></header>
+ <main id="main">
+-<section class="head brass pic"><div><h1>Join the first jam.</h1><p class="lead">Any instrument, any level. We’re picking the first dates now, so tell us what suits you.</p></div><picture><source media="(max-width:759px)" srcset="../assets/img/jam-900.webp"><img src="../assets/img/jam-2200.webp" width="2200" height="1375" alt="A circle of instruments and empty stools around a cowhide rug"></picture></section>
+-<section class="white" style="padding-top:clamp(36px,4.6vw,60px)"><form class="ask" style="--rows:5" novalidate>
+-<fieldset data-k="Plays" data-need="Pick what you play, or “Nothing yet”."><legend>What do you play?</legend><div class="opts"><label class="opt"><input type="checkbox" name="plays" value="Guitar"><span>Guitar</span></label><label class="opt"><input type="checkbox" name="plays" value="Piano or keys"><span>Piano or keys</span></label><label class="opt"><input type="checkbox" name="plays" value="Drums"><span>Drums</span></label><label class="opt"><input type="checkbox" name="plays" value="Singing"><span>Singing</span></label><label class="opt"><input type="checkbox" name="plays" value="Violin"><span>Violin</span></label><label class="opt"><input type="checkbox" name="plays" value="Ukulele"><span>Ukulele</span></label><label class="opt"><input type="checkbox" name="plays" value="Bass"><span>Bass</span></label><label class="opt"><input type="checkbox" name="plays" value="Saxophone"><span>Saxophone</span></label><label class="opt"><input type="checkbox" name="plays" value="Something else"><span>Something else</span></label><label class="opt"><input type="checkbox" name="plays" value="Nothing yet"><span>Nothing yet</span></label></div><input class="text also" name="other" aria-label="What do you play?" placeholder="What do you play?" hidden><p class="err" role="alert" hidden></p></fieldset>
+-<fieldset data-k="Sounds fun" data-need="Pick at least one."><legend>What sounds fun?</legend><div class="opts"><label class="opt"><input type="checkbox" name="fun" value="Jam night"><span>Jam night</span></label><label class="opt"><input type="checkbox" name="fun" value="Beginners’ band"><span>Beginners’ band</span></label><label class="opt"><input type="checkbox" name="fun" value="Singing group"><span>Singing group</span></label><label class="opt"><input type="checkbox" name="fun" value="Ukulele group"><span>Ukulele group</span></label><label class="opt"><input type="checkbox" name="fun" value="Acoustic circle"><span>Acoustic circle</span></label><label class="opt"><input type="checkbox" name="fun" value="Songwriters’ night"><span>Songwriters’ night</span></label></div><p class="err" role="alert" hidden></p></fieldset>
+-<fieldset data-k="Days" data-need="Pick at least one day."><legend>Which days could you make?</legend><div class="opts"><label class="opt"><input type="checkbox" name="days" value="Mon"><span>Mon</span></label><label class="opt"><input type="checkbox" name="days" value="Tue"><span>Tue</span></label><label class="opt"><input type="checkbox" name="days" value="Wed"><span>Wed</span></label><label class="opt"><input type="checkbox" name="days" value="Thu"><span>Thu</span></label><label class="opt"><input type="checkbox" name="days" value="Fri"><span>Fri</span></label><label class="opt"><input type="checkbox" name="days" value="Sat"><span>Sat</span></label><label class="opt"><input type="checkbox" name="days" value="Sun"><span>Sun</span></label></div><p class="err" role="alert" hidden></p></fieldset>
+-<fieldset data-k="Grid square" data-need="Pick your grid square." class="mapq"><legend>Which grid square are you in?</legend><p class="small">Tap the map or choose from the list.</p><select class="text" name="square" aria-label="Grid square"><option value="">Choose a grid square</option></select><div class="map"></div><p class="err" role="alert" hidden></p></fieldset>
+-<div class="f" data-k="Name" data-need="Add your name."><label class="q" for="name">Your name</label><input class="text" id="name" name="name" type="text" autocomplete="name"><p class="err" role="alert" hidden></p></div>
+-<div><button class="key black" type="submit">Join the first jam</button><p class="after" id="after" hidden></p></div>
++<section class="head brass pic"><div><h1>Play with others.</h1><p class="lead">Free, every week. You can just listen the first time.</p></div><picture><source media="(max-width:759px)" srcset="../assets/img/jam-900.webp"><img src="../assets/img/jam-2200.webp" width="2200" height="1375" alt="A circle of instruments and empty stools around a cowhide rug"></picture></section>
++<section class="white" style="padding-top:clamp(36px,4.6vw,60px)"><h2>Where to go</h2><ul class="on" id="regular" style="margin-top:clamp(24px,3vw,40px)"></ul><p class="small" style="margin-top:20px">Tap one to check it’s on before you set off.</p></section>
++<section class="white" id="with" style="padding-top:0"><form class="ask" novalidate>
++<div><h2>Go with someone</h2><p class="lead" style="margin-top:16px">Pick one. If someone else does too, we’ll email you both to introduce you.</p></div>
++<div class="side"><fieldset data-k="Session" data-need="Pick one."><legend>Which one?</legend><div class="opts" id="which"></div><p class="err" role="alert" hidden></p></fieldset>
++<div class="f" data-k="Name" data-need="Add your first name."><label class="q" for="name">First name</label><input class="text" id="name" name="name" type="text" autocomplete="given-name"><p class="err" role="alert" hidden></p></div>
++<div><p class="small" style="margin-bottom:22px">Over-18s only. We’ll share your first name and email address with that person only.</p><button class="key black" type="submit">Find me someone</button><p class="after" id="after" hidden></p></div></div>
+ </form></section>
+-<section class="white" style="padding-top:0"><h2>Already on</h2><p class="lead" style="margin:16px 0 28px">Nights you can play or sing at now.</p><ul class="on" id="regular"></ul><h3 class="date">Coming up</h3><ul class="on" id="joinin"></ul><p style="margin-top:28px"><a class="key" href="../live/?show=play">See everything you can join</a></p></section>
++<section class="white" style="padding-top:0"><h2>Coming up</h2><ul class="on" id="joinin" style="margin-top:clamp(24px,3vw,40px)"></ul><p style="margin-top:28px"><a class="key" href="../live/?show=play">See everything you can join</a></p></section>
+ </main>
+ <footer class="white">
+ <nav aria-label="More"><a href="../lessons/">Lessons</a><a href="../jams/">Jams</a><a href="../live/">Live</a><a href="../teach/">Teach</a><a data-contact href="../jams/">Contact</a></nav>
+diff --git a/lessons/index.html b/lessons/index.html
+index 2b31246..ebc791a 100644
+--- a/lessons/index.html
++++ b/lessons/index.html
+@@ -4,10 +4,10 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Music lessons in Milton Keynes | MK Music</title>
+-<meta name="description" content="Find a guitar, piano, drum, singing or any other music teacher near you in Milton Keynes. In person, for any age and level.">
++<meta name="description" content="Ask for a guitar, piano, drum, singing or any other music teacher in Milton Keynes, or book a beginners’ workshop that’s already on.">
+ <meta name="theme-color" content="#FFBF23">
+ <meta property="og:title" content="Music lessons in Milton Keynes | MK Music">
+-<meta property="og:description" content="Find a guitar, piano, drum, singing or any other music teacher near you in Milton Keynes. In person, for any age and level.">
++<meta property="og:description" content="Ask for a guitar, piano, drum, singing or any other music teacher in Milton Keynes, or book a beginners’ workshop that’s already on.">
+ <meta property="og:type" content="website">
+ <meta property="og:image" content="https://2413003.github.io/mkmusic-site/assets/img/share.jpg">
+ <meta name="twitter:card" content="summary_large_image">
+@@ -18,6 +18,8 @@
+ <link rel="stylesheet" href="../assets/css/site.css">
+ <link rel="modulepreload" href="../assets/js/lessons.js">
+ <link rel="modulepreload" href="../assets/js/mk.js">
++<link rel="modulepreload" href="../assets/js/gigs.js">
++<link rel="modulepreload" href="../assets/js/rows.js">
+ <link rel="modulepreload" href="../assets/js/city.js">
+ <link rel="modulepreload" href="../assets/js/pads.js">
+ </head>
+@@ -26,15 +28,13 @@
+ <header class="top"><a class="logo" href="../"><svg viewBox="0 0 64 64" aria-hidden="true"><clipPath id="c"><path d="M32 60.5C27.6 60.5 24.6 57.2 21.4 52.2C15.2 42.6 8.6 30.6 5.9 20.4C3.6 11.6 7.6 6.6 15.4 4.9C20.4 3.8 26.2 3.3 32 3.3C37.8 3.3 43.6 3.8 48.6 4.9C56.4 6.6 60.4 11.6 58.1 20.4C55.4 30.6 48.8 42.6 42.6 52.2C39.4 57.2 36.4 60.5 32 60.5Z"/></clipPath><path d="M32 60.5C27.6 60.5 24.6 57.2 21.4 52.2C15.2 42.6 8.6 30.6 5.9 20.4C3.6 11.6 7.6 6.6 15.4 4.9C20.4 3.8 26.2 3.3 32 3.3C37.8 3.3 43.6 3.8 48.6 4.9C56.4 6.6 60.4 11.6 58.1 20.4C55.4 30.6 48.8 42.6 42.6 52.2C39.4 57.2 36.4 60.5 32 60.5Z" fill="#fff"/><g clip-path="url(#c)"><path d="M0 0H31C35 7 31 12 33 18C35 25 28 30 21 28C15 26 12 31 5 30L0 28ZM64 20C55 18 48 22 46 29C44 36 48 39 43 44C38 48 33 47 32 53L34 64H64Z"/></g><path d="M32 60.5C27.6 60.5 24.6 57.2 21.4 52.2C15.2 42.6 8.6 30.6 5.9 20.4C3.6 11.6 7.6 6.6 15.4 4.9C20.4 3.8 26.2 3.3 32 3.3C37.8 3.3 43.6 3.8 48.6 4.9C56.4 6.6 60.4 11.6 58.1 20.4C55.4 30.6 48.8 42.6 42.6 52.2C39.4 57.2 36.4 60.5 32 60.5Z" fill="none" stroke="#000" stroke-width="4"/></svg>MK Music</a><nav aria-label="Main"><a href="../lessons/" aria-current="page">Lessons</a><a href="../jams/">Jams</a><a href="../live/">Live</a></nav></header>
+ <main id="main">
+ <form novalidate>
+-<section class="head brass" style="padding-bottom:0"><h1>Find a teacher.</h1><p class="lead">In person in Milton Keynes, for any age and level. You’ll see the teacher and the price before you book.</p>
++<section class="head brass" style="padding-bottom:0"><h1>Ask for a teacher.</h1><p class="lead">We don’t have teachers yet. Tell us what you want to learn, so we know who to look for.</p>
+ <fieldset data-k="Instrument" data-need="Pick an instrument." style="margin-top:clamp(28px,3.6vw,52px)"><legend>What do you want to learn?</legend><p class="err" role="alert" hidden></p><div class="strip"><label class="opt"><input type="radio" name="what" value="Guitar" data-i="guitar"><img src="../assets/img/guitar-400.webp" width="400" height="400" alt="" decoding="async"><span>Guitar</span></label><label class="opt"><input type="radio" name="what" value="Piano" data-i="piano"><img src="../assets/img/piano-400.webp" width="400" height="400" alt="" decoding="async"><span>Piano</span></label><label class="opt"><input type="radio" name="what" value="Drums" data-i="drums"><img src="../assets/img/drums-400.webp" width="400" height="400" alt="" decoding="async"><span>Drums</span></label><label class="opt"><input type="radio" name="what" value="Singing" data-i="singing"><img src="../assets/img/singing-400.webp" width="400" height="400" alt="" decoding="async"><span>Singing</span></label><label class="opt"><input type="radio" name="what" value="Violin" data-i="violin"><img src="../assets/img/violin-400.webp" width="400" height="400" alt="" decoding="async"><span>Violin</span></label><label class="opt"><input type="radio" name="what" value="Ukulele" data-i="ukulele"><img src="../assets/img/ukulele-400.webp" width="400" height="400" alt="" decoding="async"><span>Ukulele</span></label><label class="opt"><input type="radio" name="what" value="Bass" data-i="bass"><img src="../assets/img/bass-400.webp" width="400" height="400" alt="" decoding="async"><span>Bass</span></label><label class="opt"><input type="radio" name="what" value="Saxophone" data-i="saxophone"><img src="../assets/img/saxophone-400.webp" width="400" height="400" alt="" decoding="async"><span>Saxophone</span></label></div></fieldset></section>
+-<section class="white" style="padding-top:26px"><div class="ask" style="--rows:7">
++<section class="white" style="padding-top:26px"><div class="ask" style="--rows:5">
+ <div class="f" data-k="Something else"><label class="opt" style="display:inline-block"><input type="radio" name="what" value="other" data-i="other"><span>Something else</span></label><input class="text also" name="other" aria-label="Which instrument?" placeholder="Which instrument?" hidden><p class="err" role="alert" hidden></p></div>
+-<fieldset data-k="For" data-need="Say who it’s for."><legend>Who’s it for?</legend><div class="opts"><label class="opt"><input type="radio" name="who" value="Me"><span>Me</span></label><label class="opt"><input type="radio" name="who" value="My child"><span>My child</span></label><label class="opt"><input type="radio" name="who" value="Someone else"><span>Someone else</span></label></div><input class="text also" name="age" aria-label="How old are they?" placeholder="How old are they?" inputmode="numeric" maxlength="3" hidden><p class="small after" id="dbs" hidden>Teachers of under-18s are DBS checked.</p><p class="err" role="alert" hidden></p></fieldset>
+-<fieldset data-k="Played before" data-need="Pick the closest."><legend>Played before?</legend><div class="opts"><label class="opt"><input type="radio" name="level" value="Never"><span>Never</span></label><label class="opt"><input type="radio" name="level" value="A little"><span>A little</span></label><label class="opt"><input type="radio" name="level" value="A lot"><span>A lot</span></label></div><p class="err" role="alert" hidden></p></fieldset>
+-<fieldset data-k="Where" data-need="Pick where."><legend>Where would you like lessons?</legend><div class="opts"><label class="opt"><input type="radio" name="where" value="At home"><span>At home</span></label><label class="opt"><input type="radio" name="where" value="At the teacher’s"><span>At the teacher’s</span></label><label class="opt"><input type="radio" name="where" value="Either"><span>Either</span></label></div><p class="err" role="alert" hidden></p></fieldset>
++<div id="now" hidden><p class="q">You can book this now</p><ul class="on"></ul></div>
++<fieldset data-k="For" data-need="Say who it’s for."><legend>Who’s it for?</legend><div class="opts"><label class="opt"><input type="radio" name="who" value="Me"><span>Me</span></label><label class="opt"><input type="radio" name="who" value="My child"><span>My child</span></label><label class="opt"><input type="radio" name="who" value="Someone else"><span>Someone else</span></label></div><input class="text also" name="age" aria-label="How old are they?" placeholder="How old are they?" inputmode="numeric" maxlength="3" hidden><p class="small after" id="dbs" hidden>Only DBS-checked teachers for under-18s.</p><p class="err" role="alert" hidden></p></fieldset>
+ <fieldset data-k="Grid square" data-need="Pick your grid square." class="mapq"><legend>Which grid square are you in?</legend><p class="small">Tap the map or choose from the list.</p><select class="text" name="square" aria-label="Grid square"><option value="">Choose a grid square</option></select><div class="map"></div><p class="err" role="alert" hidden></p></fieldset>
+-<fieldset data-k="When" data-need="Pick at least one time."><legend>When suits you?</legend><div class="opts"><label class="opt"><input type="checkbox" name="when" value="Weekdays"><span>Weekdays</span></label><label class="opt"><input type="checkbox" name="when" value="After school"><span>After school</span></label><label class="opt"><input type="checkbox" name="when" value="Evenings"><span>Evenings</span></label><label class="opt"><input type="checkbox" name="when" value="Weekends"><span>Weekends</span></label></div><p class="err" role="alert" hidden></p></fieldset>
+ <div class="f" data-k="Name" data-need="Add your name." style="margin-bottom:-6px"><label class="q" for="name">Your name</label><input class="text" id="name" name="name" type="text" autocomplete="name"><p class="err" role="alert" hidden></p></div>
+ <div style="margin-top:-24px"><p class="small" style="margin-bottom:22px">Under 16? Ask a parent or guardian to send this.</p><div><button class="key black" type="submit">Ask for a teacher</button><p class="after" id="after" hidden></p></div></div>
+ </div></section>
+diff --git a/live/index.html b/live/index.html
+index d56d8c5..e761994 100644
+--- a/live/index.html
++++ b/live/index.html
+@@ -27,7 +27,7 @@
+ <a class="skip" href="#main">Skip to the page</a>
+ <header class="top"><a class="logo" href="../"><svg viewBox="0 0 64 64" aria-hidden="true"><clipPath id="c"><path d="M32 60.5C27.6 60.5 24.6 57.2 21.4 52.2C15.2 42.6 8.6 30.6 5.9 20.4C3.6 11.6 7.6 6.6 15.4 4.9C20.4 3.8 26.2 3.3 32 3.3C37.8 3.3 43.6 3.8 48.6 4.9C56.4 6.6 60.4 11.6 58.1 20.4C55.4 30.6 48.8 42.6 42.6 52.2C39.4 57.2 36.4 60.5 32 60.5Z"/></clipPath><path d="M32 60.5C27.6 60.5 24.6 57.2 21.4 52.2C15.2 42.6 8.6 30.6 5.9 20.4C3.6 11.6 7.6 6.6 15.4 4.9C20.4 3.8 26.2 3.3 32 3.3C37.8 3.3 43.6 3.8 48.6 4.9C56.4 6.6 60.4 11.6 58.1 20.4C55.4 30.6 48.8 42.6 42.6 52.2C39.4 57.2 36.4 60.5 32 60.5Z" fill="#fff"/><g clip-path="url(#c)"><path d="M0 0H31C35 7 31 12 33 18C35 25 28 30 21 28C15 26 12 31 5 30L0 28ZM64 20C55 18 48 22 46 29C44 36 48 39 43 44C38 48 33 47 32 53L34 64H64Z"/></g><path d="M32 60.5C27.6 60.5 24.6 57.2 21.4 52.2C15.2 42.6 8.6 30.6 5.9 20.4C3.6 11.6 7.6 6.6 15.4 4.9C20.4 3.8 26.2 3.3 32 3.3C37.8 3.3 43.6 3.8 48.6 4.9C56.4 6.6 60.4 11.6 58.1 20.4C55.4 30.6 48.8 42.6 42.6 52.2C39.4 57.2 36.4 60.5 32 60.5Z" fill="none" stroke="#000" stroke-width="4"/></svg>MK Music</a><nav aria-label="Main"><a href="../lessons/">Lessons</a><a href="../jams/">Jams</a><a href="../live/" aria-current="page">Live</a></nav></header>
+ <main id="main">
+-<section class="head brass live"><div><h1>Live in Milton&nbsp;Keynes.</h1><p class="lead" id="count">Gigs, open mics and workshops. Tap a black square to see one venue.</p><div class="opts" role="group" aria-label="Show" id="show" style="--side:#E8DCC0;margin-top:26px"><label class="opt"><input type="radio" name="show" value="all" checked><span>Everything</span></label><label class="opt"><input type="radio" name="show" value="play"><span>Join in</span></label><label class="opt"><input type="radio" name="show" value="free"><span>Free</span></label></div></div><div id="city"></div></section>
++<section class="head brass live"><div><h1>Live in Milton&nbsp;Keynes.</h1><p class="lead" id="count">Gigs, open mics and workshops. Tap a black square to see what’s on there.</p><div class="opts" role="group" aria-label="Show" id="show" style="--side:#E8DCC0;margin-top:26px"><label class="opt"><input type="radio" name="show" value="all" checked><span>Everything</span></label><label class="opt"><input type="radio" name="show" value="play"><span>Join in</span></label><label class="opt"><input type="radio" name="show" value="free"><span>Free</span></label></div></div><div id="city"></div></section>
+ <section class="white" style="padding-top:clamp(20px,2.4vw,32px)"><p id="venue" hidden></p><div class="days" id="list"></div><p style="margin-top:30px" id="morerow" hidden><button class="key" type="button" id="moredates">Show more dates</button></p><noscript><p>Turn on JavaScript to see the list, or go straight to <a href="https://www.thecraufurdarms.com/gigs">The Craufurd Arms</a>, <a href="https://www.mk11kilnfarm.com/events">MK11</a> or <a href="https://stables.org/whats-on/">The Stables</a>.</p></noscript>
+ <p class="small" id="checked" style="margin-top:34px"></p>
+ <p style="margin-top:30px"><a class="key" id="add" data-contact href="../jams/">Add your gig, free</a></p></section>
+diff --git a/teach/index.html b/teach/index.html
+index c3aadfa..3c12c70 100644
+--- a/teach/index.html
++++ b/teach/index.html
+@@ -4,10 +4,10 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Teach music in Milton Keynes | MK Music</title>
+-<meta name="description" content="Teach an instrument or singing in Milton Keynes? Tell us what and where, and we’ll match you with people nearby.">
++<meta name="description" content="Teach an instrument or singing in Milton Keynes? We’re looking for our first teachers. Tell us what you teach and where.">
+ <meta name="theme-color" content="#FFBF23">
+ <meta property="og:title" content="Teach music in Milton Keynes | MK Music">
+-<meta property="og:description" content="Teach an instrument or singing in Milton Keynes? Tell us what and where, and we’ll match you with people nearby.">
++<meta property="og:description" content="Teach an instrument or singing in Milton Keynes? We’re looking for our first teachers. Tell us what you teach and where.">
+ <meta property="og:type" content="website">
+ <meta property="og:image" content="https://2413003.github.io/mkmusic-site/assets/img/share.jpg">
+ <meta name="twitter:card" content="summary_large_image">
