@@ -33,7 +33,7 @@ So MK goes deep on one service at a time. That is now MK Math, in its own repo, 
 sit a GCSE paper written for them at MK Chess's hosted evenings, mark it, fix it, and their next one is written from it.
 
 `_retired/` holds the three closed services, complete with their tests, and isn't published. Each one's old address says
-it has closed.
+it has closed. MK Duo is there too: built, tested and dropped before it opened (25 December 2026), so it has no old address.
 
 ## What is here
 
@@ -66,6 +66,7 @@ it has closed.
 - `_tests/`: checks to run before every push. Not published either.
 - `_retired/`: closed services, kept whole. Not published.
 - `_ready/<short-name>/`: a service being worked up. Not published. It moves out, and gets its tile, only once Galen has said yes.
+- `_ready/done/`: MK Done, the service being worked up now. One page, nothing built: the visit minute by minute, and ten reasons it would fail.
 - `_ready/math/evening.py`: a tested change for `mkmath-site`, waiting for a session that can reach that repo. Run it there, run that
   repo's tests, push, then delete it from here. The reasons are in the MK Math tab under Customers in the MK Engine doc.
 - `_ready/pets/estates.py` and `test.js`: the same for `mkpets`. The live page promises visits "every day, even Christmas" and a free week if one is
