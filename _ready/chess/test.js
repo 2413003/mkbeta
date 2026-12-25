@@ -57,6 +57,6 @@ for(const w of [390,1280]){
   if((await box.locator('a').first().evaluate(a=>a.href))!==U+'bletchley/')bad(w+' evening opens the wrong page');await p.wide(page);if(now.startsWith('2027-01-02'))await p.shot('joined'+page.slice(9),true);}
  p=await start('2027-01-02T10:00:00Z');await p.goto(U+'#coaching');await p.clock.runFor(1500);await p.getByText('Ongoing',{exact:true}).locator('visible=true').first().click();await p.clock.runFor(500);await p.locator('a:visible',{hasText:'Get Pro'}).first().click();await p.clock.runFor(1500);if(!/£\s*9\.99/.test(await p.innerText('#membership-section')))bad(w+' Pro button does not open the plans');
  p=await start('2027-01-02T10:00:00Z');await p.route('**/sessions.js*',r=>r.abort());await p.goto(U+'#thankyoumembership');await p.clock.runFor(1500);if(await p.locator('.mk-soon:visible').count())bad(w+' empty box without the dates');
- p=await start();await p.goto(U+'privacy/');if(!/FormSubmit emails school enquiries to us/.test(await p.innerText('main')))bad(w+' privacy');await p.wide('privacy');
+ p=await start();await p.goto(U+'privacy/');if(!/companies that run [^.]*forms/.test(await p.innerText('main')))bad(w+' privacy');await p.wide('privacy');
 }
 await b.close();console.log(n?n+' wrong':'clean')})();

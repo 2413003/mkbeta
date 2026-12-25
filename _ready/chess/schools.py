@@ -162,11 +162,8 @@ T[c] = t.rstrip('\n') + '''
 .mks-done { max-width: 640px; margin: 0; padding: 20px 24px; border-radius: 18px; background: #eefaf2; font: 600 18px/1.5 var(--mk-font); overflow-wrap: anywhere; }
 '''.replace('WIDE', '400' if TERMS else '290')
 
-# ---------- 4. Privacy: what the form sends (the page was rewritten late on 24 December 2026) ----------
-p = 'privacy/index.html'
-assert 'FormSubmit' not in read(p), 'the privacy page already names FormSubmit'
-swap(p, 'volunteer and job applications, and your emails.', 'volunteer and job applications, school enquiries, and your emails.')
-swap(p, '<p>Google, Klaviyo, Stripe, Typeform and GitHub.', '<p>FormSubmit emails school enquiries to us: your school, name and email.</p>\n<p>Google, Klaviyo, Stripe, Typeform and GitHub.')
+# ---------- 4. Privacy: nothing to change. Since the evening of 25 December 2026 it names the companies that run "our forms", which covers this one ----------
+assert re.search(r'compan(y|ies) that runs? [^.]*\bforms\b', read('privacy/index.html')), 'the privacy page no longer covers forms: add who sends the school enquiry (FormSubmit)'
 
 # ---------- 5. Home: one page for schools, where each evening is, and what a newcomer asks first ----------
 h = 'index.html'

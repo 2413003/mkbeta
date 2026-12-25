@@ -69,6 +69,10 @@ it has closed. MK Duo is there too: built, tested and dropped before it opened (
 - `_ready/done/`: MK Done, the service being worked up now. One page, nothing built: the visit minute by minute, and ten reasons it would fail.
 - `_ready/math/evening.py`: a tested change for `mkmath-site`, waiting for a session that can reach that repo. Run it there, run that
   repo's tests, push, then delete it from here. The reasons are in the MK Math tab under Customers in the MK Engine doc.
+- `_ready/food/box.py` and `test.js`: the same for `mkfood` (`python3 box.py` there). The live page starts a stranger at 24 meals for £86.25. This starts
+  them at six for £29.25, shows the hygiene rating, and adds mkfood.co.uk/gift, which sends a box to new parents: asked for the best present they were
+  given, 28 of 41 people named food. Prices, boxes and checkouts don't change. A gift promises a handwritten card, so it needs Galen's yes; its order ends
+  in `-Gift`. The reasons are in the MK Food tab.
 - `_ready/pets/estates.py` and `test.js`: the same for `mkpets`. The live page promises visits "every day, even Christmas" and a free week if one is
   missed, with nobody on record to make them. This says it hasn't started yet and asks which estate to start on. The reasons are in the MK Pets tab.
 - `_ready/health/today.patch` and `test.js`: the same for `mkhealth` (`git apply today.patch` there). The live page sends a suspected broken bone to
@@ -80,8 +84,8 @@ it has closed. MK Duo is there too: built, tested and dropped before it opened (
 - `_ready/chess/schools.py`, `soon.js` and `test.js`: the same for `mkchess-site`, which is what mkchess.co.uk shows since 24 December 2026 (`python3 schools.py` there). The
   live site says MK Chess runs school clubs, gives no price, and turns an enquiry into an email the school has to send. This says what the school
   gets and does, sends the enquiry itself, and puts the place under each evening on Home. `schools.py terms` also shows the price, once Galen says
-  yes. It also shows whoever has just joined their next three evenings. Fitted to the site again on 25 December, after its privacy page was
-  rewritten; if it stops, the site has changed again. Update that repo's README to match. The reasons are in the "MK Chess for schools" tab.
+  yes. It also shows whoever has just joined their next three evenings. Fitted to the site again on the evening of 25 December; its privacy
+  page keeps being rewritten. If it stops, the site has changed again. Update that repo's README to match. The reasons are in the "MK Chess for schools" tab.
 - `_ready/maps/index.html` and `test.js`: the same for `mkdiscover` (mkmaps.co.uk). The live page is a list with no pins until you share where you are and
   no date or address on any card, and its "Now" filter goes by a stored tick, not opening hours. Of 14 parents who said how they find clubs, 8 ask each other
   and none named a map. This is the whole site in one page: a box that searches Google Maps, the council's redway map, and what's on from Destination
