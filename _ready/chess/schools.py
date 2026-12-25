@@ -180,6 +180,9 @@ for box, place in (('last-friday-date-abbreviated', 'Unity Place, Central MK'), 
     swap(h, line, line + f'<p class="mk-place" style="font-weight:600; font-size:1.4rem;">{place}</p>')
 swap(h, '<div id="upcomingsessions1"', '<div class="mk-first" style="max-width:73rem;margin:0 auto;padding:0 16px 24px;text-align:left;font:400 17px/1.5 Sora,sans-serif;color:#000"><b style="font-weight:700">First time?</b> Just turn up. Your first visit is free, and beginners are welcome.</div><div id="upcomingsessions1"')
 
+# An old lessons screen says £37.99 a month beside a button that charges £4.99 a month for Pro. It now opens the plans, where the price is right.
+swap(h, 'href="https://buy.stripe.com/4gM14ngd451FaZy3Fy7Re08"', 'href="#membership"')
+
 # ---------- 6. After someone joins: the next three evenings and their places. Both thank-you pages showed three pictures and no date ----------
 for x in ('text388', 'text137'):
     m = re.search('<p id="' + x + '"[^>]*>Upcoming Sessions</p>', read(h))
