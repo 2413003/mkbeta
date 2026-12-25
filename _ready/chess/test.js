@@ -1,4 +1,4 @@
-// MK Chess after schools.py: a head asks for a club, and a newcomer reads Home, at 390 and 1280px.
+// MK Chess after schools.py: a head asks for a club, a newcomer reads Home, and someone joins, at 390 and 1280px.
 // In mkchess-site: python3 -I -m http.server 8801 --bind 127.0.0.1 & then: NO_PROXY=127.0.0.1 node test.js [folder for pictures]
 // Prints "clean", or what is wrong. PORT=8802 tests another copy. Nothing is really sent: formsubmit.co is answered inside the test browser.
 const {chromium}=require('playwright');let n=0;const bad=m=>{n++;console.log(m)},dir=process.argv[2],port=process.env.PORT||8801;
@@ -50,6 +50,12 @@ for(const w of [390,1280]){
   if(now.startsWith('2027-01'))for(const [id,go] of [['text105','unity-place'],['text116','bletchley'],['text132','nextevent']])if((await p.getAttribute(`#${id} a`,'href'))!=='#'+go)bad(w+' '+id+' opens the wrong evening');}
  for(const old of ['#school-chess-club','#school-clubs']){p=await start();await p.goto(U+old);await p.waitForURL('**/schools/').catch(()=>bad(w+' '+old+' stays'));}
  p=await start();await p.goto(U);await p.waitForTimeout(800);const l=p.locator('a:visible',{hasText:'Chess club for your school'});if(await l.count()!==1)bad(w+' footer link x'+await l.count());else{await l.scrollIntoViewIfNeeded();await p.shot('footer');await l.click();await p.waitForURL('**/schools/').catch(()=>bad(w+' footer link'))}
- p=await start();await p.goto(U+'privacy/');if(!/FormSubmit emails them to us/.test(await p.innerText('main')))bad(w+' privacy');await p.wide('privacy');
+ // ---- someone has just joined: three evenings with places, never a cancelled one, and nothing broken without the dates
+ const S={'2027-01-02T10:00:00Z':['Wednesday 6 January','Thursday 14 January','Friday 29 January'],'2027-03-20T10:00:00Z':['Wednesday 7 April','Thursday 8 April','Friday 30 April'],'2027-01-06T18:30:00Z':['Wednesday 6 January','Thursday 14 January','Friday 29 January']};
+ for(const page of ['#thankyoumembership','#thankyoupro'])for(const [now,want] of Object.entries(S)){p=await start(now);await p.goto(U+page);await p.clock.runFor(1500);const box=p.locator('.mk-soon:visible');await box.waitFor().catch(()=>bad(w+' no evenings '+page));
+  const got=await box.locator('a b').allInnerTexts();if(got.join()!==want.join())bad(w+' '+page+' '+now+' '+got);if(!/6:00–7:30pm, South Central Institute of Technology, MK3 6DR/.test(await box.innerText()))bad(w+' no place '+page);
+  if((await box.locator('a').first().evaluate(a=>a.href))!==U+'bletchley/')bad(w+' evening opens the wrong page');await p.wide(page);if(now.startsWith('2027-01-02'))await p.shot('joined'+page.slice(9),true);}
+ p=await start('2027-01-02T10:00:00Z');await p.route('**/sessions.js*',r=>r.abort());await p.goto(U+'#thankyoumembership');await p.clock.runFor(1500);if(await p.locator('.mk-soon:visible').count())bad(w+' empty box without the dates');
+ p=await start();await p.goto(U+'privacy/');if(!/FormSubmit emails school enquiries to us/.test(await p.innerText('main')))bad(w+' privacy');await p.wide('privacy');
 }
 await b.close();console.log(n?n+' wrong':'clean')})();

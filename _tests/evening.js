@@ -1,0 +1,25 @@
+/* MK Chess host page: the right evenings on screen, and the printed sheets, from the real feed's format. */
+const {chromium}=require('playwright-core');const fs=require('fs');const {execFileSync}=require('child_process');
+const errs=[];const ok=(v,m)=>{if(!v)errs.push(m)};
+const ev=(d,h,s,w)=>`BEGIN:VEVENT\r\nUID:${d}-${s.length}@x\r\nDTSTART:${d}T${h[0]}Z\r\nDTEND:${d}T${h[1]}Z\r\nSUMMARY:${s}\r\nLOCATION:${w}\r\nEND:VEVENT\r\n`;
+const G=['180000','193000'],B=['170000','183000'];   // winter and summer time
+const BL='South Central Institute of Technology\\, Selwyn Grove\\, Bletchley\\,\r\n  Milton Keynes MK3 6DR',NB='National Badminton Centre (Courtside Lounge\\, upstairs)\\, Bradwell\r\n  Road\\, Loughton Lodge\\, Great Holm\\, Milton Keynes MK8 9LA',UP='Urban Food Market\\, Unity Place\\, 200 Grafton Gate\\, Milton Keynes\r\n  MK9 1UP';
+const FEED='BEGIN:VCALENDAR\r\n'+ev('20270407',B,'Play Chess – Bletchley',BL)+ev('20261225',G,'Cancelled: Learn Chess – Unity Place',UP)+ev('20270106',G,'Play Chess – Bletchley',BL)+ev('20270107',G,"Adults' Chess – Lion & Sun Tavern",'Pub')+
+ ev('20270114',G,'Play Chess – National Badminton Centre',NB)+ev('20270129',G,'Learn Chess – Unity Place',UP)+ev('20270203',G,'Play Chess – Bletchley',BL)+ev('20270326',G,'Cancelled: Learn Chess – Unity Place',UP)+ev('20270408',B,'Play Chess – National Badminton Centre',NB)+'END:VCALENDAR\r\n';
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});const out='/tmp/mkbeta-shots/';fs.mkdirSync(out,{recursive:true});
+async function open(w,now,feed){const c=await b.newContext({viewport:{width:w,height:844},timezoneId:'America/New_York'});const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));
+ await p.route('https://mkchess.co.uk/calendar.ics',r=>feed===null?r.abort():r.fulfill({status:200,headers:{'access-control-allow-origin':'*'},contentType:'text/calendar',body:feed||FEED}));
+ await p.clock.install({time:new Date(now)});await p.addInitScript(()=>{window.print=()=>{window.printed=(window.printed||0)+1}});await p.goto('http://127.0.0.1:8765/evening/');await p.clock.runFor(500);return p}
+const pages=f=>+/Pages:\s+(\d+)/.exec(execFileSync('pdfinfo',[f]).toString())[1];
+for(const w of [320,390,1280]){const p=await open(w,'2026-12-27T10:00:00Z');await p.waitForSelector('.chip');ok(await p.locator('#print').isEnabled(),w+' cannot print');
+ ok((await p.locator('.chip').allInnerTexts()).join('|')==='Wed 6 January, Bletchley|Thu 14 January, National Badminton Centre|Fri 29 January, Unity Place',w+' evenings '+await p.locator('.chip').allInnerTexts());
+ ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),w+' sideways');ok(/See you on Thursday 14 January at the National Badminton Centre\?/.test(await p.innerText('#say')),w+' goodbye');
+ await p.click('#print');ok(await p.evaluate(()=>window.printed)===1,w+' print');await p.screenshot({path:out+`host-${w}.png`,fullPage:true});
+ if(w===390){for(const [n,o] of [['css',{preferCSSPageSize:true}],['phone',{format:'A4',margin:{top:'16mm',bottom:'16mm',left:'10mm',right:'10mm'}}]]){await p.pdf({path:out+`evening-${n}.pdf`,...o});ok(pages(out+`evening-${n}.pdf`)===4,n+' pages '+pages(out+`evening-${n}.pdf`))}
+  const text=execFileSync('pdftotext',['-layout',out+'evening-css.pdf','-']).toString();ok(/Bletchley, Wednesday 6 January, 6:00–7:30pm/.test(text),'sign-in heading');ok(text.split('Next game: you and').length===17,'16 cards');ok(!/6 January[^]*Next game[^]*6 January/.test(text.slice(text.indexOf('Next game'))),'card shows tonight');ok(/Friday 29 January, 6:00–7:30pm/.test(text)&&/MK8 9LA/.test(text)&&/MK9 1UP/.test(text),'card places');ok(/£2\.99 a month for all/.test(text),'card price');ok(!/Cancelled|Lion|Host an evening/.test(text),'wrong things printed')}
+ await p.locator('.chip').nth(2).click();ok(/See you on Wednesday 3 February in Bletchley\?/.test(await p.innerText('#say')),w+' last evening');await p.context().close()}
+let p=await open(390,'2027-03-20T10:00:00Z');await p.waitForSelector('.chip');ok((await p.locator('.chip').allInnerTexts()).join('|')==='Wed 7 April, Bletchley|Thu 8 April, National Badminton Centre','Good Friday '+await p.locator('.chip').allInnerTexts());
+ok(/Wednesday 7 April, 6:00–7:30pm/.test(await p.evaluate(()=>document.querySelector('#pack .when').textContent)),'summer time');
+p=await open(390,'2027-01-06T18:40:00Z');await p.waitForSelector('.chip');ok(/^Wed 6 January/.test(await p.locator('.chip').first().innerText()),'tonight is still offered during the evening');
+for(const f of [null,'nothing']){p=await open(390,'2026-12-27T10:00:00Z',f);await p.waitForSelector('#err:not([hidden])');ok(await p.locator('.chip').count()===0,'dates without a feed');await p.pdf({path:out+'evening-blank.pdf',preferCSSPageSize:true});ok(pages(out+'evening-blank.pdf')===2,'blank pages '+pages(out+'evening-blank.pdf'));ok(await p.locator('#print').isEnabled(),'cannot print blanks');ok(/Date and place/.test(execFileSync('pdftotext',[out+'evening-blank.pdf','-']).toString()),'blank date')}
+await b.close();console.log(errs.length?errs.join('\n'):'clean')})();

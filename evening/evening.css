@@ -1,0 +1,50 @@
+/* MK Chess host page, and the sheets it prints. Colours and type come from mk.css. */
+:root { --blue: #1d1d1f; --blue-deep: #000; --wash: #eefaf2; --square: #1ed760; }
+#main { max-width: 752px; padding-top: 28px; padding-bottom: 72px; }
+.lede { margin-top: 14px; font-size: clamp(18px, 2.4vw, 21px); line-height: 1.45; color: var(--mute); text-wrap: pretty; }
+.dates { margin-top: 28px; }
+#print { margin-top: 24px; min-width: 200px; }
+.err { margin-top: 20px; font-weight: 600; color: #b3221a; }
+.hint { margin-top: 12px; font-size: 16px; color: var(--mute); }
+section { margin-top: 52px; }
+h2 { font-size: 28px; }
+.say { margin-top: 12px; }
+.say li { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.say b { display: block; font: 600 16px/1.35 var(--font); color: var(--mute); }
+.say p { margin-top: 4px; text-wrap: pretty; }
+.say q, .p-say q { font-weight: 700; quotes: '“' '”'; }
+@media (max-width: 599px) { #print { width: 100%; } .chip { flex: 1 1 100%; } .chip span { width: 100%; } }
+@media (min-width: 640px) { .say li { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 16px; } .say p { margin: 0; } }
+#pack { display: none; }
+
+/* Every sheet is 190mm wide and under 262mm tall, so it still fits on one page when a phone adds its own margins. */
+@page { size: A4 portrait; margin: 10mm; }
+@media print {
+  .skip, .mkh-host, #main { display: none !important; }
+  body { font: 11pt/1.4 var(--font); color: #000; }
+  #pack { display: block; }
+  .sheet { max-width: 190mm; margin: 0 auto; break-after: page; }
+  .sheet:last-child { break-after: auto; }
+  .sheet h1 { font: 700 20pt/1.15 var(--font); letter-spacing: -.02em; }
+  .sheet .when { margin-top: 1.5mm; font-size: 11.5pt; }
+
+  .sign { width: calc(100% - .4mm); margin-top: 5mm; border-collapse: collapse; table-layout: fixed; }
+  .sign th { padding: 0 1.5mm 1.5mm 0; font: 600 9.5pt/1.25 var(--font); text-align: left; vertical-align: bottom; }
+  .sign td { height: 11.2mm; padding: 0 1mm; border: .3mm solid #777; font-size: 8.5pt; white-space: nowrap; }
+  .sign .ticks { display: flex; justify-content: space-between; }
+  .tick::before { content: ''; display: inline-block; width: 3.6mm; height: 3.6mm; margin-right: 1mm; border: .3mm solid #000; vertical-align: -.6mm; }
+  .count { display: flex; gap: 9mm; margin-top: 5mm; font: 600 12pt/1 var(--font); align-items: end; }
+  .count i { display: inline-block; width: 15mm; margin-left: 2mm; border-bottom: .3mm solid #000; }
+
+  .p-say { margin-top: 6mm; }
+  .p-say li { display: grid; grid-template-columns: 38mm 1fr; gap: 4mm; padding: 5mm 0; border-top: .3mm solid #777; font-size: 14pt; line-height: 1.4; }
+  .p-say b { font-weight: 600; }
+
+  .cards { display: grid; grid-template: repeat(4, 65mm) / repeat(2, 1fr); }
+  .card { display: flex; flex-direction: column; padding: 6mm 7mm 5mm; border: .2mm dashed #999; border-width: 0 .2mm .2mm 0; }
+  .card:nth-child(2n) { border-right: 0; } .card:nth-child(n+7) { border-bottom: 0; }
+  .card h2 { display: flex; align-items: end; gap: 2mm; font: 700 14pt/1.1 var(--font); letter-spacing: -.01em; white-space: nowrap; }
+  .card h2 i { flex: 1; border-bottom: .3mm solid #000; }
+  .card p { margin-top: 3mm; font-size: 9pt; line-height: 1.35; } .card p b { display: block; font-size: 11pt; }
+  .card .end { margin-top: auto; } .card .end span { display: block; font-weight: 700; }
+}

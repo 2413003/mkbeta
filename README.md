@@ -51,6 +51,11 @@ it has closed.
   each other (24 December 2026; the evidence is in the MK Ride tab of the MK Engine doc). `week.js` works out the week, `ride.js` is the page. The whole
   plan lives in the link after the `#`, so no name reaches us, and nothing is counted. The front page's MK Ride row opens it. mkride.co.uk is on
   Carrd and can show the same page in a frame (`ride.js` tells the frame its height), once Galen has pasted the block in that tab.
+- `evening/`: for whoever hosts an MK Chess evening, not for customers: it isn't linked, listed or in the sitemap. It prints a sign-in sheet, what
+  to say, and a card for each player with the next two evenings and room for the name of someone to play again. Club members who make a friend, or
+  whom staff speak to face to face, are far less likely to cancel (25 December 2026; the evidence is in the MK Chess tab). The ticks on the sign-in
+  sheet are the count that tab asks for. Dates come from mkchess.co.uk/calendar.ics, so a cancelled evening is never printed. The £2.99 on the
+  card is MK Chess's price: change it in `evening.js` if it changes. Nothing typed or written reaches us. Test: `_tests/evening.js`.
 - `config.js`: MK Beta's own settings: where joins and feedback are sent.
 - `<short-name>/`: one folder per service site (`index.html` for the words, `config.js` for dates, prices and sign-ups).
 - `assets/`: the shared design, font and scripts every page uses.
@@ -71,10 +76,11 @@ it has closed.
 - `_ready/music/together.patch` and `test.js`: the same for `mkmusic-site` (`git apply together.patch` there). The live page asks people to wait for a first
   jam with no date, and offers teachers when there are none. This sends them to the free sessions already on every week, offers to find someone to go
   with, and says there are no teachers yet. The reasons are in the MK Music tab.
-- `_ready/chess/schools.py` and `test.js`: the same for `mkchess-site`, which is what mkchess.co.uk shows since 24 December 2026 (`python3 schools.py` there). The
+- `_ready/chess/schools.py`, `soon.js` and `test.js`: the same for `mkchess-site`, which is what mkchess.co.uk shows since 24 December 2026 (`python3 schools.py` there). The
   live site says MK Chess runs school clubs, gives no price, and turns an enquiry into an email the school has to send. This says what the school
   gets and does, sends the enquiry itself, and puts the place under each evening on Home. `schools.py terms` also shows the price, once Galen says
-  yes. Update that repo's README to match. The reasons are in the "MK Chess for schools" tab.
+  yes. It also shows whoever has just joined their next three evenings. Fitted to the site again on 25 December, after its privacy page was
+  rewritten; if it stops, the site has changed again. Update that repo's README to match. The reasons are in the "MK Chess for schools" tab.
 - `_template/`: the starting point for a new site. Not published, because its name starts with an underscore.
 
 ## Add a service

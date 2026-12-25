@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Host an evening | MK Chess</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231ed760'/%3E%3Cg fill='%231d1d1f'%3E%3Ccircle cx='16' cy='16' r='5'/%3E%3Ccircle cx='32' cy='16' r='5'/%3E%3Ccircle cx='48' cy='16' r='5'/%3E%3Ccircle cx='16' cy='32' r='5'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3Ccircle cx='48' cy='32' r='5'/%3E%3Ccircle cx='16' cy='48' r='5'/%3E%3Ccircle cx='32' cy='48' r='5'/%3E%3Ccircle cx='48' cy='48' r='5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/sora.woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/mk.css">
+<link rel="stylesheet" href="evening.css">
+<script src="evening.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mkh-host"><div class="mkh"><div class="mkh-bar">
+<a class="mkh-brand" href="./"><svg viewBox="0 0 13 13" aria-hidden="true" focusable="false"><rect width="13" height="13" rx="3.4"/></svg><span>MK Chess host</span></a>
+</div></div></header>
+
+<main id="main" class="wrap">
+<h1>Host an evening</h1>
+<p class="lede">Nobody new sits alone, and everyone leaves with a next game.</p>
+<fieldset class="dates" id="dates" hidden><legend class="sr">Which evening?</legend><div class="chips" id="chips"></div></fieldset>
+<p class="err" id="err" role="alert" hidden></p>
+<button class="btn" type="button" id="print" disabled>Print</button>
+<p class="hint">Four sheets of A4: sign-in, what to say, and 16 cards to cut out.</p>
+
+<section aria-labelledby="say-h">
+<h2 id="say-h">What to say</h2>
+<ol class="say" id="say">
+<li><b>5:50</b><p>Stand near the door. One board ready, one chair empty.</p></li>
+<li><b>They arrive</b><p><q>Hello, have you been before?</q> Write their name and tick the visit.</p></li>
+<li><b>Then</b><p><q>How much have you played?</q> Tick it.</p></li>
+<li><b>Find a game</b><p>Walk them to someone near their level and say both names. Adults with adults, juniors with juniors. Nobody free? Play them yourself.</p></li>
+<li><b>Never played</b><p>Start with just kings and pawns, beside someone who explains.</p></li>
+<li><b>Game over</b><p><q>Same again, or someone new?</q></p></li>
+<li><b>7:15</b><p>Give everyone a card. <q>Who would you like to play again? Put your first names on each other’s cards.</q> Under 16s, only with their adult.</p></li>
+<li><b>7:25</b><p><q id="bye">See you next time?</q> Then count the ticks.</p></li>
+</ol>
+</section>
+</main>
+
+<div id="pack" aria-hidden="true"></div>
+<noscript><p class="wrap">This page needs JavaScript to print.</p></noscript>
+</body>
+</html>

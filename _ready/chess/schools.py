@@ -1,8 +1,9 @@
 # MK Chess: a schools page that answers what a head asks, and sends the enquiry itself. Home says where each evening is.
+# Whoever has just joined sees their next three evenings (soon.js, beside this file).
 # Run in the mkchess-site repo: python3 schools.py          (no price on the page)
 #                           or: python3 schools.py terms    (only after Galen says yes to showing the price, the 12 and the 16)
 # It changes nothing unless every line it looks for is still there. Test: test.js, beside this file.
-import re, sys
+import os, re, sys
 TERMS = 'terms' in sys.argv[1:]
 T = {}
 def read(f):
@@ -161,16 +162,11 @@ T[c] = t.rstrip('\n') + '''
 .mks-done { max-width: 640px; margin: 0; padding: 20px 24px; border-radius: 18px; background: #eefaf2; font: 600 18px/1.5 var(--mk-font); overflow-wrap: anywhere; }
 '''.replace('WIDE', '400' if TERMS else '290')
 
-# ---------- 4. Privacy: what the form sends ----------
+# ---------- 4. Privacy: what the form sends (the page was rewritten late on 24 December 2026) ----------
 p = 'privacy/index.html'
 assert 'FormSubmit' not in read(p), 'the privacy page already names FormSubmit'
-PRIV = re.search(r'(<(\w+)[^>]*>)Emails to us(</\2>)', read(p))
-assert PRIV, 'the privacy page has changed'
-i = read(p).rfind('<li', 0, PRIV.start()); k = read(p).index('</li>', PRIV.end()) + 5
-item = read(p)[i:k]
-assert item.count('<li') == 1 and 'Your address and what you write, so we can reply.' in item, 'the privacy page has changed'
-T[p] = read(p)[:i] + item.replace('Emails to us', 'School enquiries').replace('Your address and what you write, so we can reply.', 'Your school, name and email, so we can reply. FormSubmit emails them to us.') + read(p)[i:]
-swap(p, 'Typeform (volunteer form)', 'Typeform (volunteer form), FormSubmit (school enquiries)')
+swap(p, 'volunteer and job applications, and your emails.', 'volunteer and job applications, school enquiries, and your emails.')
+swap(p, '<p>Google, Klaviyo, Stripe, Typeform and GitHub.', '<p>FormSubmit emails school enquiries to us: your school, name and email.</p>\n<p>Google, Klaviyo, Stripe, Typeform and GitHub.')
 
 # ---------- 5. Home: one page for schools, where each evening is, and what a newcomer asks first ----------
 h = 'index.html'
@@ -183,6 +179,17 @@ for box, place in (('last-friday-date-abbreviated', 'Unity Place, Central MK'), 
     line = f'<p id="{box}" style="font-weight:600; font-size:1.4rem;"></p>'
     swap(h, line, line + f'<p class="mk-place" style="font-weight:600; font-size:1.4rem;">{place}</p>')
 swap(h, '<div id="upcomingsessions1"', '<div class="mk-first" style="max-width:73rem;margin:0 auto;padding:0 16px 24px;text-align:left;font:400 17px/1.5 Sora,sans-serif;color:#000"><b style="font-weight:700">First time?</b> Just turn up. Your first visit is free, and beginners are welcome.</div><div id="upcomingsessions1"')
+
+# ---------- 6. After someone joins: the next three evenings and their places. Both thank-you pages showed three pictures and no date ----------
+for x in ('text388', 'text137'):
+    m = re.search('<p id="' + x + '"[^>]*>Upcoming Sessions</p>', read(h))
+    assert m, 'the thank-you page has changed'
+    swap(h, m.group(0), m.group(0).replace('Upcoming Sessions', 'Your next evenings') + '<div class="mk-soon" hidden></div>')
+assert re.search(r'<script defer src="assets/js/sessions\.js', read(h)) and 'upcoming: upcoming' in read('assets/js/sessions.js'), 'sessions.js has changed'
+m = re.search(r'<script defer src="assets/js/sessions\.js[^>]*></script>', read(h))
+swap(h, m.group(0), m.group(0) + '<script defer src="assets/js/soon.js"></script>')
+swap(h, '<meta charset="utf-8" />', '<meta charset="utf-8" /><style>.mk-soon{width:min(32rem,calc(100vw - 48px));margin:12px auto 0;text-align:left;font:400 17px/1.4 Sora,sans-serif;color:#000}.mk-soon a{display:block;padding:14px 0;border-bottom:1px solid #ddd;color:inherit;text-decoration:none}.mk-soon b{display:block;font-weight:700}.mk-soon a.all{border:0;text-decoration:underline}</style>')
+T['assets/js/soon.js'] = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'soon.js'), encoding='utf-8').read()
 
 for f in T: open(f, 'w', encoding='utf-8', newline='').write(T[f])
 print('Changed:', ', '.join(T), '| price shown' if TERMS else '| no price yet')
