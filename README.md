@@ -56,6 +56,11 @@ it has closed. MK Duo is there too: built, tested and dropped before it opened (
   whom staff speak to face to face, are far less likely to cancel (25 December 2026; the evidence is in the MK Chess tab). The ticks on the sign-in
   sheet are the count that tab asks for. Dates come from mkchess.co.uk/calendar.ics, so a cancelled evening is never printed. The £2.99 on the
   card is MK Chess's price: change it in `evening.js` if it changes. Nothing typed or written reaches us. Test: `_tests/evening.js`.
+  At 6:30 the host asks the parents there whether they know anyone doing GCSE maths, and gives those who do a card for MK Math's next evening. Parents
+  arrange nearly all tutoring (93% of tutored students in one survey). Of about 15 who said how they found theirs, 9 used a tutoring site or firm, 5 people
+  they know or a local group, and none a leaflet or an advert (25 December 2026; the evidence is in the MK Math tab). So the cards are handed over, never
+  left out. Dates, price and the under-16s line come from
+  mkmath-site's `config.js`; past its `bookTo` date, or if it doesn't load, there is no maths question and no card.
 - `config.js`: MK Beta's own settings: where joins and feedback are sent.
 - `<short-name>/`: one folder per service site (`index.html` for the words, `config.js` for dates, prices and sign-ups).
 - `assets/`: the shared design, font and scripts every page uses.
@@ -69,6 +74,8 @@ it has closed. MK Duo is there too: built, tested and dropped before it opened (
 - `_ready/done/`: MK Done, the service being worked up now. One page, nothing built: the visit minute by minute, and ten reasons it would fail.
 - `_ready/math/evening.py`: a tested change for `mkmath-site`, waiting for a session that can reach that repo. Run it there, run that
   repo's tests, push, then delete it from here. The reasons are in the MK Math tab under Customers in the MK Engine doc.
+  It sets `helper: true` in that `config.js`, and the maths cards from `evening/` then promise someone to help. `evening.py adults` also says people who have
+  left school can come, once Galen says yes.
 - `_ready/food/box.py` and `test.js`: the same for `mkfood` (`python3 box.py` there). The live page starts a stranger at 24 meals for £86.25. This starts
   them at six for £29.25, shows the hygiene rating, and adds mkfood.co.uk/gift, which sends a box to new parents: asked for the best present they were
   given, 28 of 41 people named food. Prices, boxes and checkouts don't change. A gift promises a handwritten card, so it needs Galen's yes; its order ends
