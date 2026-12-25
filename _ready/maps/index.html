@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MK Maps</title>
+<meta name="description" content="Find a place, a redway or something on in Milton Keynes.">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#f7f4ef;color:#222;font:400 16px/1.5 Sora,"Segoe UI",sans-serif}
+header,main{width:min(560px,100% - 32px);margin:0 auto}
+header{display:flex;align-items:center;gap:10px;padding:14px 0;font-size:18px;font-weight:700}
+header svg{width:30px;height:30px}
+main{padding:clamp(28px,9vh,96px) 0 48px}
+h1{margin:0 0 22px;font-size:clamp(32px,9vw,46px);line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
+form{display:flex;gap:8px}
+input,button{font:inherit;color:inherit;height:58px;border-radius:29px}
+input{flex:1;min-width:0;padding:0 22px;border:1px solid #8c857c;background:#fff}
+button{width:58px;flex:none;border:0;background:#222;color:#fff;display:grid;place-items:center;cursor:pointer}
+form + p{margin:10px 0 34px 22px;color:#5c5852;font-size:14px}
+a.row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;margin-top:10px;border:1px solid #e8e2da;border-radius:24px;background:#fff;color:inherit;text-decoration:none}
+a.row b{display:block;font-weight:600}
+a.row span span{color:#5c5852;font-size:14px}
+a.row:hover{border-color:#222}
+:focus-visible{outline:3px solid #e83a2f;outline-offset:3px}
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#e83a2f"/><path fill="#fff" fill-rule="evenodd" d="M32 52 20.2 33.54A14 14 0 1 1 43.8 33.54ZM32 31.4a5.4 5.4 0 1 0 0-10.8 5.4 5.4 0 0 0 0 10.8Z"/></svg>
+  MK Maps
+</header>
+<main>
+  <h1>Find it in Milton Keynes</h1>
+  <!-- Without JavaScript this opens Google Maps at Milton Keynes. With it, it searches there for what they typed. -->
+  <form id="find" action="https://www.google.com/maps/search/" role="search">
+    <input type="hidden" name="api" value="1">
+    <input type="hidden" name="query" value="Milton Keynes">
+    <input id="what" type="search" enterkeyhint="search" autocomplete="off" placeholder="What are you after?" aria-label="What are you after?" aria-describedby="where">
+    <button aria-label="Search Google Maps"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.9-3.9"/></svg></button>
+  </form>
+  <p id="where">Opens Google Maps</p>
+  <a class="row" href="https://getaroundmk.org.uk/cycling/redways"><span><b>Walk or cycle</b><span>The council’s redway map</span></span><span aria-hidden="true">→</span></a>
+  <a class="row" href="https://www.destinationmiltonkeynes.co.uk/whats-on/"><span><b>What’s on</b><span>Destination Milton Keynes</span></span><span aria-hidden="true">→</span></a>
+</main>
+<script>
+document.getElementById('find').addEventListener('submit', function () {
+  var q = document.getElementById('what').value.trim();
+  this.elements.query.value = !q ? 'Milton Keynes' : /milton keynes|\bmk\d/i.test(q) ? q : q + ', Milton Keynes';
+});
+</script>
+</body>
+</html>

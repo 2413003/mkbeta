@@ -82,6 +82,11 @@ it has closed. MK Duo is there too: built, tested and dropped before it opened (
   gets and does, sends the enquiry itself, and puts the place under each evening on Home. `schools.py terms` also shows the price, once Galen says
   yes. It also shows whoever has just joined their next three evenings. Fitted to the site again on 25 December, after its privacy page was
   rewritten; if it stops, the site has changed again. Update that repo's README to match. The reasons are in the "MK Chess for schools" tab.
+- `_ready/maps/index.html` and `test.js`: the same for `mkdiscover` (mkmaps.co.uk). The live page is a list with no pins until you share where you are and
+  no date or address on any card, and its "Now" filter goes by a stored tick, not opening hours. Of 14 parents who said how they find clubs, 8 ask each other
+  and none named a map. This is the whole site in one page: a box that searches Google Maps, the council's redway map, and what's on from Destination
+  Milton Keynes. Copy `index.html` over the old one there, delete `app.js`, `compact-overrides.js`, `styles.css` and `config.js`, and cut that README to
+  match. Leave its database alone. The reasons are in the MK Maps tab.
 - `_template/`: the starting point for a new site. Not published, because its name starts with an underscore.
 
 ## Add a service
