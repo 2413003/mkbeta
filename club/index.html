@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A chess club at your school? | MK Chess</title>
+<meta name="description" content="Would your child like a chess club after school? Tell MK Chess in a minute.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MK Chess">
+<meta property="og:title" content="Would your child like a chess club?">
+<meta property="og:description" content="After school, for Years 3 to 6. Tell MK Chess in a minute.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231ed760'/%3E%3Cg fill='%231d1d1f'%3E%3Ccircle cx='16' cy='16' r='5'/%3E%3Ccircle cx='32' cy='16' r='5'/%3E%3Ccircle cx='48' cy='16' r='5'/%3E%3Ccircle cx='16' cy='32' r='5'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3Ccircle cx='48' cy='32' r='5'/%3E%3Ccircle cx='16' cy='48' r='5'/%3E%3Ccircle cx='32' cy='48' r='5'/%3E%3Ccircle cx='48' cy='48' r='5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/sora.woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/mk.css">
+<link rel="stylesheet" href="club.css">
+<script src="../config.js" defer></script>
+<script src="../assets/js/mk.js" defer></script>
+<script src="club.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mkh-host"><div class="mkh"><div class="mkh-bar">
+<a class="mkh-brand" href="https://mkchess.co.uk/"><svg viewBox="0 0 13 13" aria-hidden="true" focusable="false"><rect width="13" height="13" rx="3.4"/></svg><span>MK Chess</span></a>
+</div></div></header>
+
+<main id="main" class="wrap">
+
+<!-- What a parent sees, from the link their school forwards. -->
+<section id="ask" hidden>
+<p class="at" id="at"></p>
+<h1>Would your child like a chess club?</h1>
+<p class="lede" id="lede"></p>
+<ul class="facts">
+<li><b>Each week</b><span>One new idea, a mini-game, then a proper game. Beginners welcome. We bring the sets.</span></li>
+<li><b id="cost"></b><span id="cost-more"></span></li>
+<li><b>Who runs it</b><span>MK Chess, a local non-profit club. Our coaches have enhanced DBS checks.</span></li>
+</ul>
+<form class="join" id="form" novalidate aria-label="Tell MK Chess your child would like to come" data-send="They’d like to come" data-question="off">
+<div class="one-box">
+<input type="hidden" id="school-is" data-label="School">
+<fieldset id="years" data-label="Children in"><legend class="legend">Which year is your child in?</legend>
+<div class="chips"><label class="chip"><input type="checkbox" value="Year 3"><span>Year 3</span></label><label class="chip"><input type="checkbox" value="Year 4"><span>Year 4</span></label><label class="chip"><input type="checkbox" value="Year 5"><span>Year 5</span></label><label class="chip"><input type="checkbox" value="Year 6"><span>Year 6</span></label></div>
+<p class="hint">More than one child? Tap each year.</p></fieldset>
+<fieldset id="which" data-label="Could do" hidden><legend class="legend">Which days could they do?</legend>
+<div class="chips" id="which-days"></div></fieldset>
+<label class="field"><span>Your email</span><input type="email" name="email" autocomplete="email" enterkeyhint="send"></label>
+<p class="err" role="alert" hidden></p>
+<button class="btn">They’d like to come</button>
+<p class="hint" id="if"></p>
+</div>
+<div class="done" tabindex="-1" hidden><h2>Thank you</h2><p id="next"></p><p id="tell"></p><button type="button" class="btn quiet" id="share">Send it to another parent</button></div>
+<div class="after" hidden><p></p><button type="button" class="btn quiet small">Copy message</button></div>
+</form>
+<p class="hint" id="note">We use your email only for this club. It reaches us through FormSubmit. <a href="../privacy/">Privacy</a></p>
+</section>
+
+<section id="off" hidden><h1 id="off-h"></h1><p class="lede" id="off-p"></p></section>
+
+<!-- For whoever at MK Chess is talking to a school. It isn't linked from anywhere. -->
+<section id="make" hidden>
+<h1>Offer a school a club</h1>
+<p class="lede">Send one message. The school forwards it, and parents answer us.</p>
+<form id="maker" novalidate>
+<label class="field"><span>School</span><input type="text" id="school" maxlength="60" autocomplete="off" placeholder="Its full name"></label>
+<fieldset><legend class="legend">Days we could come</legend><div class="chips" id="days"></div></fieldset>
+<details id="more"><summary>Dates and price</summary>
+<div class="grid">
+<label class="field"><span>First week starts</span><input type="date" id="from"></label>
+<label class="field"><span>Last day</span><input type="date" id="to"></label>
+<label class="field"><span>Parents answer by</span><input type="date" id="by"></label>
+<label class="field"><span>£ a week</span><input type="number" id="price" min="1" max="20" step="0.5" inputmode="decimal"></label>
+<label class="field"><span>Children to start</span><input type="number" id="least" min="2" max="40" inputmode="numeric"></label>
+</div></details>
+</form>
+<p class="hint" id="need" role="status"></p>
+<div id="ready" hidden>
+<label class="field"><span>Your message to the school</span><textarea id="text" readonly></textarea></label>
+<div class="btns"><button class="btn" type="button" id="copy">Copy message</button><a class="btn quiet" id="see" target="_blank" rel="noopener">See what parents see</a></div>
+<p class="hint">Each answer is an email to MK with the school’s name in its title. It says how many children. Email every parent once you know.</p>
+</div>
+</section>
+<noscript><p class="lede">This page needs JavaScript. You can also use Contact at <a href="https://mkchess.co.uk/">mkchess.co.uk</a>.</p></noscript>
+</main>
+
+<footer class="foot"><div class="wrap">
+<nav aria-label="Footer"><a href="https://mkchess.co.uk/">MK Chess</a><a href="../privacy/">Privacy</a></nav>
+<p>© MK Chess Ltd</p>
+</div></footer>
+</body>
+</html>

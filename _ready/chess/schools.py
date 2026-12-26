@@ -55,7 +55,7 @@ new = f'''<main id="main" class="mkp-wrap">
 </div>
 <div class="mkp-top">
 {hero}
-<section class="mkp-next" aria-labelledby="h-start"><div><h2 class="mkp-next-label" id="h-start">How it starts</h2><ol class="mks-steps"><li>Tell us your school.</li><li>We write a letter to parents. You send it home.</li><li>If {enough} want to come, we agree a day and start.</li></ol></div><div class="mkp-actions"><a class="mkp-btn primary" href="#enquire">Ask about a club</a></div></section>
+<section class="mkp-next" aria-labelledby="h-start"><div><h2 class="mkp-next-label" id="h-start">How it starts</h2><ol class="mks-steps"><li>Tell us your school.</li><li>We write a message for parents. You forward it.</li><li>They answer us, so your office has nothing to collect. If {enough} want to come, we agree a day and start.</li></ol></div><div class="mkp-actions"><a class="mkp-btn primary" href="#enquire">Ask about a club</a></div></section>
 </div>
 <section class="mkp-section" aria-labelledby="h-essentials"><h2 id="h-essentials">What you get</h2><ul class="mkp-facts mks-facts">{''.join(facts)}</ul></section>
 <section class="mkp-section" id="enquire" aria-labelledby="h-enquire"><h2 id="h-enquire">Ask about a club</h2>

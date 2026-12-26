@@ -1,0 +1,46 @@
+/* MK Chess: would a school's parents like a club? Type, buttons, chips, fields, header and footer come from ../assets/css/mk.css. */
+:root { --blue: #1d1d1f; --blue-deep: #000; --wash: #eefaf2; --square: #1ed760; }
+.mkh-brand svg { fill: #1ed760; }
+#main { max-width: 672px; padding-top: 24px; padding-bottom: 24px; }
+h1 { font-size: clamp(36px, 9.6vw, 60px); letter-spacing: -.035em; }
+.at { margin-bottom: 10px; font: 600 17px/1.35 var(--font); color: #0b7a35; overflow-wrap: anywhere; }
+.lede { margin-top: 14px; font-size: clamp(18px, 2.4vw, 21px); line-height: 1.45; color: var(--mute); text-wrap: pretty; }
+.facts { margin-top: 26px; border-top: 1px solid var(--line); }
+.facts li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.facts b { display: block; font: 700 18px/1.35 var(--font); }
+.facts span { display: block; margin-top: 2px; text-wrap: pretty; }
+form { margin-top: 28px; }
+#form { padding: 22px 18px; border-radius: 24px; background: var(--panel); }
+.one-box { display: grid; gap: 22px; }
+.legend { padding: 0; font: 700 18px/1.35 var(--font); }
+.field > span { font: 700 18px/1.35 var(--font); }
+.chip span { min-height: 48px; }
+#years .chips { display: grid; grid-template-columns: repeat(4, 1fr); } #years .chip span { width: 100%; justify-content: center; padding: 8px 0; }
+.hint { font-size: 16px; line-height: 1.5; color: var(--mute); text-wrap: pretty; }
+fieldset .hint { margin-top: 10px; }
+#form .btn { width: 100%; }
+#form .err { margin: 0; }
+#if { color: var(--ink); }
+#note { margin-top: 16px; }
+.done { outline: 0; } .done p { margin-top: 10px; } .done .btn { margin-top: 18px; }
+.after { margin-top: 18px; } .after p { margin-bottom: 12px; overflow-wrap: anywhere; } #form .after .btn { width: auto; }
+
+/* The page that writes the message. */
+#maker { display: grid; gap: 24px; }
+#maker summary { min-height: 44px; display: inline-flex; align-items: center; font: 600 16px/1.3 var(--font); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; list-style: none; }
+#maker summary::-webkit-details-marker { display: none; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-top: 12px; align-items: end; }
+.grid .field > span { font-weight: 600; font-size: 16px; }
+#need { margin-top: 24px; }
+#ready { margin-top: 8px; }
+#ready textarea { height: 440px; font: 400 16px/1.5 var(--font); }
+#ready .btns { margin: 16px 0; }
+.foot { margin-top: 48px; }
+@media (min-width: 640px) {
+  #main { padding-top: 48px; }
+  #form { padding: 32px; }
+  .facts li { display: grid; grid-template-columns: 190px 1fr; gap: 20px; } .facts span { margin: 0; }
+  #form .btn { width: auto; min-width: 240px; }
+}
+@media (max-width: 479px) { #ready .btn { width: 100%; } }
+@media (max-width: 359px) { #form { padding: 20px 14px; } #years .chips { gap: 6px; } #years .chip span { font-size: 15px; } }

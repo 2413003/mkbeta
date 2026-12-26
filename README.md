@@ -69,6 +69,15 @@ MK Done is there as a plan only, dropped on 26 December 2026.
   they know or a local group, and none a leaflet or an advert (25 December 2026; the evidence is in the MK Math tab). So the cards are handed over, never
   left out. Dates, price and the under-16s line come from
   mkmath-site's `config.js`; past its `bookTo` date, or if it doesn't load, there is no maths question and no card.
+- `club/`: MK Chess for schools. Finds out whether enough children at one school want a club, with nothing for the school to collect. Like `evening/` it isn't linked,
+  listed or in the sitemap. Opened on its own it writes the message Galen sends a school that asked. The link in that message opens the same page as a parent sees it: the price,
+  the dates, how many children it takes to start, then their year, the days they could do and an email address. It never asks for a child's name. Each answer
+  arrives as an email titled with the school's name, and says how many children. Everything is in the link, so one that has been sent never changes.
+  Why: our letter asked parents to reply to the school with a name and class. At three Milton Keynes primary schools parents book an outside company's club with that
+  company, and at a fourth through the school's payment app (a 2017 page). We found the three on a booking site, so they don't show how many schools work this way. Two
+  sell five-week blocks, at £4.80 and £6 a week, and one other school's list for the first half of spring was already out in December. So a new message starts with
+  22 February to 25 March 2027 (26 December 2026; the evidence, and what counts against it, is in the "MK Chess for schools" tab of the MK Engine doc).
+  `club.js` holds those dates, the £4 and the 12: change them there. £4 and 12 are Galen's. Test: `_tests/club.js`.
 - `config.js`: MK Beta's own settings: where joins and feedback are sent.
 - `<short-name>/`: one folder per service site (`index.html` for the words, `config.js` for dates, prices and sign-ups).
 - `assets/`: the shared design, font and scripts every page uses.
@@ -100,7 +109,7 @@ MK Done is there as a plan only, dropped on 26 December 2026.
 - `_ready/chess/schools.py`, `soon.js` and `test.js`: the same for `mkchess-site`, which is what mkchess.co.uk shows since 24 December 2026 (`python3 schools.py` there). The
   live site says MK Chess runs school clubs, gives no price, and turns an enquiry into an email the school has to send. This says what the school
   gets and does, sends the enquiry itself, and puts the place under each evening on Home. `schools.py terms` also shows the price, once Galen says
-  yes. It also shows whoever has just joined their next three evenings. Fitted to the site again on 26 December; its privacy
+  yes. Its steps match `club/`: the school forwards a message and parents answer us. It also shows whoever has just joined their next three evenings. Fitted to the site again on 26 December; its privacy
   page keeps being rewritten. If it stops, the site has changed again. Update that repo's README to match. The reasons are in the "MK Chess for schools" tab.
 - `_ready/ads/close.py` and `test.js`: the same for `mkads` (`python3 close.py` there). The live page takes bookings for ads in cafés, gyms and shops, with no place on record to put
   one. This says it hasn't opened and points to owners' meetings that exist. On one forum page, someone who tried selling
