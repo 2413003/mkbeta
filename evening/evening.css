@@ -38,7 +38,7 @@ h2 { font-size: 28px; }
   .heard { gap: 3.5mm; margin-top: 6mm; font-size: 9.5pt; white-space: nowrap; } .heard i { width: 8.5mm; margin-left: 1mm; }
 
   .p-say { margin-top: 6mm; }
-  .p-say li { display: grid; grid-template-columns: 38mm 1fr; gap: 4mm; padding: 5mm 0; border-top: .3mm solid #777; font-size: 14pt; line-height: 1.4; }
+  .p-say li { display: grid; grid-template-columns: 38mm 1fr; gap: 4mm; padding: 3.8mm 0; border-top: .3mm solid #777; font-size: 14pt; line-height: 1.4; }
   .p-say b { font-weight: 600; }
 
   .poster { display: flex; flex-direction: column; height: 250mm; padding: 8mm 4mm 0; }
@@ -55,7 +55,8 @@ h2 { font-size: 28px; }
   .card h2 { display: flex; align-items: end; gap: 2mm; font: 700 14pt/1.1 var(--font); letter-spacing: -.01em; white-space: nowrap; }
   .card h2 i { flex: 1; border-bottom: .3mm solid #000; }
   .card p { margin-top: 3mm; font-size: 9pt; line-height: 1.35; } .card p b { display: block; font-size: 11pt; }
-  .card .end { margin-top: auto; } .card .end span { display: block; font-weight: 700; }
-  .maths .end { display: flex; align-items: center; gap: 4mm; } .maths .end svg { flex: none; width: 20mm; height: 20mm; }
+  .card .end { display: flex; align-items: center; gap: 4mm; margin-top: auto; font-size: 9pt; line-height: 1.25; } .card .end svg { flex: none; width: 17mm; height: 17mm; }
+  .card .end b, .card .end span { display: block; } .card .end span + b { margin-top: 1.2mm; }
+  .maths .end svg { width: 20mm; height: 20mm; }
   .maths .end b { font-size: 14pt; line-height: 1.1; } .maths .end span span { margin-top: 1mm; font-weight: 400; } .maths .end span span:last-child { font-weight: 700; }
 }

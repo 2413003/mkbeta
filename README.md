@@ -59,8 +59,11 @@ MK Done is there as a plan only, dropped on 26 December 2026.
 - `evening/`: for whoever hosts an MK Chess evening, not for customers: it isn't linked, listed or in the sitemap. It prints a sign-in sheet, what
   to say, and a card for each player with the next two evenings and room for the name of someone to play again. Club members who make a friend, or
   whom staff speak to face to face, are far less likely to cancel (25 December 2026; the evidence is in the MK Chess tab). The ticks on the sign-in
-  sheet are the count that tab asks for. Dates come from mkchess.co.uk/calendar.ics, so a cancelled evening is never printed. The £2.99 on the
-  card is MK Chess's price: change it in `evening.js` if it changes. Nothing typed or written reaches us. Test: `_tests/evening.js`.
+  sheet are the count that tab asks for. Dates come from mkchess.co.uk/calendar.ics, so a cancelled evening is never printed. Everyone who gets a card has
+  just used that month's free evening, so it names the next free one, gives the monthly price, and has a code that opens MK Chess's plans; the host says
+  the price once, to first-timers. Since August 2025, 24 of 51 people joined on the day of a hosted evening, though those are about one day in ten (MK
+  Chess's Stripe, 26 December 2026), and the old card gave two dates without saying that neither was free. The £2.99 is
+  MK Chess's price, and the code goes to mkchess.co.uk/#membership: change `PRICE` and `PLANS` in `evening.js` if either changes. Nothing typed or written reaches us. Test: `_tests/evening.js`.
   Since 26 December 2026 the host also asks first-timers how they heard, as a tally with no names, and leaves a poster at the venue for the next evening there. MK Chess
   doesn't know what brings people. The poster is also the trial of MK Ads' whole idea, an ad on a local wall. The bar for it is in the MK Ads tab of the MK
   Engine doc. No poster prints if no evening in that place is on the calendar.
