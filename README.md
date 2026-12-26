@@ -95,7 +95,7 @@ it has closed. MK Duo is there too: built, tested and dropped before it opened (
 - `_ready/chess/schools.py`, `soon.js` and `test.js`: the same for `mkchess-site`, which is what mkchess.co.uk shows since 24 December 2026 (`python3 schools.py` there). The
   live site says MK Chess runs school clubs, gives no price, and turns an enquiry into an email the school has to send. This says what the school
   gets and does, sends the enquiry itself, and puts the place under each evening on Home. `schools.py terms` also shows the price, once Galen says
-  yes. It also shows whoever has just joined their next three evenings. Fitted to the site again on the evening of 25 December; its privacy
+  yes. It also shows whoever has just joined their next three evenings. Fitted to the site again on 26 December; its privacy
   page keeps being rewritten. If it stops, the site has changed again. Update that repo's README to match. The reasons are in the "MK Chess for schools" tab.
 - `_ready/maps/index.html` and `test.js`: the same for `mkdiscover` (mkmaps.co.uk). The live page is a list with no pins until you share where you are and
   no date or address on any card, and its "Now" filter goes by a stored tick, not opening hours. Of 14 parents who said how they find clubs, 8 ask each other

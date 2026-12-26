@@ -185,8 +185,8 @@ for x in ('text388', 'text137'):
     m = re.search('<p id="' + x + '"[^>]*>Upcoming Sessions</p>', read(h))
     assert m, 'the thank-you page has changed'
     swap(h, m.group(0), m.group(0).replace('Upcoming Sessions', 'Your next evenings') + '<div class="mk-soon" hidden></div>')
-assert re.search(r'<script defer src="assets/js/sessions\.js', read(h)) and 'upcoming: upcoming' in read('assets/js/sessions.js'), 'sessions.js has changed'
-m = re.search(r'<script defer src="assets/js/sessions\.js[^>]*></script>', read(h))
+assert re.search(r'<script (?:defer )?src="assets/js/sessions\.js', read(h)) and 'upcoming: upcoming' in read('assets/js/sessions.js'), 'sessions.js has changed'
+m = re.search(r'<script (?:defer )?src="assets/js/sessions\.js[^>]*></script>', read(h))
 swap(h, m.group(0), m.group(0) + '<script defer src="assets/js/soon.js"></script>')
 swap(h, '<meta charset="utf-8" />', '<meta charset="utf-8" /><style>.mk-soon{width:min(32rem,calc(100vw - 48px));margin:12px auto 0;text-align:left;font:400 17px/1.4 Sora,sans-serif;color:#000}.mk-soon a{display:block;padding:14px 0;border-bottom:1px solid #ddd;color:inherit;text-decoration:none}.mk-soon b{display:block;font-weight:700}.mk-soon a.all{border:0;text-decoration:underline}</style>')
 T['assets/js/soon.js'] = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'soon.js'), encoding='utf-8').read()
