@@ -1,9 +1,14 @@
-/* MK Ride: works out a fair week. No page code here, so the test can run it on its own.
+/* MK Ride: works out a fair week, or whose turn it is for a club. No page code here, so the test can run it on its own.
 
    plan(families, runs): families = [{ kids, seats, can: { am: [5 yes/no], pm: [5 yes/no] } }], runs = ['am', 'pm'] or one of them.
    It gives every family that can drive the same number of runs, and keeps a day's two runs with one family where it can.
    When the runs don't divide equally, the ones left over go round everybody in turn, later in the week first.
-   Children sit in the back, so a family can only drive if everyone's children fit on its back seats. */
+   Children sit in the back, so a family can only drive if everyone's children fit on its back seats.
+
+   club(families, days, split, from, since, count): days = [7 yes/no, Monday first], families have club: { am, pm } of 7 yes/no each.
+   It gives the next `count` dates and who drives. Everyone takes turns, both ways, or one takes and one collects (split). The turn
+   goes to whoever has driven least, then whoever drove longest ago. It is worked out from the first date every time, so everybody who
+   opens the link sees the same turns, and a week the club is off moves nobody's turn. Dates are whole days since 1 January 1970. */
 (function (root) {
   'use strict';
 
@@ -91,5 +96,34 @@
     return { slots: slots.concat(empty), empty: empty.length, kids: kids, fits: fits, drivers: drivers, low: low, high: high, runs: runs.length * 5 };
   }
 
-  root.MKWeek = { plan: plan };
+  var weekday = function (d) { return (d + 3) % 7; };         // Monday is 0
+
+  function club(families, days, split, from, since, count) {
+    var kids = families.reduce(function (a, f) { return a + f.kids; }, 0);
+    var fits = families.map(function (f) { return f.seats >= kids; });
+    var loads = families.map(function () { return 0; }), last = families.map(function () { return -1; }), unit = 0, times = 0;
+    var out = [], share = null, empty = [];
+    if (days.some(Boolean)) for (var d = from; out.length < count || !share; d++) {
+      var wd = weekday(d), who = [], can = {};
+      if (!days[wd]) continue;
+      (split ? ['am', 'pm'] : ['both']).forEach(function (run) {
+        can[run] = families.map(function (f, i) { return i; }).filter(function (i) {
+          var c = families[i].club;
+          return fits[i] && (run === 'both' ? c.am[wd] && c.pm[wd] : c[run][wd]);
+        });
+        var pick = can[run].slice().sort(function (a, b) {
+          return (who.indexOf(a) >= 0) - (who.indexOf(b) >= 0) || loads[a] - loads[b] || last[a] - last[b] || a - b;
+        })[0];
+        who.push(pick);
+        if (pick === undefined) { if (empty.indexOf(wd) < 0) empty.push(wd); return; }
+        loads[pick]++; last[pick] = unit++;
+      });
+      if (++times === 12) share = loads.slice();               // how the driving falls over twelve times
+      if (d >= since && out.length < count) out.push({ date: d, who: who, backup: split ? undefined : can.both.filter(function (i) { return i !== who[0]; }).sort(function (a, b) { return last[a] - last[b] || a - b; })[0] });
+    }
+    var even = !!share && !empty.length && Math.max.apply(null, share) - Math.min.apply(null, share) <= 1;
+    return { dates: out, share: share, even: even, empty: empty, kids: kids, fits: fits };
+  }
+
+  root.MKWeek = { plan: plan, club: club, weekday: weekday };
 })(typeof window === 'undefined' ? module.exports : window);

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MK Ride | Share the school run with families you know</title>
-<meta name="description" content="Share the school run with families you already know in Milton Keynes. Get a fair week in a minute, the same days every week. Free.">
+<title>MK Ride | Share the driving with families you know</title>
+<meta name="description" content="Share the school run, or lifts to a club, with families you already know in Milton Keynes. Get a fair plan in a minute. Free.">
 <link rel="canonical" href="https://mkbeta.co.uk/ride/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MK Ride">
-<meta property="og:title" content="MK Ride | Share the school run">
-<meta property="og:description" content="A fair week with families you already know. The same days, every week.">
+<meta property="og:title" content="MK Ride | Share the driving">
+<meta property="og:description" content="A fair plan with families you already know, for school or a club.">
 <meta property="og:url" content="https://mkbeta.co.uk/ride/">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#ffffff">
@@ -27,22 +27,31 @@
 </div></div></header>
 
 <main id="main" class="wrap">
-<h1 id="title">Share the school run</h1>
-<p class="lede" id="lede">With families you already know. The same days, every week.</p>
+<h1 id="title">Share the driving</h1>
+<p class="lede" id="lede">With families you already know, to school or a club.</p>
 
 <div class="cols" id="cols">
 <form class="who" id="who" novalidate aria-label="Who is sharing">
-<fieldset class="runs"><legend class="sr">Which runs do you share?</legend>
+<fieldset><legend class="sr">What are you driving to?</legend>
+<div class="seg"><label><input type="radio" name="for" id="for-school" checked><span>School</span></label><label><input type="radio" name="for" id="for-club"><span>A club</span></label></div></fieldset>
+<fieldset class="runs" id="school"><legend class="sr">Which runs do you share?</legend>
 <div class="chips"><label class="chip"><input type="checkbox" id="run-am" checked><span>To school</span></label><label class="chip"><input type="checkbox" id="run-pm" checked><span>Home</span></label></div></fieldset>
-<p class="hint">Tap off the days each family can’t drive.</p>
+<fieldset class="runs" id="club" hidden><legend class="sr">The club</legend>
+<input type="text" id="what" maxlength="20" autocomplete="off" autocapitalize="none" placeholder="Football, swimming…" aria-label="Which club, if you like">
+<p class="hint">Tap its days.</p>
+<div class="when seven" id="on"></div></fieldset>
+<p class="hint" id="off">Tap off the days each family can’t drive.</p>
 <div id="families"></div>
 <button class="btn quiet small" type="button" id="add">Add a family</button>
 </form>
 
 <section class="week" id="week" aria-labelledby="week-h">
 <h2 id="week-h" aria-live="polite"></h2>
+<div class="chips" id="split" role="radiogroup" aria-label="How to share it" hidden><label class="chip"><input type="radio" name="split" id="split-no" checked><span>Take turns</span></label><label class="chip"><input type="radio" name="split" id="split-yes"><span>One takes, one collects</span></label></div>
 <table id="table"><caption class="sr">Who drives each day</caption><thead><tr id="heads"></tr></thead><tbody id="days"></tbody></table>
 <p class="tally" id="tally"></p>
+<p class="tally" id="same" hidden>It carries on like this. If it’s off one week, nobody’s turn moves.</p>
+<label class="from" id="from-row" hidden><span>Starts</span><input type="date" id="from"></label>
 <p class="tally" id="big" hidden>Got a bigger car? Set its back seats. If not, make a plan for each car.</p>
 <p class="err" id="err" role="alert" hidden></p>
 <button class="btn" type="button" id="send">Send the plan</button>

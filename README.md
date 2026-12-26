@@ -45,10 +45,14 @@ it has closed. MK Duo is there too: built, tested and dropped before it opened (
 - `feedback/`: one box, for people who have tried a service. `feedback/?about=Math` asks about MK Math and sends its name
   with the answer, so give people that link after they have tried it. The front page only links to it in the footer.
 - `privacy/`: what happens to an email address, and who can join.
-- `ride/`: MK Ride. Families who already know each other tap the days they can't drive, get a fair week with the same days every week and a
-  backup for illness, and send it to their chat. The other family opens the link, says yes in the chat, or changes it and sends it back. It isn't
+- `ride/`: MK Ride. Families who already know each other share the driving to school or to a club. For school they tap the days they can't drive and get
+  a fair week, the same days every week. For a club they tap its days and get the next dates with whose turn each is, or one takes and one collects. Either
+  way there is a backup for illness, and they send it to their chat. The other family opens the link, says yes in the chat, or changes it and sends it back. It isn't
   a taxi and it introduces nobody: no parent we read found a lift share through a service, and the ones that last are between families who know
-  each other (24 December 2026; the evidence is in the MK Ride tab of the MK Engine doc). `week.js` works out the week, `ride.js` is the page. The whole
+  each other (24 December 2026; the evidence is in the MK Ride tab of the MK Engine doc). Clubs came on 26 December 2026: 26% of 474 families with a child of 4 to 11
+  shared lifts to children's activities in a typical week, and of 14 parents interviewed, 4 drove week about and 2 split it into taking and collecting (Loughborough University, read partly through a tool's extract).
+  A turn is worked out from the first date every time, so a link opened in March shows March's turns, and a week off moves nobody's. Reminders and a
+  calendar file were left out on purpose: nobody on ten pages of parents talking about lifts said they forget whose turn it is. `week.js` works out the week, `ride.js` is the page. The whole
   plan lives in the link after the `#`, so no name reaches us, and nothing is counted. The front page's MK Ride row opens it. mkride.co.uk is on
   Carrd and can show the same page in a frame (`ride.js` tells the frame its height), once Galen has pasted the block in that tab.
 - `evening/`: for whoever hosts an MK Chess evening, not for customers: it isn't linked, listed or in the sitemap. It prints a sign-in sheet, what

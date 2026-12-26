@@ -1,33 +1,52 @@
-/* MK Ride: the page. The week itself is worked out in week.js. Everything a family types stays in the address after the #,
-   which browsers never send to a server, so the link they share is the only copy. */
+/* MK Ride: the page. The week, and whose turn it is for a club, are worked out in week.js. Everything a family types stays in
+   the address after the #, which browsers never send to a server, so the link they share is the only copy. */
 (function () {
   'use strict';
-  var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+  var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  var SCHOOL = [0, 1, 2, 3, 4], MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var RUNS = { am: 'To school', pm: 'Home' }, MOST = 5, HOME = 'https://mkbeta.co.uk/ride/';
   var $ = function (id) { return document.getElementById(id); };
-  var all = function () { return [true, true, true, true, true]; };
-  var fam = function () { return { name: '', kids: 1, seats: 3, can: { am: all(), pm: all() } }; };
-  var state = { am: true, pm: true, fams: [fam(), fam()] }, week = null;
+  var all = function (n) { return new Array(n).fill(true); };
+  var fam = function () { return { name: '', kids: 1, seats: 3, can: { am: all(5), pm: all(5) }, club: { am: all(7), pm: all(7) } }; };
+  /* club: lifts to a club, not the school run. on: the club's days. split: one takes, one collects. from: the first date, or null for the next one. */
+  var state = { club: false, am: true, pm: true, on: all(7).map(function () { return false; }), split: false, what: '', from: null, undated: false, fams: [fam(), fam()] }, week = null;
+
+  /* ---------- Dates: whole days since 1 January 1970, so clocks changing never moves one ---------- */
+  function today() { var d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; }
+  function dated(n) { var d = new Date(n * 864e5); return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()]; }
+  function starts() {
+    if (state.from !== null) return state.from;
+    var d = today() + 1;
+    if (!state.club) return d + (7 - MKWeek.weekday(d)) % 7;               // the next Monday
+    while (state.on.some(Boolean) && !state.on[MKWeek.weekday(d)]) d++;
+    return d;
+  }
 
   /* ---------- The plan, in the link ---------- */
   var bits = function (a) { return a.reduce(function (n, v, i) { return n + (v ? 1 << i : 0); }, 0); };
-  var unbits = function (n) { return DAYS.map(function (d, i) { return !!(n & (1 << i)); }); };
-  function pack() {
-    var data = [1, (state.am ? 1 : 0) + (state.pm ? 2 : 0)].concat(state.fams.map(function (f) { return [f.name.trim(), f.kids, f.seats, bits(f.can.am), bits(f.can.pm)]; }));
+  var unbits = function (n, days) { return all(days).map(function (d, i) { return !!(n & (1 << i)); }); };
+  function pack() {                            // 1: the school run, with no first date (links sent before 26 December 2026). 2: the school run. 3: a club
+    var head = state.club ? [3, state.split ? 1 : 0, bits(state.on), starts(), state.what.trim()] : [2, (state.am ? 1 : 0) + (state.pm ? 2 : 0), starts()];
+    var data = head.concat(state.fams.map(function (f) { var c = state.club ? f.club : f.can; return [f.name.trim(), f.kids, f.seats, bits(c.am), bits(c.pm)]; }));
     var bytes = new TextEncoder().encode(JSON.stringify(data)), s = '';
     bytes.forEach(function (b) { s += String.fromCharCode(b); });
     return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
+  function day(v) { v = typeof v === 'number' ? Math.round(v) : NaN; return v > 20000 && v < 40000 ? v : null; }       // a date from 2024 to 2079
   function unpack(code) {
     try {
       var s = atob(code.replace(/-/g, '+').replace(/_/g, '/')), data = JSON.parse(new TextDecoder().decode(Uint8Array.from(s, function (c) { return c.charCodeAt(0); })));
       var num = function (v, lo, hi, or) { v = Math.round(Number(v)); return v >= lo && v <= hi ? v : or; };
-      var rows = data.slice(2, 2 + MOST);
-      if (data[0] !== 1 || rows.length < 2) return null;
-      var runs = num(data[1], 1, 3, 3);
-      return { am: !!(runs & 1), pm: !!(runs & 2), fams: rows.map(function (r) {
-        return { name: String(r[0] || '').slice(0, 20), kids: num(r[1], 1, 5, 1), seats: num(r[2], 1, 6, 3), can: { am: unbits(num(r[3], 0, 31, 31)), pm: unbits(num(r[4], 0, 31, 31)) } };
-      }) };
+      var kind = data[0], skip = [0, 2, 3, 5][kind], rows = data.slice(skip, skip + MOST), club = kind === 3;
+      if (!skip || rows.length < 2) return null;
+      var runs = club ? 3 : num(data[1], 1, 3, 3), on = club ? num(data[2], 0, 127, 0) : 0;
+      return { club: club, am: !!(runs & 1), pm: !!(runs & 2), on: unbits(on, 7), split: club && data[1] === 1, what: club ? String(data[4] || '').slice(0, 20) : '',
+        from: day(data[club ? 3 : 2]), undated: kind === 1, fams: rows.map(function (r) {
+          var f = fam(), most = club ? 127 : 31;
+          f.name = String(r[0] || '').slice(0, 20); f.kids = num(r[1], 1, 5, 1); f.seats = num(r[2], 1, 6, 3);
+          f[club ? 'club' : 'can'] = { am: unbits(num(r[3], 0, most, most), club ? 7 : 5), pm: unbits(num(r[4], 0, most, most), club ? 7 : 5) };
+          return f;
+        }) };
     } catch (e) { return null; }
   }
 
@@ -70,14 +89,13 @@
       nums.append(number(f, 'kids', 'Children', 1, 5), number(f, 'seats', 'Back seats', 1, 6));
       nums.lastChild.classList.add('seats');               // only shown once the children wouldn't fit in most cars
       card.append(nums);
-      runs().forEach(function (r) {
-        var row = el('div', 'when');
-        row.append(el('span', '', RUNS[r]));
-        DAYS.forEach(function (d, n) {
-          var b = el('button', '', d.slice(0, d === 'Tue' || d === 'Thu' ? 2 : 1));
-          b.type = 'button'; b.setAttribute('aria-pressed', f.can[r][n]); b.setAttribute('aria-label', LONG[n] + ', ' + RUNS[r].toLowerCase());
-          b.onclick = function () { f.can[r][n] = !f.can[r][n]; b.setAttribute('aria-pressed', f.can[r][n]); changed(); };
-          row.append(b);
+      rows().forEach(function (r) {
+        var row = el('div', 'when'), days = state.club ? clubDays() : SCHOOL;
+        if (days.length > 5) row.classList.add(days.length > 6 ? 'seven' : 'six');
+        row.append(el('span', '', r.word));
+        days.forEach(function (n) {
+          var can = function () { return r.can.every(function (k) { return f[state.club ? 'club' : 'can'][k][n]; }); };
+          row.append(dayButton(n, LONG[n] + ', ' + r.word.toLowerCase(), can, function () { var to = !can(); r.can.forEach(function (k) { f[state.club ? 'club' : 'can'][k][n] = to; }); changed(); }));
         });
         card.append(row);
       });
@@ -85,6 +103,30 @@
       host.append(card);
     });
     $('add').hidden = state.fams.length >= MOST;
+    $('off').hidden = !rows().length;
+  }
+  function dayButton(n, words, on, tap) {
+    var b = el('button', '', DAYS[n].slice(0, n === 0 || n === 2 || n === 4 ? 1 : 2));
+    b.type = 'button'; b.setAttribute('aria-pressed', on()); b.setAttribute('aria-label', words);
+    b.onclick = function () { tap(); b.setAttribute('aria-pressed', on()); };
+    return b;
+  }
+  function clubDays() { return DAYS.map(function (d, n) { return n; }).filter(function (n) { return state.on[n]; }); }
+  /* What each family can tap off. A club on one day with turns has nothing to tap: a family that can't do that day isn't sharing. */
+  function rows() {
+    if (!state.club) return runs().map(function (r) { return { word: RUNS[r], can: [r] }; });
+    var n = clubDays().length;
+    if (state.split) return n ? [{ word: 'There', can: ['am'] }, { word: 'Back', can: ['pm'] }] : [];
+    return n > 1 ? [{ word: 'Can drive', can: ['am', 'pm'] }] : [];
+  }
+  function controls() {                        // school or a club, and what each one asks
+    $('for-club').checked = state.club; $('for-school').checked = !state.club;
+    $('school').hidden = state.club; $('club').hidden = !state.club;
+    $('run-am').checked = state.am; $('run-pm').checked = state.pm;
+    $('split-yes').checked = state.split; $('split-no').checked = !state.split;
+    $('what').value = state.what;
+    $('on').textContent = '';
+    DAYS.forEach(function (d, n) { $('on').append(dayButton(n, LONG[n], function () { return state.on[n]; }, function () { state.on[n] = !state.on[n]; families(); changed(); })); });
   }
 
   var between = function (lo, hi) { return lo === hi ? String(lo) : lo + (hi - lo > 1 ? ' to ' : ' or ') + hi; };
@@ -97,19 +139,76 @@
     return 'Your week';
   }
 
+  /* "Take turns" says who goes first and when, or nobody knows whose Friday it is. */
+  function turns(s, on) {
+    if (state.undated) return s.who.map(label).join(', then ');
+    var from = starts(), first = from - MKWeek.weekday(from) + s.day, k = Math.max(0, Math.ceil((Math.max(today(), from) - first) / 7)), n = s.who.length;
+    return s.who.map(function (x, i) { return label(s.who[(k + i) % n]) + (i ? '' : on + dated(first + 7 * k)); }).join(', then ');
+  }
+
+  function clubHeadline(w) {
+    if (!w.fits.some(Boolean)) return w.kids + ' children won’t fit in one car';
+    if (!clubDays().length) return 'Which day is it?';
+    if (w.empty.length) return 'Nobody can drive on ' + LONG[w.empty[0]];
+    if (!w.even) return 'Your plan';
+    return 'You each drive ' + often();
+  }
+  function often() {                           // everybody's share, in the words a parent would use
+    var n = state.fams.length, days = clubDays();
+    if (state.split) return n === 2 ? 'one way' : '1 trip in ' + n;
+    if (days.length > 1) return '1 time in ' + n;
+    return n === 2 ? 'every other ' + LONG[days[0]] : '1 ' + LONG[days[0]] + ' in ' + n;
+  }
+  function shown() { return Math.min(10, Math.max(4, state.fams.length * clubDays().length)); }
+  function drawClub() {
+    var w = week = MKWeek.club(state.fams, state.on, state.split, starts(), Math.max(today(), starts()), shown()), some = w.fits.some(Boolean), any = some && w.dates.length > 0;
+    $('week-h').textContent = clubHeadline(w);
+    $('heads').textContent = ''; $('days').textContent = '';
+    $('heads').append(el('th'));
+    (state.split ? ['There', 'Back'] : ['Both ways']).forEach(function (t) { var h = el('th', '', t); h.scope = 'col'; $('heads').append(h); });
+    w.dates.forEach(function (x) {
+      var row = el('tr'), h = el('th', '', DAYS[MKWeek.weekday(x.date)] + ' ' + dated(x.date)); h.scope = 'row'; row.append(h);
+      x.who.forEach(function (d) {
+        var c = d === undefined ? el('td', 'none', 'Nobody') : el('td', 'f' + d, label(d));
+        if (d !== undefined && x.backup !== undefined) c.append(el('small', '', 'or ' + label(x.backup) + ' if ill'));
+        row.append(c);
+      });
+      $('days').append(row);
+    });
+    $('tally').textContent = 'Out of 12: ' + (w.share || []).map(function (n, i) { return label(i) + ' ' + n; }).join('  ·  ');
+    $('tally').hidden = !any || w.even || w.empty.length > 0 || state.split;
+    $('table').hidden = $('same').hidden = $('from-row').hidden = $('split').hidden = !any;
+    fitting(w, some);
+  }
+
   function draw() {
+    $('table').classList.toggle('dated', state.club);
+    if (state.club) drawClub(); else drawSchool();
+    $('from').value = new Date(starts() * 864e5).toISOString().slice(0, 10);
+    tell();
+  }
+  function fitting(w, some) {
+    var seats = w.kids > 3 || !some || state.fams.some(function (f) { return f.seats !== 3; });
+    $('big').hidden = some;
+    [].forEach.call(document.querySelectorAll('.seats'), function (p) { p.hidden = !seats; });
+    [].forEach.call(document.querySelectorAll('.full'), function (p, i) {
+      p.hidden = w.fits[i] || !some;
+      p.textContent = w.kids + ' children won’t fit, so this family can’t drive.';
+    });
+  }
+  function drawSchool() {
     var w = week = MKWeek.plan(state.fams, runs());
     $('week-h').textContent = headline(w);
     $('heads').textContent = '';
     $('heads').append(el('th'));
     runs().forEach(function (r) { var h = el('th', '', RUNS[r]); h.scope = 'col'; $('heads').append(h); });
     $('days').textContent = '';
-    DAYS.forEach(function (d, n) {
-      var row = el('tr'), h = el('th', '', d); h.scope = 'row'; row.append(h);
+    SCHOOL.forEach(function (n) {
+      var row = el('tr'), h = el('th', '', DAYS[n]); h.scope = 'row'; row.append(h);
       runs().forEach(function (r) {
         var s = w.slots.filter(function (x) { return x.day === n && x.run === r; })[0], c;
         if (!s.who) c = el('td', 'none', 'Nobody');
-        else if (s.who.length > 1) { c = el('td', 'turns', 'Take turns'); c.append(el('small', '', s.who.map(label).join(', then '))); }
+        else if (s.who.length > 1) { c = el('td', 'turns', 'Take turns'); c.append(el('small', '', turns(s, ' '))); }
         else { c = el('td', 'f' + s.who[0], label(s.who[0])); if (s.backup !== undefined) c.append(el('small', '', 'or ' + label(s.backup) + ' if ill')); }
         row.append(c);
       });
@@ -117,28 +216,35 @@
     });
     $('tally').textContent = state.fams.map(function (f, i) { return label(i) + ' ' + between(w.low[i], w.high[i]); }).join('  ·  ');
     $('tally').hidden = !w.drivers.length || headline(w) !== 'Your week';
-    var some = w.fits.some(Boolean), seats = w.kids > 3 || !some || state.fams.some(function (f) { return f.seats !== 3; });
     $('table').hidden = !w.drivers.length;
-    $('big').hidden = some;
-    [].forEach.call(document.querySelectorAll('.seats'), function (p) { p.hidden = !seats; });
-    [].forEach.call(document.querySelectorAll('.full'), function (p, i) {
-      p.hidden = w.fits[i] || !some;
-      p.textContent = w.kids + ' children won’t fit, so this family can’t drive.';
-    });
-    tell();
+    $('same').hidden = $('split').hidden = true;
+    $('from-row').hidden = !w.slots.some(function (s) { return s.who && s.who.length > 1; });
+    fitting(w, w.fits.some(Boolean));
   }
 
   /* ---------- What gets sent ---------- */
+  function clubMessage() {
+    var w = week, what = state.what.trim() || 'the club';
+    var fair = w.even ? 'We’d each drive ' + often() + '.' : 'Here’s a plan.';
+    var lines = w.dates.map(function (x) {
+      var on = DAYS[MKWeek.weekday(x.date)] + ' ' + dated(x.date) + ': ', name = function (d) { return d === undefined ? 'nobody yet' : label(d); };
+      return on + (state.split ? name(x.who[0]) + ' takes, ' + name(x.who[1]) + ' collects' : name(x.who[0]));
+    });
+    return ['Shall we share lifts to ' + what + '? ' + fair, lines.join('\n') + '\nand so on.',
+      'To agree: who steps in if someone’s ill, how long we wait, car seats, and a week’s notice to stop.',
+      'See it or change it: ' + HOME + '#' + pack()].join('\n\n');
+  }
   function message() {
+    if (state.club) return clubMessage();
     var w = week, two = runs().length === 2, lines = [];
     var same = headline(w).indexOf('You each') === 0;
     var say = function (s) {
       if (!s.who) return 'nobody yet';
-      if (s.who.length > 1) return 'take turns (' + s.who.map(label).join(', then ') + ')';
+      if (s.who.length > 1) return 'take turns (' + turns(s, ' on ') + ')';
       return label(s.who[0]);
     };
-    DAYS.forEach(function (d, n) {
-      var day = w.slots.filter(function (x) { return x.day === n; }), am = day.filter(function (x) { return x.run === 'am'; })[0], pm = day.filter(function (x) { return x.run === 'pm'; })[0];
+    SCHOOL.forEach(function (n) {
+      var d = DAYS[n], day = w.slots.filter(function (x) { return x.day === n; }), am = day.filter(function (x) { return x.run === 'am'; })[0], pm = day.filter(function (x) { return x.run === 'pm'; })[0];
       if (two && am.who && pm.who && am.who.join() === pm.who.join()) lines.push(d + ': ' + say(am) + (am.who.length > 1 ? '' : ', both ways'));
       else if (two) lines.push(d + ': to school ' + say(am) + '. Home ' + say(pm));
       else lines.push(d + ': ' + say(am || pm));
@@ -159,7 +265,9 @@
   function send() {
     $('err').hidden = true; $('sent').hidden = true; $('text').hidden = true;
     var blank = state.fams.map(function (f) { return f.name.trim(); }).indexOf('');
-    if (!week.drivers.length) return wrong(week.fits.some(Boolean) ? 'Tap a day somebody can drive.' : 'Too many children for one car.');
+    if (state.club && !clubDays().length) return wrong('Tap the club’s days.', $('on').firstChild);
+    if (state.club && week.empty.length === clubDays().length && week.fits.some(Boolean)) return wrong('Tap a day somebody can drive.');
+    if (state.club ? !week.fits.some(Boolean) : !week.drivers.length) return wrong(week.fits.some(Boolean) ? 'Tap a day somebody can drive.' : 'Too many children for one car.');
     if (blank >= 0) return wrong('Add a first name for each family.', $('name-' + blank));
     var text = message(), touch = window.matchMedia('(pointer: coarse)').matches;
     var viaCopy = function () { copy(text).then(function () { done('Copied. Paste it into your chat.'); }, function () { byHand(text); }); };
@@ -173,6 +281,7 @@
   function tell() { requestAnimationFrame(size); }
 
   function changed() {
+    state.undated = false;
     $('sent').hidden = true; $('text').hidden = true; $('err').hidden = true;
     draw();
     if (!inside) history.replaceState({ mine: true }, '', '#' + pack());
@@ -182,15 +291,23 @@
     if (got) state = got;
     if (got && history.state && history.state.mine) got = null;                // their own plan, after a reload
     if (got) {
-      $('title').textContent = 'Your school run';
+      $('title').textContent = !state.club ? 'Your school run' : state.what.trim() ? 'Your lifts to ' + state.what.trim() : 'Your lifts';
       $('lede').textContent = 'Happy? Say yes in your chat. If not, change it and send it back.';
       $('send').textContent = 'Send it back';
     }
     $('cols').classList.toggle('got', !!got);
     $('send').hidden = $('ask').hidden = !!got; $('change').hidden = !got;
-    $('run-am').checked = state.am; $('run-pm').checked = state.pm;
-    families(); draw();
+    controls(); families(); draw();
   }
+  ['school', 'club'].forEach(function (k) { $('for-' + k).onchange = function () { state.club = k === 'club'; state.from = null; controls(); families(); changed(); }; });
+  ['no', 'yes'].forEach(function (k) { $('split-' + k).onchange = function () { state.split = k === 'yes'; families(); changed(); }; });
+  $('what').oninput = function () { state.what = this.value; changed(); };
+  $('what').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); this.blur(); } };
+  $('from').onchange = function () {
+    var d = this.value ? day(Date.parse(this.value + 'T00:00:00Z') / 864e5) : null;
+    if (this.value && d === null) return;                                  // a year half typed
+    state.from = d; changed();
+  };
   ['am', 'pm'].forEach(function (r) {
     $('run-' + r).onchange = function () {
       var other = r === 'am' ? 'pm' : 'am';
@@ -202,7 +319,7 @@
   $('add').onclick = function () { state.fams.push(fam()); families(); changed(); $('name-' + (state.fams.length - 1)).focus(); };
   $('who').onsubmit = function (e) { e.preventDefault(); };
   $('send').onclick = send;
-  $('change').onclick = function () { $('cols').classList.remove('got'); $('send').hidden = false; $('change').hidden = true; tell(); $('who').scrollIntoView(); $('run-am').focus({ preventScroll: true }); };
+  $('change').onclick = function () { $('cols').classList.remove('got'); $('send').hidden = false; $('change').hidden = true; tell(); $('who').scrollIntoView(); $(state.club ? 'for-club' : 'for-school').focus({ preventScroll: true }); };
   $('contact').href = 'mailto:' + ['bookings', 'mkride.co.uk'].join('@');
   window.addEventListener('hashchange', function () { if (unpack(location.hash.slice(1))) start(); });
   window.addEventListener('resize', tell);

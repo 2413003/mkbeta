@@ -1,4 +1,4 @@
-/* MK Ride: thousands of made-up weeks, then two families from the first tap to the changed plan sent back. */
+/* MK Ride: thousands of made-up weeks and clubs, then two families from the first tap to the changed plan sent back, for school and for a club. */
 const {chromium}=require('playwright-core');const fs=require('fs');const assert=require('assert');
 const {MKWeek}=require('../ride/week.js');
 const errs=[];const ok=(v,m)=>{if(!v)errs.push(m)};
@@ -30,13 +30,35 @@ ok(longest<400,'slow: '+longest+'ms');
 for(const [n,runs,lo,hi] of [[2,['am','pm'],5,5],[2,['pm'],2,3],[3,['pm'],1,2],[4,['pm'],1,2],[5,['pm'],1,1],[5,['am','pm'],2,2]]){
   const w=MKWeek.plan(Array.from({length:n},()=>f({seats:5})),runs);ok(w.low.every(x=>x===lo)&&w.high.every(x=>x===hi),`${n} families ${runs}: ${w.low} ${w.high}`)}
 
+/* A club: only people who can drive, as even as it can be, and the same turns whenever the link is opened. */
+const DAY=Date.UTC(2027,0,5)/864e5,week=()=>new Array(7).fill(true),g=(o={})=>({kids:1,seats:5,club:{am:week(),pm:week()},...o});
+ok(MKWeek.weekday(DAY)===1,'5 January 2027 is a Tuesday');
+for(let t=0;t<2000;t++){
+  const n=2+Math.floor(rnd()*4),p=[.5,.8,1][t%3],row=()=>week().map(()=>rnd()<p),split=t%2===1,days=week().map(()=>rnd()<.35);
+  const fams=Array.from({length:n},()=>g({club:{am:row(),pm:row()}})),w=MKWeek.club(fams,days,split,DAY,DAY,24);
+  if(!days.some(Boolean)){ok(!w.dates.length,'no days, no dates');continue}
+  ok(w.dates.length===24&&w.dates.every((x,i)=>x.date>=DAY&&days[MKWeek.weekday(x.date)]&&(!i||x.date>w.dates[i-1].date)),'only its own days, in order');
+  for(const x of w.dates){const wd=MKWeek.weekday(x.date);
+    const can=split?['am','pm'].map(r=>fams.map((f,i)=>f.club[r][wd]?i:-1).filter(i=>i>=0)):[fams.map((f,i)=>f.club.am[wd]&&f.club.pm[wd]?i:-1).filter(i=>i>=0)];
+    x.who.forEach((d,k)=>ok(can[k].length?can[k].includes(d):d===undefined,'only somebody who can'));
+    if(split&&x.who[0]===x.who[1]&&x.who[0]!==undefined)ok(can[0].length===1||can[1].length===1,'one takes and another collects when they can');
+    if(x.backup!==undefined)ok(can[0].includes(x.backup)&&x.backup!==x.who[0],'the backup can drive and is somebody else')}
+  const later=MKWeek.club(fams,days,split,DAY,w.dates[9].date,5);
+  ok(JSON.stringify(later.dates.map(x=>[x.date,x.who]))===JSON.stringify(w.dates.slice(9,14).map(x=>[x.date,x.who])),'the same turns when it is opened later');
+  if(p===1){const l=fams.map((f,i)=>w.dates.slice(0,n*4).reduce((a,x)=>a+x.who.filter(d=>d===i).length,0));ok(new Set(l).size===1&&w.even,'everybody drives the same: '+l)}}
+{const tue=[false,true,false,false,false,false,false],w=MKWeek.club([g(),g(),g(),g()],tue,false,DAY,DAY,8);
+ ok(w.dates.map(x=>x.who[0]).join('')==='01230123','four families, one week in four: '+w.dates.map(x=>x.who[0]));
+ const s=MKWeek.club([g(),g()],tue,true,DAY,DAY,4);ok(s.dates.every(x=>x.who.join('')==='01'),'one always takes, one always collects');
+ const m=MKWeek.club([g({club:{am:week(),pm:week().map((v,i)=>i!==3)}}),g()],[false,true,false,true,false,false,false],false,DAY,DAY,4);
+ ok(m.dates.map(x=>x.who[0]).join('')==='0101'&&m.dates[1].backup===undefined,'one of them can never do Thursdays')}
+
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
 const base='http://127.0.0.1:8765/ride/',out='/tmp/mkbeta-shots/';fs.mkdirSync(out,{recursive:true});
-async function pg(w,h){const c=await b.newContext({viewport:{width:w,height:h},hasTouch:w<600,isMobile:w<600});await c.grantPermissions(['clipboard-read','clipboard-write']);const p=await c.newPage();
+async function pg(w,h){const c=await b.newContext({viewport:{width:w,height:h},hasTouch:w<600,isMobile:w<600});await c.grantPermissions(['clipboard-read','clipboard-write']);const p=await c.newPage();await p.clock.setFixedTime(new Date('2027-01-02T10:00:00Z'));
   await p.route('https://formsubmit.co/**',r=>r.fulfill({status:200,contentType:'application/json',body:'{"success":"true"}'}));
   await p.addInitScript(phone=>{window.shared=[];if(phone)navigator.share=async d=>{window.shared.push(d.text)};else navigator.share=undefined},w<600);
   p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
-  p.on('request',r=>{const u=r.url();if(!u.startsWith('http://127.0.0.1')&&!u.startsWith('data:'))errs.push('goes elsewhere '+u);if(/Priya|Tom/.test(decodeURIComponent(u)))errs.push('a name left the phone')});return p}
+  p.on('request',r=>{const u=r.url();if(!u.startsWith('http://127.0.0.1')&&!u.startsWith('data:'))errs.push('goes elsewhere '+u);if(/Priya|Tom|swimming/.test(decodeURIComponent(u)))errs.push('a name left the phone')});return p}
 const sentText=async(p,w)=>w<600?(await p.evaluate(()=>window.shared.slice(-1)[0])):p.evaluate(()=>navigator.clipboard.readText());
 for(const [w,h] of [[390,844],[1280,900],[320,640]]){
   const p=await pg(w,h);await p.goto(base);
@@ -51,13 +73,15 @@ for(const [w,h] of [[390,844],[1280,900],[320,640]]){
   ok(/^Priya/.test(await cell(1))&&!/ill/.test(await cell(1)),'Priya Monday, no backup: '+await cell(1));
   await p.click('#send');await p.waitForSelector('#sent:not([hidden])');
   const text=await sentText(p,w),link=text.match(/https:\/\/mkbeta\.co\.uk\/ride\/#\S+/)[0];
-  ok(/^Shall we share the run home from school\? We’d each drive 2 or 3 a week instead of 5/.test(text)&&/Mon: Priya\n/.test(text)&&/Fri: take turns \(Priya, then Tom\)\n/.test(text),'text: '+text);
+  ok(/^Shall we share the run home from school\? We’d each drive 2 or 3 a week instead of 5/.test(text)&&/Mon: Priya\n/.test(text)&&/Fri: take turns \(Priya on 8 Jan, then Tom\)\n/.test(text),'text: '+text);
   if(w===390)console.log(text+'\n');
   if(w!==320)await p.screenshot({path:out+`ride-sent-${w}.png`,fullPage:true});
   await p.reload();ok(await p.inputValue('#name-0')==='Priya'&&await p.isVisible('#send')&&await p.isVisible('#who'),'still theirs to change after a reload');
 
   const q=await pg(w,h);await q.goto(base+'#'+link.split('#')[1]);         // the other family opens it
   ok((await q.textContent('h1'))==='Your school run'&&await q.inputValue('#name-1')==='Tom'&&!(await q.isChecked('#run-am')),'opens as sent');
+  ok(/Priya 8 Jan, then Tom$/.test(await q.textContent('#days tr:nth-child(5) td')),'says whose Friday it is: '+await q.textContent('#days tr:nth-child(5) td'));
+  await q.clock.setFixedTime(new Date('2027-01-09T10:00:00Z'));await q.reload();ok(/Tom 15 Jan, then Priya$/.test(await q.textContent('#days tr:nth-child(5) td')),'and whose it is the week after: '+await q.textContent('#days tr:nth-child(5) td'));
   if(w!==320)await q.screenshot({path:out+`ride-got-${w}.png`,fullPage:true});
   ok(!(await q.isVisible('#who'))&&!(await q.isVisible('#send'))&&/Say yes in your chat/.test(await q.textContent('#lede')),'only the week, and how to say yes');
   await q.click('#change');ok(await q.isVisible('#who')&&await q.isVisible('#send'),'can change it');
@@ -75,7 +99,44 @@ for(const [w,h] of [[390,844],[1280,900],[320,640]]){
   ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no sideways scrolling '+w);
   for(const s of ['button:visible','.chip:visible','input[type=text]:visible']){const small=await p.$$eval(s.replace(':visible',''),a=>a.filter(e=>e.offsetParent&&(e.getBoundingClientRect().height<43.5||e.getBoundingClientRect().width<30)).map(e=>e.outerHTML.slice(0,90)));ok(!small.length,`too small to tap at ${w}: ${small[0]}`)}
 
-  await p.goto('about:blank');await p.goto(base+'#not-a-plan-at-all');ok((await p.textContent('h1'))==='Share the school run','a broken link still works');
+  /* Lifts to a club: from the first tap to the other family opening it three weeks later. */
+  await p.goto('about:blank');await p.goto(base);await p.click('.seg label:has(#for-club)');
+  ok((await p.textContent('#week-h'))==='Which day is it?'&&!(await p.isVisible('#table'))&&!(await p.isVisible('#school'))&&!(await p.isVisible('#off'))&&!(await p.isVisible('#split')),'a club starts with its day');
+  if(w!==320)await p.screenshot({path:out+`ride-club-first-${w}.png`,fullPage:true});
+  await p.click('#send');ok((await p.textContent('#err'))==='Tap the club’s days.','asks for the day');
+  await p.fill('#what','swimming');await p.click('#on button[aria-label="Tuesday"]');
+  ok((await p.textContent('#week-h'))==='You each drive every other Tuesday','every other week: '+await p.textContent('#week-h'));
+  ok(!(await p.$('.fam .when')),'nothing to tap off for one day');
+  await p.fill('#name-0','Priya');await p.fill('#name-1','Tom');
+  ok((await p.$$eval('#days tr',a=>a.map(r=>r.innerText.replace(/\s+/g,' ')))).join('|')==='Tue 5 Jan Priya or Tom if ill|Tue 12 Jan Tom or Priya if ill|Tue 19 Jan Priya or Tom if ill|Tue 26 Jan Tom or Priya if ill','the dates: '+await p.$$eval('#days tr',a=>a.map(r=>r.innerText)));
+  await p.fill('#from','2027-01-12');await p.dispatchEvent('#from','change');ok(/12 Jan.*Priya/.test((await p.textContent('#days tr')).replace(/\s+/g,' ')),'starts when they say');
+  await p.click('#send');await p.waitForSelector('#sent:not([hidden])');
+  const lifts=await sentText(p,w);ok(/^Shall we share lifts to swimming\? We’d each drive every other Tuesday\.\n\nTue 12 Jan: Priya\nTue 19 Jan: Tom\n/.test(lifts)&&/and so on\./.test(lifts),'club text: '+lifts);
+  if(w===390)console.log(lifts+'\n');
+  if(w!==320)await p.screenshot({path:out+`ride-club-sent-${w}.png`,fullPage:true});
+  ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no sideways scrolling, club '+w);
+  await p.reload();ok(await p.isChecked('#for-club')&&await p.inputValue('#what')==='swimming'&&await p.inputValue('#from')==='2027-01-12'&&await p.isVisible('#who'),'the club is still theirs after a reload');
+  const c=await pg(w,h);await c.clock.setFixedTime(new Date('2027-01-24T10:00:00Z'));await c.goto(base+lifts.match(/ride\/(#\S+)/)[1]);
+  ok((await c.textContent('h1'))==='Your lifts to swimming'&&!(await c.isVisible('#who'))&&!(await c.isVisible('#split'))&&!(await c.isVisible('#from')),'opens as sent');
+  ok(/26 Jan.*Priya/.test((await c.textContent('#days tr')).replace(/\s+/g,' ')),'opened later, it starts with whoever is next: '+await c.textContent('#days tr'));
+  if(w!==320)await c.screenshot({path:out+`ride-club-got-${w}.png`,fullPage:true});
+  await c.click('#change');await c.click('.chip:has(#split-yes)');ok((await c.textContent('#week-h'))==='You each drive one way','one way each: '+await c.textContent('#week-h'));
+  await c.click('.f1 button[aria-label="Tuesday, there"]');await c.click('#send');await c.waitForSelector('#sent:not([hidden])');
+  ok(/Tue 26 Jan: Priya takes, Tom collects\n/.test(await sentText(c,w)),'one way each, sent back: '+await sentText(c,w));
+  await c.click('#on button[aria-label="Thursday"]');await c.click('#on button[aria-label="Saturday"]');await c.click('.chip:has(#split-no)');await c.click('#add');
+  ok((await c.textContent('#days tr:nth-child(9)')).length>0&&await c.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'three days, three families');
+  ok((await c.textContent('#week-h'))==='You each drive 1 time in 3','three families: '+await c.textContent('#week-h'));
+  if(w!==320)await c.screenshot({path:out+`ride-club-three-${w}.png`,fullPage:true});
+  for(const d of ['Monday','Wednesday','Friday','Sunday'])await c.click(`#on button[aria-label="${d}"]`);
+  ok(await c.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'every day still fits at '+w);
+  for(const s of ['button','.chip','.seg label','input[type=text]','input[type=date]']){const small=await c.$$eval(s,a=>a.filter(e=>e.offsetParent&&(e.getBoundingClientRect().height<43.5||e.getBoundingClientRect().width<30)).map(e=>e.outerHTML.slice(0,90)));ok(!small.length,`too small to tap at ${w}, club: ${small[0]}`)}
+  await c.click('.seg label:has(#for-school)');ok((await c.textContent('#week-h')).startsWith('You each drive 3 or 4 runs'),'back to the school run: '+await c.textContent('#week-h'));
+  await c.context().close();
+  /* A link sent before 26 December 2026 has no first date. */
+  const old=Buffer.from(JSON.stringify([1,2,['Priya',1,3,31,31],['Tom',1,3,31,28]])).toString('base64url');
+  await p.goto('about:blank');await p.goto(base+'#'+old);ok((await p.textContent('h1'))==='Your school run'&&/Take turnsPriya, then Tom$/.test(await p.textContent('#days tr:nth-child(5) td')),'an old link still opens: '+await p.textContent('#days tr:nth-child(5) td'));
+
+  await p.goto('about:blank');await p.goto(base+'#not-a-plan-at-all');ok((await p.textContent('h1'))==='Share the driving','a broken link still works');
   const bad=Buffer.from(JSON.stringify([1,3,['<img src=x onerror=alert(1)>',99,-4,31,31],['B',1,3,31,31]])).toString('base64url');
   await p.goto('about:blank');await p.goto(base+'#'+bad);ok(!(await p.$('#days img')),'names are only ever text');
   await p.context().close();await q.context().close()}
