@@ -71,7 +71,6 @@ swap(i, "<details><summary>Can I come with a friend?</summary><p>Yes. You each g
 swap(i, "One paper a week soon adds up.", "There are up to three evenings a month before it.")
 
 g = 'assets/js/config.js'
-swap(g, "    // '2027-02-20|saturday': 'Half term'", "    '2027-03-26|unity': 'Good Friday'")
 swap(g, "  prices: { session: '£10' },", "  prices: { session: '£10' },\n\n  /* true = someone sits at the maths table every evening. The cards MK Chess's host gives out (mkbeta.co.uk/evening) then say so. */\n  helper: true,\n")
 if 'adults' in sys.argv[1:]:
     swap(i, "<details><summary>Can a parent leave?</summary>", "<details><summary>I’ve left school. Can I come?</summary><p>Yes, if you’re working towards GCSE maths. You book your own exam place, with a college or an exam centre.</p></details>\n<details><summary>Can a parent leave?</summary>")
