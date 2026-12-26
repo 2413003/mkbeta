@@ -62,7 +62,8 @@ MK Done is there as a plan only, dropped on 26 December 2026.
   sheet are the count that tab asks for. Dates come from mkchess.co.uk/calendar.ics, so a cancelled evening is never printed. The £2.99 on the
   card is MK Chess's price: change it in `evening.js` if it changes. Nothing typed or written reaches us. Test: `_tests/evening.js`.
   Since 26 December 2026 the host also asks first-timers how they heard, as a tally with no names, and leaves a poster at the venue for the next evening there. MK Chess
-  doesn't know what brings people. The poster is also the trial of MK Ads' whole idea, an ad on a local wall. The bar for it is in the MK Ads tab of the MK Engine doc. No poster prints if no evening in that place is on the calendar.
+  doesn't know what brings people. The poster is also the trial of MK Ads' whole idea, an ad on a local wall. The bar for it is in the MK Ads tab of the MK
+  Engine doc. No poster prints if no evening in that place is on the calendar.
   At 6:30 the host asks the parents there whether they know anyone doing GCSE maths, and gives those who do a card for MK Math's next evening. Parents
   arrange nearly all tutoring (93% of tutored students in one survey). Of about 15 who said how they found theirs, 9 used a tutoring site or firm, 5 people
   they know or a local group, and none a leaflet or an advert (25 December 2026; the evidence is in the MK Math tab). So the cards are handed over, never
@@ -102,8 +103,9 @@ MK Done is there as a plan only, dropped on 26 December 2026.
   yes. It also shows whoever has just joined their next three evenings. Fitted to the site again on 26 December; its privacy
   page keeps being rewritten. If it stops, the site has changed again. Update that repo's README to match. The reasons are in the "MK Chess for schools" tab.
 - `_ready/ads/close.py` and `test.js`: the same for `mkads` (`python3 close.py` there). The live page takes bookings for ads in cafés, gyms and shops, with no place on record to put
-  one. This says it hasn't opened and points to owners' meetings that exist. On one forum page, three people who had sold adverts or run
-  kiosks said few would buy or the sums don't work. On four others, 13 of 53 people said word of mouth brought them customers. The reasons are in the MK Ads tab.
+  one. This says it hasn't opened and points to owners' meetings that exist. On one forum page, someone who tried selling
+  adverts like these on their own found few takers, and someone who ran kiosks said the sums didn't work. On four others, 13 of 53 people named word of mouth as what works, not all from
+  their own firm. Against closing it: an electrician got a lot of work from £1-a-week ads in paper shops and post offices. The reasons are in the MK Ads tab.
 - `_ready/maps/index.html` and `test.js`: the same for `mkdiscover` (mkmaps.co.uk). The live page is a list with no pins until you share where you are and
   no date or address on any card, and its "Now" filter goes by a stored tick, not opening hours. Of 14 parents who said how they find clubs, 8 ask each other
   and none named a map. This is the whole site in one page: a box that searches Google Maps, the council's redway map, and what's on from Destination
