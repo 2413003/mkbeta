@@ -4,7 +4,7 @@
    never offers an evening that can't be booked. If those settings don't load, the evening prints without them. */
 (function () {
   'use strict';
-  var FEED = 'https://mkchess.co.uk/calendar.ics', ROWS = 19;
+  var FEED = 'https://mkchess.co.uk/calendar.ics', ROWS = 18;
   var MATHS = 'https://2413003.github.io/mkmath-site/assets/js/config.js';
   // The code on the maths cards: https://2413003.github.io/mkmath-site/#join, 33 squares a side.
   var CODE = 'M0 0h7v1h-7zM8 0h2v1h-2zM11 0h6v1h-6zM18 0h1v1h-1zM22 0h3v1h-3zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM13 1h2v1h-2zM16 1h1v1h-1zM18 1h2v1h-2zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM14 2h2v1h-2zM17 2h2v1h-2zM20 2h2v1h-2zM23 2h1v1h-1zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM11 3h2v1h-2zM16 3h2v1h-2zM21 3h3v1h-3zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM12 4h2v1h-2zM16 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h5v1h-5zM17 5h2v1h-2zM20 5h1v1h-1zM23 5h2v1h-2zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h2v1h-2zM12 7h1v1h-1zM14 7h1v1h-1zM17 7h1v1h-1zM19 7h4v1h-4zM24 7h1v1h-1zM0 8h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM12 8h1v1h-1zM15 8h1v1h-1zM17 8h2v1h-2zM21 8h1v1h-1zM23 8h1v1h-1zM25 8h5v1h-5zM32 8h1v1h-1zM1 9h2v1h-2zM5 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM15 9h4v1h-4zM21 9h5v1h-5zM29 9h2v1h-2zM0 10h3v1h-3zM4 10h1v1h-1zM6 10h5v1h-5zM12 10h4v1h-4zM18 10h1v1h-1zM23 10h2v1h-2zM29 10h1v1h-1zM31 10h1v1h-1zM1 11h2v1h-2zM5 11h1v1h-1zM8 11h2v1h-2zM11 11h3v1h-3zM16 11h1v1h-1zM22 11h1v1h-1zM25 11h2v1h-2zM31 11h1v1h-1zM3 12h2v1h-2zM6 12h1v1h-1zM10 12h2v1h-2zM13 12h1v1h-1zM15 12h2v1h-2zM22 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM28 12h2v1h-2zM0 13h2v1h-2zM3 13h3v1h-3zM8 13h1v1h-1zM14 13h1v1h-1zM17 13h4v1h-4zM24 13h2v1h-2zM30 13h1v1h-1zM0 14h3v1h-3zM6 14h3v1h-3zM11 14h1v1h-1zM13 14h3v1h-3zM18 14h1v1h-1zM20 14h1v1h-1zM22 14h2v1h-2zM25 14h2v1h-2zM30 14h2v1h-2zM0 15h2v1h-2zM3 15h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM10 15h2v1h-2zM13 15h1v1h-1zM15 15h3v1h-3zM21 15h1v1h-1zM24 15h3v1h-3zM3 16h1v1h-1zM5 16h2v1h-2zM11 16h1v1h-1zM13 16h2v1h-2zM17 16h1v1h-1zM19 16h3v1h-3zM23 16h1v1h-1zM25 16h2v1h-2zM28 16h1v1h-1zM31 16h1v1h-1zM0 17h1v1h-1zM3 17h3v1h-3zM9 17h3v1h-3zM13 17h4v1h-4zM18 17h1v1h-1zM23 17h2v1h-2zM29 17h3v1h-3zM4 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM12 18h1v1h-1zM14 18h2v1h-2zM17 18h1v1h-1zM21 18h4v1h-4zM26 18h2v1h-2zM29 18h1v1h-1zM0 19h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM9 19h3v1h-3zM15 19h1v1h-1zM17 19h2v1h-2zM20 19h2v1h-2zM23 19h1v1h-1zM26 19h2v1h-2zM0 20h1v1h-1zM2 20h1v1h-1zM4 20h1v1h-1zM6 20h2v1h-2zM9 20h2v1h-2zM12 20h1v1h-1zM14 20h2v1h-2zM18 20h3v1h-3zM24 20h1v1h-1zM26 20h1v1h-1zM28 20h2v1h-2zM31 20h1v1h-1zM0 21h6v1h-6zM8 21h2v1h-2zM12 21h3v1h-3zM16 21h2v1h-2zM19 21h1v1h-1zM21 21h3v1h-3zM25 21h1v1h-1zM31 21h1v1h-1zM2 22h11v1h-11zM16 22h2v1h-2zM19 22h1v1h-1zM23 22h2v1h-2zM28 22h1v1h-1zM31 22h1v1h-1zM3 23h1v1h-1zM5 23h1v1h-1zM7 23h2v1h-2zM13 23h2v1h-2zM17 23h7v1h-7zM26 23h1v1h-1zM28 23h1v1h-1zM31 23h2v1h-2zM0 24h2v1h-2zM3 24h1v1h-1zM5 24h2v1h-2zM8 24h1v1h-1zM10 24h2v1h-2zM13 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM21 24h9v1h-9zM31 24h1v1h-1zM8 25h3v1h-3zM15 25h4v1h-4zM21 25h1v1h-1zM23 25h2v1h-2zM28 25h1v1h-1zM30 25h2v1h-2zM0 26h7v1h-7zM8 26h2v1h-2zM11 26h2v1h-2zM15 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h2v1h-2zM31 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM22 27h3v1h-3zM28 27h1v1h-1zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h2v1h-2zM11 28h1v1h-1zM13 28h1v1h-1zM15 28h2v1h-2zM22 28h1v1h-1zM24 28h6v1h-6zM32 28h1v1h-1zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM9 29h1v1h-1zM12 29h1v1h-1zM17 29h4v1h-4zM24 29h8v1h-8zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM10 30h2v1h-2zM14 30h2v1h-2zM18 30h1v1h-1zM20 30h1v1h-1zM25 30h5v1h-5zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h3v1h-3zM13 31h1v1h-1zM15 31h4v1h-4zM21 31h1v1h-1zM23 31h4v1h-4zM0 32h7v1h-7zM8 32h2v1h-2zM11 32h2v1h-2zM17 32h8v1h-8zM32 32h1v1h-1z';
@@ -44,7 +44,7 @@
     var s = el('article', 'sheet'), t = el('table', 'sign'), head = el('tr'), count = el('p', 'count');
     s.appendChild(el('h1', '', 'Sign-in'));
     s.appendChild(el('p', 'when', e ? e.place + ', ' + day(e.from) + ', ' + times(e) + '. The host fills this in and keeps it.' : 'Date and place: ______________________________'));
-    [['Name', 47], ['Emergency phone', 34], ['Under 16: their adult', 34], ['Visit', 35], ['Has played', 40]].forEach(function (c) { var h = el('th', '', c[0]); h.style.width = c[1] + 'mm'; head.appendChild(h); });
+    [['Name', 45], ['Emergency phone', 34], ['Under 16: their adult', 34], ['Visit', 35], ['Has played', 40]].forEach(function (c) { var h = el('th', '', c[0]); h.style.width = c[1] + 'mm'; head.appendChild(h); });
     t.appendChild(head);
     for (var i = 0; i < ROWS; i++) {
       var r = el('tr');
@@ -55,11 +55,15 @@
     s.appendChild(t);
     ['Came', '1st visit', '2nd visit'].concat(m ? 'Maths cards taken' : []).forEach(function (x) { var n = el('span', '', x); n.appendChild(el('i')); count.appendChild(n); });
     s.appendChild(count);
+    var heard = el('p', 'count heard');   // a tally, not a name: it says what brings people, and whether the poster does
+    heard.appendChild(document.createTextNode('First-timers heard from'));
+    ['Friend', 'Meetup', 'Search', 'Social', 'Poster', 'Other'].forEach(function (x) { var n = el('span', '', x); n.appendChild(el('i')); heard.appendChild(n); });
+    s.appendChild(heard);
     return s;
   }
   function sayIt() {
     var s = el('article', 'sheet'), list = $('say').cloneNode(true);
-    list.className = 'p-say'; if (list.querySelector('[hidden]')) list.querySelector('[hidden]').remove();
+    list.className = 'p-say'; [].slice.call(list.querySelectorAll('[hidden]')).forEach(function (n) { n.remove(); });
     [list].concat([].slice.call(list.querySelectorAll('[id]'))).forEach(function (n) { n.removeAttribute('id'); });
     s.appendChild(el('h1', '', 'What to say')); s.appendChild(list);
     return s;
@@ -91,13 +95,28 @@
     }
     return s;
   }
+  /* For the wall of the place we've just played in, until the next evening there. */
+  function poster(e) {
+    var s = el('article', 'sheet poster'), end = el('p', 'end');
+    s.appendChild(el('h1', '', 'Play chess here'));
+    s.appendChild(el('p', 'on', day(e.from))); s.appendChild(el('p', 'on', times(e)));
+    s.appendChild(el('p', '', 'Just turn up. One evening a month is free.'));
+    s.appendChild(el('p', '', 'New to chess? We’ll show you how.'));
+    var board = ''; for (var i = 0; i < 8; i++) board += 'M' + i + ' ' + (i % 2) + 'h1v1h-1z';   // two rows of a chessboard, to be seen across a room
+    s.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 8 2" aria-hidden="true"><path d="' + board + '"/></svg>');
+    end.appendChild(document.createTextNode(e.where + '. All ages, under 16s with an adult. Check it’s on before you set out:'));
+    end.appendChild(el('b', '', 'mkchess.co.uk')); s.appendChild(end);
+    return s;
+  }
   function build() {
     var e = evenings[chosen], next = evenings.slice(chosen + 1, chosen + 3), pack = $('pack'), m = maths();
+    var here = e && evenings.slice(chosen + 1).filter(function (x) { return x.place === e.place; })[0];
     $('bye').textContent = next[0] ? 'See you on ' + day(next[0].from) + ' ' + spot(next[0].place) + '?' : 'See you next time?';
-    $('maths').hidden = !m;
-    $('sheets').textContent = m ? 'Five sheets of A4: sign-in, what to say, 16 chess cards and 8 maths cards to cut out.' : 'Four sheets of A4: sign-in, what to say, and 16 cards to cut out.';
+    $('maths').hidden = !m; $('wall').hidden = !here;
+    $('sheets').textContent = ['Four', 'Five', 'Six'][(m ? 1 : 0) + (here ? 1 : 0)] + ' sheets of A4: sign-in, what to say, ' + (here ? 'a poster, ' : '') + (m ? '16 chess cards and 8 maths cards to cut out.' : 'and 16 cards to cut out.');
     pack.textContent = '';
     pack.appendChild(signIn(e, m)); pack.appendChild(sayIt());
+    if (here) pack.appendChild(poster(here));
     if (next.length) for (var i = 0; i < 2; i++) pack.appendChild(cards(next));
     if (m) pack.appendChild(mathsCards(m));
   }
