@@ -1,7 +1,10 @@
-# MK Done (working name)
+# MK Done
 
-Being worked up, not open. Nothing is built, on purpose: the evidence, the seven answers and every detail's Yes, No or Unknown are
-in the "Demand gaps" tab of the MK Engine doc. This is the one-page plan, the visit as the customer lives it, and why it could fail.
+Dropped on 26 December 2026, as a plan. Nothing was built. It could only be saved by one form that people dread and would come out in the
+evening to do. Disability Living Allowance for a child was the best candidate, and it failed. Parents do dread it: three of 14 on three
+Mumsnet pages put it off or gave up. But the two who had someone's help got it from a local charity, none asked to go out for it, and Milton
+Keynes already has that charity: the Centre for Integrated Living lists help with a first claim, and with two other benefits (council directory,
+read 26 December 2026). What follows is as it stood.
 
 Who it is for: someone with a form, a bill or a letter they can't make themselves face. "These tasks typically hang over me as a huge
 source of guilt," and it "lost me hundreds of pounds, too" (Mumsnet, August 2024).
