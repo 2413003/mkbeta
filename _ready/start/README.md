@@ -64,8 +64,8 @@ Host: about 5 minutes. Nobody knows yet whether the person who hires is there af
 
 Reasons 1, 2 and 4 are the likeliest to kill it.
 
-Who is already here, free: the council's careers team for ages 16 to 19 (its autumn 2026 brochure), and YMCA South Midlands, whose job coach helped 88 young
-people into 122 jobs in the year to October 2026 (MKFM, 10 November 2026). His help is described for people who live there.
+Who is already here: the council's careers team for ages 16 to 19 (its autumn 2026 brochure), and YMCA South Midlands, whose employment service helped 88
+young people into 122 jobs in the year to October 2026 (MKFM, 10 November 2026). That help is described for people who live there. Neither page gives a price.
 
 ## Next, in order
 
