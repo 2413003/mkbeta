@@ -10,6 +10,7 @@ From the top of the repo:
     node _tests/ride.js     # MK Ride: 4,000 made-up weeks and 2,000 clubs checked for fairness, then two families from the first tap to the changed plan sent back
     node _tests/evening.js  # MK Chess host page: the right evenings, and the printed sheets on one page each
     node _tests/club.js     # a school chess club: the message to the school, then a parent from its link to sent, and every date rule
+    node _tests/date.js     # MK Date: a friend from the link to sent, passing it on, and the day it closes
 
 Each prints "clean", or lists what is wrong. Pictures go to /tmp/mkbeta-shots. When a service is added here,
 add it to pages.js and write a test that uses it from start to finish. MK Math's tests are in its own repo.

@@ -127,7 +127,7 @@
       var mailto = function () { return 'mailto:' + M.address() + '?subject=' + encodeURIComponent((form.dataset.subject || M.name) + (who ? ': ' + who : '')) + '&body=' + encodeURIComponent(text); };
       if (direct) {
         send.disabled = true; send.textContent = 'Sending…'; out.hidden = true;
-        post(kind, email, text).then(function () { form.reset(); send.textContent = form.dataset.done || 'You’re on the list'; if (done) { q('.one-box').hidden = true; done.hidden = false; done.focus({ preventScroll: true }); } question(); },
+        post(form.dataset.kind || kind, email, text).then(function () { form.reset(); send.textContent = form.dataset.done || 'You’re on the list'; if (done) { q('.one-box').hidden = true; done.hidden = false; done.focus({ preventScroll: true }); } question(); },
           function () {
             var mail = ''; try { mail = mailto(); } catch (x) { /* no link then: the copy button still carries the message */ }
             send.disabled = false; send.textContent = sendWords;

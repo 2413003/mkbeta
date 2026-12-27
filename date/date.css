@@ -1,0 +1,30 @@
+/* MK Date: would anyone bring a single friend? Type, buttons, chips, fields, header and footer come from ../assets/css/mk.css. */
+:root { --blue: #c2255c; --blue-deep: #a01d4b; --wash: #fff0f5; --square: #fbd3e0; }
+#main { max-width: 672px; padding-top: 24px; padding-bottom: 24px; }
+h1 { font-size: clamp(36px, 9.6vw, 60px); letter-spacing: -.035em; }
+.lede { margin-top: 14px; font-size: clamp(18px, 2.4vw, 21px); line-height: 1.45; color: var(--mute); text-wrap: pretty; }
+.facts { margin-top: 26px; border-top: 1px solid var(--line); }
+.facts li { display: grid; grid-template-columns: 74px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.facts b { font: 700 17px/1.55 var(--font); }
+.facts span { text-wrap: pretty; }
+#form { margin-top: 28px; padding: 22px 18px; border-radius: 24px; background: var(--panel); }
+.one-box { display: grid; gap: 22px; }
+.legend, .field > span { padding: 0; font: 700 18px/1.35 var(--font); }
+.chip span { min-height: 48px; }
+#age .chips { display: grid; grid-template-columns: repeat(4, 1fr); } #age .chip span { width: 100%; justify-content: center; padding: 8px 0; }
+.hint { font-size: 16px; line-height: 1.5; color: var(--mute); text-wrap: pretty; }
+#form .hint { color: var(--ink); }
+#form .btn { width: 100%; }
+#form .err { margin: 0; }
+.done { outline: 0; } .done p { margin-top: 10px; }
+.after { margin-top: 18px; } .after p { margin-bottom: 12px; overflow-wrap: anywhere; } #form .after .btn { width: auto; }
+.single { margin-top: 36px; } .single h2 { font-size: 24px; } .single p { margin: 6px 0 14px; }
+#note { margin-top: 36px; }
+.foot { margin-top: 48px; }
+@media (min-width: 640px) {
+  #main { padding-top: 48px; }
+  #form { padding: 32px; }
+  #form .btn { width: auto; min-width: 240px; justify-self: start; }
+}
+@media (max-width: 479px) { .chip span { padding: 8px 12px; } }
+@media (max-width: 359px) { #form { padding: 20px 14px; } .chips { gap: 6px; } #age .chip span { font-size: 15px; } }

@@ -86,6 +86,13 @@ MK Done and MK Appeal are there as plans only, dropped on 26 and 27 December 202
   sell five-week blocks, at £4.80 and £6 a week, and one other school's list for the first half of spring was already out in December. So a new message starts with
   22 February to 25 March 2027 (26 December 2026; the evidence, and what counts against it, is in the "MK Chess for schools" tab of the MK Engine doc).
   `club.js` holds those dates, the £4 and the 12: change them there. £4 and 12 are Galen's. Test: `_tests/club.js`.
+- `date/`: MK Date's one question, asked before there is an evening to sell: would anyone bring a single friend? Like `club/` it isn't linked, listed or in the sitemap;
+  Galen sends the link. Milton Keynes already has speed dating (£22, three nights from January to March 2027) and a local firm's singles nights, so another night like those is not the
+  gap. Of 41 reviews read of two national firms, 12 complain of too few men or women and 7 of a night cancelled. In a YouGov survey (August 2026) 18% met their partner through friends and 11% on
+  an app. So the idea is that a friend brings you and introduces you, and no evening is picked until the numbers are even. Against it: of 19 people on one old
+  American page who were set up by friends, it worked for 9 and went badly for 7, mostly when friends watched. The friend answers, not the single person, so we hold nobody's name and nothing that says
+  who a named person wants to meet. The email's title gives sex, age and who they'd like to meet, so they can be counted unopened. `BY` in `date.js` is its last day, after which it says it has
+  closed. The evening minute by minute, the bar and what would end it are in the MK Date tab of the MK Engine doc. MK Date's own site is in `mkdate`, not live. Test: `_tests/date.js`.
 - `config.js`: MK Beta's own settings: where joins and feedback are sent.
 - `<short-name>/`: one folder per service site (`index.html` for the words, `config.js` for dates, prices and sign-ups).
 - `assets/`: the shared design, font and scripts every page uses.
