@@ -104,10 +104,13 @@ MK Done and MK Appeal are there as plans only, dropped on 26 and 27 December 202
   were "this makes me panic" (2025). The sort is our own idea, not tested. The host also asks what nearly put them off coming. The reasons are in the MK Math tab under Customers in the MK Engine doc.
   It sets `helper: true` in that `config.js`, and the maths cards from `evening/` then promise someone to help. `evening.py adults` also says people who have
   left school can come, once Galen says yes.
-- `_ready/food/box.py` and `test.js`: the same for `mkfood` (`python3 box.py` there). The live page starts a stranger at 24 meals for £86.25. This starts
-  them at six for £29.25, shows the hygiene rating, and adds mkfood.co.uk/gift, which sends a box to new parents: asked for the best present they were
-  given, 28 of 41 people named food. Prices, boxes and checkouts don't change. A gift promises a handwritten card, so it needs Galen's yes; its order ends
-  in `-Gift`. The reasons are in the MK Food tab.
+- `_ready/food/box.py` and `test.js`: the same for `mkfood` (`python3 box.py` there). The live page calls itself "High protein, low cost meals", starts a stranger
+  at 24 meals for £86.25, and takes orders for any day from three days ahead, with nobody on record to cook or bring them. This says "Homemade dinners, cooked in MK",
+  starts them at six for £29.25, and brings them on Saturdays, 5 to 7pm, from 9 January 2027 (`FIRST` in `box.py`: move it on if it has passed). Of about 67 people in three
+  threads on dinners for one, one mentioned protein, 15 cook and freeze their own, and 8 called ready meals unhealthy. The three on one page who said they buy
+  from a local cook were all happy, and two named Saturday (27 December 2026; one website, 2018). It also shows the hygiene rating, and adds mkfood.co.uk/gift, which sends a box to new
+  parents: asked for the best present they were given, 28 of 41 people named food. Prices, boxes and checkouts don't change. The Saturdays, "homemade" and a
+  gift's handwritten card need Galen's yes; a gift order ends in `-Gift`. The reasons are in the MK Food tab.
 - `_ready/pets/estates.py` and `test.js`: the same for `mkpets`. The live page promises visits "every day, even Christmas" and a free week if one is
   missed, with nobody on record to make them. This says it hasn't started yet and asks which estate to start on. The reasons are in the MK Pets tab.
 - `_ready/health/today.patch` and `test.js`: the same for `mkhealth` (`git apply today.patch` there). The live page sends a suspected broken bone to

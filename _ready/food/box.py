@@ -1,4 +1,5 @@
-# MK Food: a new visitor starts at 6 meals, not 24, and sees the hygiene rating. mkfood.co.uk/gift sends the box to someone else.
+# MK Food: homemade dinners, brought round on a Saturday. A new visitor starts at 6 meals, not 24, and sees the hygiene rating.
+# mkfood.co.uk/gift sends the box to someone else.
 # Run in the mkfood repo: python3 box.py. It changes nothing unless every line it looks for is still there.
 import re
 f = 'index.html'; t = open(f, encoding='utf-8').read()
@@ -33,12 +34,12 @@ swap('''<h1 id="name"><span>High protein,</span> <span>low cost meals</span></h1
         <li>38g+ protein in every meal</li>
         <li>Microwave from frozen</li>
         <li>Free delivery in Milton Keynes</li>
-      </ul>''', '''<h1 id="name"><span class="usual"><span>High protein,</span> <span>low cost meals</span></span><span class="gifted">Dinners for new parents</span></h1>
+      </ul>''', '''<h1 id="name"><span class="usual"><span>Homemade dinners,</span> <span>cooked in MK</span></span><span class="gifted">Dinners for new parents</span></h1>
       <ul class="points">
         <li class="usual">38g+ protein in every meal</li>
         <li class="usual">Microwave from frozen</li>
-        <li class="usual">Free delivery in Milton Keynes</li>
-        <li class="gifted">To their door in Milton Keynes</li>
+        <li class="usual">Free delivery on Saturdays, 5 to 7pm</li>
+        <li class="gifted">To their door on a Saturday, 5 to 7pm</li>
         <li class="gifted">With your message on a card</li>
         <li class="gifted">Frozen, each feeds one</li>
         <li><a href="https://ratings.food.gov.uk/business/1881737">Food hygiene rating 4 out of 5</a></li>
@@ -77,18 +78,29 @@ swap("if(!fits(kept,14))kept=null;", "if(!fits(kept,14)||!!kept.gift!==GIFT)kept
 swap("(last?{n:last.n", "(last&&!GIFT?{n:last.n")
 open(f, 'w', encoding='utf-8').write(t)
 
-# 3. The address people share. Its own page, so WhatsApp and Facebook show what it is.
+# 3. SATURDAYS. The live page takes orders for any day, three days ahead. This takes them for Saturday evenings, from the first one below.
+#    Saturday is the night people who buy from a local cook name, and no MK Chess evening is on it. To change the night, change NODAY and the words.
+FIRST = '2027-01-09'
+t = open(f, encoding='utf-8').read()
+swap("var LEAD=3,DAYS=14,CLOSED=['12-24','12-25','12-26','01-01'],NODAY=[];", "var LEAD=3,DAYS=6,FIRST='" + FIRST + "',CLOSED=['12-24','12-25','12-26','01-01'],NODAY=[0,1,2,3,4,5];")
+swap("// CLOSED = dates with no deliveries,", "// FIRST = nothing goes out before this date. CLOSED = dates with no deliveries,")
+swap("(LEAD, CLOSED, NODAY)", "(LEAD, FIRST, CLOSED, NODAY)")
+swap("var out=[],d=plus(today(),LEAD);", "var out=[],d=plus(today(),LEAD);if(d<FIRST)d=FIRST;")
+swap("<p>On the day you choose, anywhere in Milton Keynes.</p>", "<p>On the Saturday you choose, between 5 and 7pm, anywhere in Milton Keynes. Order by Wednesday.</p>")
+open(f, 'w', encoding='utf-8').write(t)
+
+# 4. The address people share. Its own page, so WhatsApp and Facebook show what it is.
 open('gift.html', 'w', encoding='utf-8').write('''<!DOCTYPE html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dinners for new parents | MK Food</title>
-<meta name="description" content="Six frozen meals, brought to their door in Milton Keynes, with your message on a card.">
+<meta name="description" content="Six frozen meals, brought to their door in Milton Keynes on a Saturday, with your message on a card.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mkfood.co.uk/gift">
 <meta property="og:title" content="Dinners for new parents">
-<meta property="og:description" content="Six frozen meals, brought to their door in Milton Keynes, with your message on a card.">
+<meta property="og:description" content="Six frozen meals, brought to their door in Milton Keynes on a Saturday, with your message on a card.">
 <meta property="og:image" content="https://mkfood.co.uk/img/box.jpg">
 <meta name="twitter:card" content="summary">
 <!-- mkfood.co.uk/gift: opens the shop in its gift view, /?gift. -->
