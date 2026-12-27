@@ -34,7 +34,7 @@ sit a GCSE paper written for them at MK Chess's hosted evenings, mark it, fix it
 
 `_retired/` holds the three closed services, complete with their tests, and isn't published. Each one's old address says
 it has closed. MK Duo is there too: built, tested and dropped before it opened (25 December 2026), so it has no old address.
-MK Done is there as a plan only, dropped on 26 December 2026.
+MK Done and MK Appeal are there as plans only, dropped on 26 and 27 December 2026.
 
 ## What is here
 
@@ -94,8 +94,8 @@ MK Done is there as a plan only, dropped on 26 December 2026.
 - `_tests/`: checks to run before every push. Not published either.
 - `_retired/`: closed services, kept whole. Not published.
 - `_ready/<short-name>/`: a service being worked up. Not published. It moves out, and gets its tile, only once Galen has said yes.
-- `_ready/appeal/`: MK Appeal, the service being worked up now: practise a school appeal out loud before it counts. One page, nothing built: the
-  visit minute by minute, what the panel asks, and ten reasons it would fail.
+- `_ready/start/`: MK Start, the service being worked up now: a first weekend job, by asking three real places in person before you go home. One page,
+  nothing built: the visit minute by minute, what we'd never do, and ten reasons it would fail.
 - `_ready/math/evening.py`: a tested change for `mkmath-site`, waiting for a session that can reach that repo. Run it there, run that
   repo's tests, push, then delete it from here. The reasons are in the MK Math tab under Customers in the MK Engine doc.
   It sets `helper: true` in that `config.js`, and the maths cards from `evening/` then promise someone to help. `evening.py adults` also says people who have

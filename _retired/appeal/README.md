@@ -1,7 +1,11 @@
 # MK Appeal (working name)
 
-Being worked up, not open. Nothing is built, on purpose. The seven answers and every detail's Yes, No or Unknown are in the "Demand gaps"
-tab of the MK Engine doc. This is the one-page plan: the visit as the customer lives it, what the panel asks, and why it could fail.
+Dropped on 27 December 2026, as a plan. Nothing was built. It was once in a child's life and only in spring, so it needed a second use that
+people would come back for. The best candidate was practising a job interview, and it failed. Of 49 people on four Mumsnet pages about
+interviews (2018 to March 2026, read through a tool's summary), about five practised alone or with an AI app, one had paid for coaching and
+said what it cost, £150, and none had practised in person with strangers or asked to. The council already helps people prepare for interviews, free (its
+employment support page, read 27 December 2026), and a public speaking club already meets at Unity Place twice a month. Nothing more was found to say that
+parents would practise an appeal in front of strangers either. What follows is as it stood.
 
 Who it is for: a parent in Milton Keynes whose child has been refused the secondary school they wanted, and who is appealing.
 Their problem: "I'm a terrible public speaker," and "this one meeting will determine your child's life for the next 5 years" (one parent,
