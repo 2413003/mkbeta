@@ -73,7 +73,9 @@ MK Done and MK Appeal are there as plans only, dropped on 26 and 27 December 202
   At 6:30 the host asks the parents there whether they know anyone doing GCSE maths, and gives those who do a card for MK Math's next evening. Parents
   arrange nearly all tutoring (93% of tutored students in one survey). Of about 15 who said how they found theirs, 9 used a tutoring site or firm, 5 people
   they know or a local group, and none a leaflet or an advert (25 December 2026; the evidence is in the MK Math tab). So the cards are handed over, never
-  left out. Dates, price and the under-16s line come from
+  left out. The parent books but the student has to turn up, so since 27 December the host asks the student too if they're there, and the card says nobody
+  reads their marks out. Ofsted, after visiting 51 schools, 22 of them
+  secondary, says most pupils feared being judged or looking stupid if they asked in class (October 2023). Dates, price and the under-16s line come from
   mkmath-site's `config.js`; past its `bookTo` date, or if it doesn't load, there is no maths question and no card.
 - `club/`: MK Chess for schools. Finds out whether enough children at one school want a club, with nothing for the school to collect. Like `evening/` it isn't linked,
   listed or in the sitemap. Opened on its own it writes the message Galen sends a school that asked. The link in that message opens the same page as a parent sees it: the price,
@@ -96,8 +98,10 @@ MK Done and MK Appeal are there as plans only, dropped on 26 and 27 December 202
 - `_ready/<short-name>/`: a service being worked up. Not published. It moves out, and gets its tile, only once Galen has said yes.
 - `_ready/start/`: MK Start, the service being worked up now: a first weekend job, by asking three real places in person before you go home. One page,
   nothing built: the visit minute by minute, what we'd never do, and ten reasons it would fail.
-- `_ready/math/evening.py`: a tested change for `mkmath-site`, waiting for a session that can reach that repo. Run it there, run that
-  repo's tests, push, then delete it from here. The reasons are in the MK Math tab under Customers in the MK Engine doc.
+- `_ready/math/evening.py` and `test.js`: a tested change for `mkmath-site`, waiting for a session that can reach that repo. Run it there, then `test.js` and that
+  repo's tests, push, then delete both from here. Since 27 December 2026 the paper opens with a sort, not a race: students tick what they can do, ring what
+  they don't like the look of, start with one they ticked, and pick which one to fix first. At one college, 48% of the ratings 65 resit students gave a past paper
+  were "this makes me panic" (2025). The sort is our own idea, not tested. The host also asks what nearly put them off coming. The reasons are in the MK Math tab under Customers in the MK Engine doc.
   It sets `helper: true` in that `config.js`, and the maths cards from `evening/` then promise someone to help. `evening.py adults` also says people who have
   left school can come, once Galen says yes.
 - `_ready/food/box.py` and `test.js`: the same for `mkfood` (`python3 box.py` there). The live page starts a stranger at 24 meals for £86.25. This starts

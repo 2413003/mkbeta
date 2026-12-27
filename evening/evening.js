@@ -101,7 +101,7 @@
       var c = el('div', 'card maths'), p = el('p'), end = el('p', 'end');
       c.appendChild(el('h2', '', 'GCSE maths, in person'));
       p.appendChild(el('b', '', day(m.e.from) + ', ' + times(m.e))); p.appendChild(document.createTextNode(m.e.place + (/, (MK\d+ \d\w\w)$/.test(m.e.where) ? ', ' + RegExp.$1 : ''))); c.appendChild(p);
-      c.appendChild(el('p', '', m.helper ? 'Half an hour on a paper written for you, then half an hour fixing it with someone to help.' : 'Sit a paper written for you, mark it, and fix what you dropped.'));
+      c.appendChild(el('p', '', (m.helper ? 'Half an hour on a paper, half an hour fixing it with someone to help.' : 'Sit a paper written for you, mark it, and fix what you dropped.') + ' Nobody reads your marks out.'));
       end.innerHTML = '<svg viewBox="0 0 33 33" role="img" aria-label="Scan to book"><path d="' + CODE + '"/></svg>';
       var w = el('span'); w.appendChild(el('b', '', m.price === 'Free' ? 'Free' : m.price + ' a session'));
       [m.under16, 'Book: scan, or mkbeta.co.uk'].forEach(function (x) { if (x) w.appendChild(el('span', '', x)); }); end.appendChild(w); c.appendChild(end);
