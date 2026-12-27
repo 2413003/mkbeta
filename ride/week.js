@@ -1,6 +1,7 @@
 /* MK Ride: works out a fair week, or whose turn it is for a club. No page code here, so the test can run it on its own.
 
-   plan(families, runs): families = [{ kids, seats, can: { am: [5 yes/no], pm: [5 yes/no] } }], runs = ['am', 'pm'] or one of them.
+   plan(families, runs, days): families = [{ kids, seats, can: { am: [5 yes/no], pm: [5 yes/no] } }], runs = ['am', 'pm'] or one of them,
+   days = [5 yes/no], the days they share, or nothing for all five.
    It gives every family that can drive the same number of runs, and keeps a day's two runs with one family where it can.
    When the runs don't divide equally, the ones left over go round everybody in turn, later in the week first.
    Children sit in the back, so a family can only drive if everyone's children fit on its back seats.
@@ -45,15 +46,16 @@
     return best;
   }
 
-  function plan(families, runs) {
+  function plan(families, runs, days) {
     var kids = families.reduce(function (a, f) { return a + f.kids; }, 0);
     var fits = families.map(function (f) { return f.seats >= kids; });
     var slots = [], empty = [];
-    for (var day = 0; day < 5; day++) runs.forEach(function (run) {
+    var shared = [0, 1, 2, 3, 4].filter(function (d) { return !days || days[d]; });
+    shared.forEach(function (day) { runs.forEach(function (run) {
       var can = [];
       families.forEach(function (f, i) { if (fits[i] && f.can[run][day]) can.push(i); });
       (can.length ? slots : empty).push({ day: day, run: run, can: can });
-    });
+    }); });
     var drivers = families.map(function (f, i) { return i; }).filter(function (i) { return slots.some(function (s) { return s.can.indexOf(i) >= 0; }); });
     var total = slots.length, n = drivers.length, over = n ? total % n : 0, turns = [], fixed = null, i;
 
@@ -93,7 +95,7 @@
         low[d] = Math.min(low[d], c); high[d] = Math.max(high[d], c);
       }
     });
-    return { slots: slots.concat(empty), empty: empty.length, kids: kids, fits: fits, drivers: drivers, low: low, high: high, runs: runs.length * 5 };
+    return { slots: slots.concat(empty), empty: empty.length, kids: kids, fits: fits, drivers: drivers, low: low, high: high, runs: runs.length * shared.length };
   }
 
   var weekday = function (d) { return (d + 3) % 7; };         // Monday is 0

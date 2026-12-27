@@ -39,12 +39,15 @@ h1 { font-size: clamp(36px, 10vw, 72px); letter-spacing: -.04em; }
 .when { display: grid; grid-template-columns: 74px repeat(5, minmax(0, 1fr)); gap: 6px; align-items: center; margin-top: 6px; font: 500 14px/1.2 var(--font); }
 .when button { height: 44px; padding: 0; border: 1px solid #c7c7cc; border-radius: 12px; background: #fff; color: var(--mute); font: 500 15px/1 var(--font); text-decoration: line-through; cursor: pointer; }
 .when button[aria-pressed="true"] { border-color: transparent; background: var(--c); color: var(--ink); font-weight: 700; text-decoration: none; }
+.when.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .when.six { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .when.seven { grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .when.six > span, .when.seven > span { grid-column: 1 / -1; }
-#on { --c: var(--ink); margin-bottom: 16px; }
-#on button { text-decoration: none; color: var(--ink); }
-#on button[aria-pressed="true"] { color: #fff; }
+.when.on { --c: var(--ink); margin-bottom: 16px; }
+.when.on button { text-decoration: none; color: var(--ink); }
+.when.on button[aria-pressed="true"] { color: #fff; }
+#mine { margin: 12px 0; }
+#one { margin: 0; }
 .full { margin-top: 10px; color: var(--red); font-weight: 600; font-size: 15px; }
 
 /* The week. */
@@ -88,4 +91,5 @@ textarea { width: 100%; height: 220px; margin-top: 12px; padding: 12px; border: 
 /* Shown inside mkride.co.uk, which has its own header and footer. */
 .inside .mkh-host, .inside .foot { display: none; }
 .inside main { padding: 0 2px 8px; }
-.inside h1 { font-size: 32px; }
+.inside h1 { font-size: 32px; text-align: center; }
+.inside .lede { margin-inline: auto; text-align: center; }

@@ -35,11 +35,13 @@
 <fieldset><legend class="sr">What are you driving to?</legend>
 <div class="seg"><label><input type="radio" name="for" id="for-school" checked><span>School</span></label><label><input type="radio" name="for" id="for-club"><span>A club</span></label></div></fieldset>
 <fieldset class="runs" id="school"><legend class="sr">Which runs do you share?</legend>
-<div class="chips"><label class="chip"><input type="checkbox" id="run-am" checked><span>To school</span></label><label class="chip"><input type="checkbox" id="run-pm" checked><span>Home</span></label></div></fieldset>
+<div class="chips"><label class="chip"><input type="checkbox" id="run-am" checked><span>To school</span></label><label class="chip"><input type="checkbox" id="run-pm" checked><span>Home</span></label></div>
+<div class="when five on" id="mine" role="group" aria-label="Which days do you share?"></div>
+<button class="btn quiet small" type="button" id="one">Start with one day each</button></fieldset>
 <fieldset class="runs" id="club" hidden><legend class="sr">The club</legend>
 <input type="text" id="what" maxlength="20" autocomplete="off" autocapitalize="none" placeholder="Football, swimming…" aria-label="Which club, if you like">
 <p class="hint">Tap its days.</p>
-<div class="when seven" id="on"></div></fieldset>
+<div class="when seven on" id="on"></div></fieldset>
 <p class="hint" id="off">Tap off the days each family can’t drive.</p>
 <div id="families"></div>
 <button class="btn quiet small" type="button" id="add">Add a family</button>

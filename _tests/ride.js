@@ -14,9 +14,10 @@ let longest=0;
 for(let t=0;t<4000;t++){
   const n=2+Math.floor(rnd()*4),p=[.3,.6,.9,1][t%4],row=()=>all().map(()=>rnd()<p),runs=[['am','pm'],['am'],['pm']][t%3];
   const fams=Array.from({length:n},()=>f({kids:rnd()<.85?1:2,seats:3+Math.floor(rnd()*4),can:{am:row(),pm:row()}}));
-  const at=Date.now(),w=MKWeek.plan(fams,runs);longest=Math.max(longest,Date.now()-at);
+  const some=t%5?null:all().map(()=>rnd()<.5),on=some?some.filter(Boolean).length:5;
+  const at=Date.now(),w=MKWeek.plan(fams,runs,some);longest=Math.max(longest,Date.now()-at);
   const kids=fams.reduce((a,x)=>a+x.kids,0);
-  ok(w.slots.length===runs.length*5,'every run is listed');
+  ok(w.slots.length===runs.length*on&&w.runs===runs.length*on&&w.slots.every(s=>!some||some[s.day]),'every run is listed, on the days they share');
   for(const s of w.slots){
     const can=fams.map((x,i)=>x.seats>=kids&&x.can[s.run][s.day]?i:-1).filter(i=>i>=0);
     ok(!!s.who===can.length>0,'a run has a driver when somebody can drive it');
@@ -29,6 +30,9 @@ for(let t=0;t<4000;t++){
 ok(longest<400,'slow: '+longest+'ms');
 for(const [n,runs,lo,hi] of [[2,['am','pm'],5,5],[2,['pm'],2,3],[3,['pm'],1,2],[4,['pm'],1,2],[5,['pm'],1,1],[5,['am','pm'],2,2]]){
   const w=MKWeek.plan(Array.from({length:n},()=>f({seats:5})),runs);ok(w.low.every(x=>x===lo)&&w.high.every(x=>x===hi),`${n} families ${runs}: ${w.low} ${w.high}`)}
+for(const [n,on] of [[2,[1,3]],[3,[0,2,4]],[4,[0,1,3,4]]]){                // a day each: nobody shares a day with anybody else
+  const w=MKWeek.plan(Array.from({length:n},()=>f({seats:5})),['am','pm'],[0,1,2,3,4].map(d=>on.includes(d)));
+  ok(on.every(d=>new Set(w.slots.filter(s=>s.day===d).map(s=>s.who.join())).size===1)&&new Set(w.slots.map(s=>s.who[0])).size===n&&w.slots.every(s=>s.who.length===1),`${n} families, a day each`)}
 
 /* A club: only people who can drive, as even as it can be, and the same turns whenever the link is opened. */
 const DAY=Date.UTC(2027,0,5)/864e5,week=()=>new Array(7).fill(true),g=(o={})=>({kids:1,seats:5,club:{am:week(),pm:week()},...o});
@@ -73,7 +77,7 @@ for(const [w,h] of [[390,844],[1280,900],[320,640]]){
   ok(/^Priya/.test(await cell(1))&&!/ill/.test(await cell(1)),'Priya Monday, no backup: '+await cell(1));
   await p.click('#send');await p.waitForSelector('#sent:not([hidden])');
   const text=await sentText(p,w),link=text.match(/https:\/\/mkbeta\.co\.uk\/ride\/#\S+/)[0];
-  ok(/^Shall we share the run home from school\? We’d each drive 2 or 3 a week instead of 5/.test(text)&&/Mon: Priya\n/.test(text)&&/Fri: take turns \(Priya on 8 Jan, then Tom\)\n/.test(text),'text: '+text);
+  ok(/^Shall we try sharing the run home from school\? We’d each drive 2 or 3 a week instead of 5/.test(text)&&/Mon: Priya\n/.test(text)&&/Fri: take turns \(Priya on 8 Jan, then Tom\)\n/.test(text),'text: '+text);
   if(w===390)console.log(text+'\n');
   if(w!==320)await p.screenshot({path:out+`ride-sent-${w}.png`,fullPage:true});
   await p.reload();ok(await p.inputValue('#name-0')==='Priya'&&await p.isVisible('#send')&&await p.isVisible('#who'),'still theirs to change after a reload');
@@ -99,6 +103,29 @@ for(const [w,h] of [[390,844],[1280,900],[320,640]]){
   ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no sideways scrolling '+w);
   for(const s of ['button:visible','.chip:visible','input[type=text]:visible']){const small=await p.$$eval(s.replace(':visible',''),a=>a.filter(e=>e.offsetParent&&(e.getBoundingClientRect().height<43.5||e.getBoundingClientRect().width<30)).map(e=>e.outerHTML.slice(0,90)));ok(!small.length,`too small to tap at ${w}: ${small[0]}`)}
 
+  /* A small first ask: a day each, sent, opened and sent back. */
+  await p.goto('about:blank');await p.goto(base);await p.click('#one');
+  ok((await p.textContent('#week-h'))==='You each drive 1 day a week, not 2'&&!(await p.isVisible('#one'))&&(await p.$$('#days tr')).length===2,'a day each: '+await p.textContent('#week-h'));
+  await p.fill('#name-0','Priya');await p.fill('#name-1','Tom');
+  if(w!==320)await p.screenshot({path:out+`ride-one-${w}.png`,fullPage:true});
+  await p.click('#send');await p.waitForSelector('#sent:not([hidden])');
+  const small=await sentText(p,w);if(w===390)console.log(small+'\n');
+  ok(/^Shall we try sharing the school run\? We’d each drive 1 day a week instead of 2, on the same days every week\.\n\nTue: Priya, both ways\nThu: Tom, both ways\n\nTo agree/.test(small)&&!/in return/.test(small),'a small ask: '+small);
+  await p.reload();ok((await p.$$('#days tr')).length===2&&await p.getAttribute('#mine button[aria-label="Monday"]','aria-pressed')==='false','still two days after a reload');
+  const o=await pg(w,h);await o.goto(base+small.match(/ride\/(#\S+)/)[1]);
+  ok((await o.textContent('h1'))==='Your school run'&&(await o.$$eval('#days tr',a=>a.map(r=>r.innerText.replace(/\s+/g,' ')))).join('|')==='Tue Priya or Tom if ill Priya or Tom if ill|Thu Tom or Priya if ill Tom or Priya if ill','the other family sees two days: '+await o.$$eval('#days tr',a=>a.map(r=>r.innerText)));
+  if(w===390)await o.screenshot({path:out+'ride-one-got-390.png',fullPage:true});
+  await o.click('#change');await o.click('#mine button[aria-label="Wednesday"]');ok((await o.$$('#days tr')).length===3&&(await o.$$('.f0 .when button')).length===6,'a day more');
+  await o.click('#mine button[aria-label="Wednesday"]');
+  for(const d of ['Tuesday, to school','Tuesday, home','Thursday, to school','Thursday, home'])await o.click(`.f1 button[aria-label="${d}"]`);
+  await o.click('#send');await o.waitForSelector('#sent:not([hidden])');ok(/car seats, what Tom does in return, and a week’s notice to stop\./.test(await sentText(o,w)),'asks what somebody who never drives does instead: '+await sentText(o,w));
+  for(const d of ['Tuesday','Thursday'])await o.click(`#mine button[aria-label="${d}"]`);
+  ok((await o.textContent('#week-h'))==='Which day is it?'&&!(await o.isVisible('#table'))&&!(await o.isVisible('#off'))&&!(await o.isVisible('#from-row')),'no days, no week: '+await o.textContent('#week-h'));
+  await o.click('#send');ok((await o.textContent('#err'))==='Tap the days you share.','asks for a day');
+  ok(await o.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no sideways scrolling, a day each '+w);
+  await o.context().close();
+  await p.goto('about:blank');await p.goto(base);for(let i=0;i<2;i++)await p.click('#add');ok(await p.isVisible('#one'),'four families can have a day each');await p.click('#add');ok(!(await p.isVisible('#one')),'five already do');
+
   /* Lifts to a club: from the first tap to the other family opening it three weeks later. */
   await p.goto('about:blank');await p.goto(base);await p.click('.seg label:has(#for-club)');
   ok((await p.textContent('#week-h'))==='Which day is it?'&&!(await p.isVisible('#table'))&&!(await p.isVisible('#school'))&&!(await p.isVisible('#off'))&&!(await p.isVisible('#split')),'a club starts with its day');
@@ -111,7 +138,7 @@ for(const [w,h] of [[390,844],[1280,900],[320,640]]){
   ok((await p.$$eval('#days tr',a=>a.map(r=>r.innerText.replace(/\s+/g,' ')))).join('|')==='Tue 5 Jan Priya or Tom if ill|Tue 12 Jan Tom or Priya if ill|Tue 19 Jan Priya or Tom if ill|Tue 26 Jan Tom or Priya if ill','the dates: '+await p.$$eval('#days tr',a=>a.map(r=>r.innerText)));
   await p.fill('#from','2027-01-12');await p.dispatchEvent('#from','change');ok(/12 Jan.*Priya/.test((await p.textContent('#days tr')).replace(/\s+/g,' ')),'starts when they say');
   await p.click('#send');await p.waitForSelector('#sent:not([hidden])');
-  const lifts=await sentText(p,w);ok(/^Shall we share lifts to swimming\? We’d each drive every other Tuesday\.\n\nTue 12 Jan: Priya\nTue 19 Jan: Tom\n/.test(lifts)&&/and so on\./.test(lifts),'club text: '+lifts);
+  const lifts=await sentText(p,w);ok(/^Shall we try sharing lifts to swimming\? We’d each drive every other Tuesday\.\n\nTue 12 Jan: Priya\nTue 19 Jan: Tom\n/.test(lifts)&&/and so on\./.test(lifts),'club text: '+lifts);
   if(w===390)console.log(lifts+'\n');
   if(w!==320)await p.screenshot({path:out+`ride-club-sent-${w}.png`,fullPage:true});
   ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no sideways scrolling, club '+w);
