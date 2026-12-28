@@ -37,8 +37,8 @@ h2 { font-size: 28px; }
   .count i { display: inline-block; width: 15mm; margin-left: 2mm; border-bottom: .3mm solid #000; }
   .heard { gap: 3.5mm; margin-top: 6mm; font-size: 9.5pt; white-space: nowrap; } .heard i { width: 8.5mm; margin-left: 1mm; }
 
-  .p-say { margin-top: 6mm; }
-  .p-say li { display: grid; grid-template-columns: 38mm 1fr; gap: 4mm; padding: 3.8mm 0; border-top: .3mm solid #777; font-size: 14pt; line-height: 1.4; }
+  .p-say { margin-top: 5mm; }
+  .p-say li { display: grid; grid-template-columns: 38mm 1fr; gap: 4mm; padding: 2.9mm 0; border-top: .3mm solid #777; font-size: 14pt; line-height: 1.35; }
   .p-say b { font-weight: 600; }
 
   .poster { display: flex; flex-direction: column; height: 250mm; padding: 8mm 4mm 0; }
@@ -57,6 +57,12 @@ h2 { font-size: 28px; }
   .card p { margin-top: 3mm; font-size: 9pt; line-height: 1.35; } .card p b { display: block; font-size: 11pt; }
   .card .end { display: flex; align-items: center; gap: 4mm; margin-top: auto; font-size: 9pt; line-height: 1.25; } .card .end svg { flex: none; width: 17mm; height: 17mm; }
   .card .end b, .card .end span { display: block; } .card .end span + b { margin-top: 1.2mm; }
+  .fours { grid-template: repeat(2, 130mm) / repeat(2, 1fr); } .fours .card:nth-child(n+3) { border-bottom: 0; }
+  .money p { font-size: 10pt; }
+  .money .row { display: flex; align-items: end; justify-content: space-between; margin-top: 3.3mm; line-height: 1.1; } .money p + .row { margin-top: 4mm; } .money .row + .row { margin-top: 3.3mm; }
+  .money .row i { flex: none; width: 24mm; border-bottom: .3mm solid #000; font-style: normal; }
+  .money .sum { font-weight: 700; } .money .now { margin-top: 4.5mm; }
+  .money .end { display: block; } .money .end b { margin-top: 1.5mm; }
   .maths .end svg { width: 20mm; height: 20mm; }
   .maths .end b { font-size: 14pt; line-height: 1.1; } .maths .end span span { margin-top: 1mm; font-weight: 400; } .maths .end span span:last-child { font-weight: 700; }
 }

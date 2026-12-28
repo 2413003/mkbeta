@@ -82,6 +82,12 @@ MK Done, MK Appeal and MK Start are there as plans only, dropped on 26, 27 and 2
   reads their marks out. Ofsted, after visiting 51 schools, 22 of them
   secondary, says most pupils feared being judged or looking stupid if they asked in class (October 2023). Dates, price and the under-16s line come from
   mkmath-site's `config.js`; past its `bookTo` date, or if it doesn't load, there is no maths question and no card.
+  Since 28 December 2026 it also prints four money cards for parents who wait: add up the costs that come once a year, divide by 12, set up a standing order. This is the trial of MK Money,
+  whose own site isn't live. On three Mumsnet pages, someone asked about getting a person to help with their money. Of 41 people who answered, most said do it yourself or use a free site.
+  One who asked said what was missing was time and accountability, not knowledge, and later that it took a few hours. A parent who waits has 90 minutes in that room. Putting money by in separate accounts was the commonest thing that worked in a fourth thread (6 of 21). Against it: nobody asked for a card, and London's
+  money meetup listed one to three people a night. The host counts cards taken and finished, never what was written. It stops printing after `MONEY_TO` in `evening.js`. Three finished in
+  January earns another; the bar is in the MK Money tab of the MK Engine doc. It must never say what to buy, borrow or invest: as far as we know that needs FCA authorisation. The Citizens
+  Advice number and hours were read on 28 December 2026.
 - `club/`: MK Chess for schools. Finds out whether enough children at one school want a club, with nothing for the school to collect. Like `evening/` it isn't linked,
   listed or in the sitemap. Opened on its own it writes the message Galen sends a school that asked. The link in that message opens the same page as a parent sees it: the price,
   the dates, how many children it takes to start, then their year, the days they could do and an email address. It never asks for a child's name. Each answer

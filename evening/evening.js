@@ -10,11 +10,14 @@
   var CODE = 'M0 0h7v1h-7zM8 0h2v1h-2zM11 0h6v1h-6zM18 0h1v1h-1zM22 0h3v1h-3zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM13 1h2v1h-2zM16 1h1v1h-1zM18 1h2v1h-2zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM14 2h2v1h-2zM17 2h2v1h-2zM20 2h2v1h-2zM23 2h1v1h-1zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM11 3h2v1h-2zM16 3h2v1h-2zM21 3h3v1h-3zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM12 4h2v1h-2zM16 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h5v1h-5zM17 5h2v1h-2zM20 5h1v1h-1zM23 5h2v1h-2zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h2v1h-2zM12 7h1v1h-1zM14 7h1v1h-1zM17 7h1v1h-1zM19 7h4v1h-4zM24 7h1v1h-1zM0 8h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM12 8h1v1h-1zM15 8h1v1h-1zM17 8h2v1h-2zM21 8h1v1h-1zM23 8h1v1h-1zM25 8h5v1h-5zM32 8h1v1h-1zM1 9h2v1h-2zM5 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM15 9h4v1h-4zM21 9h5v1h-5zM29 9h2v1h-2zM0 10h3v1h-3zM4 10h1v1h-1zM6 10h5v1h-5zM12 10h4v1h-4zM18 10h1v1h-1zM23 10h2v1h-2zM29 10h1v1h-1zM31 10h1v1h-1zM1 11h2v1h-2zM5 11h1v1h-1zM8 11h2v1h-2zM11 11h3v1h-3zM16 11h1v1h-1zM22 11h1v1h-1zM25 11h2v1h-2zM31 11h1v1h-1zM3 12h2v1h-2zM6 12h1v1h-1zM10 12h2v1h-2zM13 12h1v1h-1zM15 12h2v1h-2zM22 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM28 12h2v1h-2zM0 13h2v1h-2zM3 13h3v1h-3zM8 13h1v1h-1zM14 13h1v1h-1zM17 13h4v1h-4zM24 13h2v1h-2zM30 13h1v1h-1zM0 14h3v1h-3zM6 14h3v1h-3zM11 14h1v1h-1zM13 14h3v1h-3zM18 14h1v1h-1zM20 14h1v1h-1zM22 14h2v1h-2zM25 14h2v1h-2zM30 14h2v1h-2zM0 15h2v1h-2zM3 15h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM10 15h2v1h-2zM13 15h1v1h-1zM15 15h3v1h-3zM21 15h1v1h-1zM24 15h3v1h-3zM3 16h1v1h-1zM5 16h2v1h-2zM11 16h1v1h-1zM13 16h2v1h-2zM17 16h1v1h-1zM19 16h3v1h-3zM23 16h1v1h-1zM25 16h2v1h-2zM28 16h1v1h-1zM31 16h1v1h-1zM0 17h1v1h-1zM3 17h3v1h-3zM9 17h3v1h-3zM13 17h4v1h-4zM18 17h1v1h-1zM23 17h2v1h-2zM29 17h3v1h-3zM4 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM12 18h1v1h-1zM14 18h2v1h-2zM17 18h1v1h-1zM21 18h4v1h-4zM26 18h2v1h-2zM29 18h1v1h-1zM0 19h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM9 19h3v1h-3zM15 19h1v1h-1zM17 19h2v1h-2zM20 19h2v1h-2zM23 19h1v1h-1zM26 19h2v1h-2zM0 20h1v1h-1zM2 20h1v1h-1zM4 20h1v1h-1zM6 20h2v1h-2zM9 20h2v1h-2zM12 20h1v1h-1zM14 20h2v1h-2zM18 20h3v1h-3zM24 20h1v1h-1zM26 20h1v1h-1zM28 20h2v1h-2zM31 20h1v1h-1zM0 21h6v1h-6zM8 21h2v1h-2zM12 21h3v1h-3zM16 21h2v1h-2zM19 21h1v1h-1zM21 21h3v1h-3zM25 21h1v1h-1zM31 21h1v1h-1zM2 22h11v1h-11zM16 22h2v1h-2zM19 22h1v1h-1zM23 22h2v1h-2zM28 22h1v1h-1zM31 22h1v1h-1zM3 23h1v1h-1zM5 23h1v1h-1zM7 23h2v1h-2zM13 23h2v1h-2zM17 23h7v1h-7zM26 23h1v1h-1zM28 23h1v1h-1zM31 23h2v1h-2zM0 24h2v1h-2zM3 24h1v1h-1zM5 24h2v1h-2zM8 24h1v1h-1zM10 24h2v1h-2zM13 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM21 24h9v1h-9zM31 24h1v1h-1zM8 25h3v1h-3zM15 25h4v1h-4zM21 25h1v1h-1zM23 25h2v1h-2zM28 25h1v1h-1zM30 25h2v1h-2zM0 26h7v1h-7zM8 26h2v1h-2zM11 26h2v1h-2zM15 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h2v1h-2zM31 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM22 27h3v1h-3zM28 27h1v1h-1zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h2v1h-2zM11 28h1v1h-1zM13 28h1v1h-1zM15 28h2v1h-2zM22 28h1v1h-1zM24 28h6v1h-6zM32 28h1v1h-1zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM9 29h1v1h-1zM12 29h1v1h-1zM17 29h4v1h-4zM24 29h8v1h-8zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM10 30h2v1h-2zM14 30h2v1h-2zM18 30h1v1h-1zM20 30h1v1h-1zM25 30h5v1h-5zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h3v1h-3zM13 31h1v1h-1zM15 31h4v1h-4zM21 31h1v1h-1zM23 31h4v1h-4zM0 32h7v1h-7zM8 32h2v1h-2zM11 32h2v1h-2zM17 32h8v1h-8zM32 32h1v1h-1z';
   // The code on the chess cards: https://mkchess.co.uk/#membership, 29 squares a side. PRICE is MK Chess's own, as that page shows it.
   var PRICE = '£2.99', PLANS = 'M0 0h7v1h-7zM9 0h2v1h-2zM15 0h2v1h-2zM18 0h2v1h-2zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h2v1h-2zM17 1h2v1h-2zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h5v1h-5zM14 2h1v1h-1zM16 2h1v1h-1zM19 2h2v1h-2zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h3v1h-3zM12 3h1v1h-1zM16 3h2v1h-2zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM12 4h4v1h-4zM17 4h3v1h-3zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h7v1h-7zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h1v1h-1zM11 7h3v1h-3zM15 7h1v1h-1zM19 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM14 8h2v1h-2zM17 8h1v1h-1zM19 8h1v1h-1zM22 8h5v1h-5zM1 9h3v1h-3zM7 9h4v1h-4zM12 9h1v1h-1zM15 9h2v1h-2zM18 9h7v1h-7zM28 9h1v1h-1zM0 10h2v1h-2zM4 10h1v1h-1zM6 10h4v1h-4zM20 10h1v1h-1zM24 10h1v1h-1zM2 11h1v1h-1zM4 11h2v1h-2zM7 11h3v1h-3zM12 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM20 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM0 12h2v1h-2zM3 12h1v1h-1zM6 12h2v1h-2zM10 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM25 12h2v1h-2zM1 13h3v1h-3zM5 13h1v1h-1zM8 13h1v1h-1zM11 13h5v1h-5zM17 13h4v1h-4zM22 13h3v1h-3zM28 13h1v1h-1zM3 14h1v1h-1zM5 14h2v1h-2zM9 14h2v1h-2zM12 14h4v1h-4zM21 14h1v1h-1zM23 14h1v1h-1zM25 14h2v1h-2zM2 15h1v1h-1zM8 15h1v1h-1zM12 15h2v1h-2zM15 15h1v1h-1zM19 15h2v1h-2zM22 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM2 16h2v1h-2zM5 16h2v1h-2zM9 16h1v1h-1zM12 16h1v1h-1zM14 16h4v1h-4zM19 16h1v1h-1zM25 16h2v1h-2zM0 17h2v1h-2zM3 17h1v1h-1zM5 17h1v1h-1zM7 17h2v1h-2zM10 17h1v1h-1zM16 17h1v1h-1zM18 17h2v1h-2zM22 17h3v1h-3zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM4 18h1v1h-1zM6 18h2v1h-2zM10 18h1v1h-1zM12 18h1v1h-1zM15 18h4v1h-4zM20 18h2v1h-2zM23 18h1v1h-1zM26 18h1v1h-1zM0 19h1v1h-1zM3 19h2v1h-2zM9 19h1v1h-1zM12 19h1v1h-1zM14 19h2v1h-2zM18 19h3v1h-3zM22 19h1v1h-1zM27 19h1v1h-1zM0 20h1v1h-1zM4 20h3v1h-3zM9 20h4v1h-4zM17 20h1v1h-1zM19 20h6v1h-6zM26 20h3v1h-3zM8 21h1v1h-1zM13 21h2v1h-2zM16 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h5v1h-5zM0 22h7v1h-7zM10 22h1v1h-1zM12 22h4v1h-4zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h3v1h-3zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM11 23h3v1h-3zM15 23h1v1h-1zM19 23h2v1h-2zM24 23h1v1h-1zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM14 24h1v1h-1zM17 24h1v1h-1zM20 24h5v1h-5zM26 24h2v1h-2zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h4v1h-4zM13 25h1v1h-1zM16 25h1v1h-1zM19 25h3v1h-3zM25 25h4v1h-4zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h1v1h-1zM11 26h1v1h-1zM14 26h5v1h-5zM21 26h7v1h-7zM0 27h1v1h-1zM6 27h1v1h-1zM10 27h1v1h-1zM13 27h2v1h-2zM18 27h1v1h-1zM20 27h1v1h-1zM22 27h4v1h-4zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h1v1h-1zM10 28h3v1h-3zM15 28h3v1h-3zM19 28h1v1h-1zM21 28h3v1h-3zM26 28h1v1h-1z';
+  // The money card is a trial: MK Money's whole idea, tried on parents who wait. It stops printing by itself after this date (see the README).
+  var MONEY_TO = '2027-01-31';
   var $ = function (id) { return document.getElementById(id); };
   var evenings = [], chosen = 0;
 
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
   function day(t, short) { return new Date(t).toLocaleDateString('en-GB', { timeZone: 'Europe/London', weekday: short ? 'short' : 'long', day: 'numeric', month: 'long' }).replace(',', ''); }
+  function date(t) { return new Date(t).toLocaleDateString('en-CA', { timeZone: 'Europe/London' }); }
   function clock(t) { return new Date(t).toLocaleTimeString('en-GB', { timeZone: 'Europe/London', hour: 'numeric', minute: '2-digit', hour12: true }).replace(/\s/g, '').toLowerCase(); }
   function times(e) { return clock(e.from).replace(/[ap]m$/, '') + '–' + clock(e.to); }
 
@@ -30,7 +33,7 @@
 
   /* Everyone with tonight's card has used this month's free evening, so the next free one is the first next month. */
   function free() {
-    var month = function (t) { return new Date(t).toLocaleDateString('en-CA', { timeZone: 'Europe/London' }).slice(0, 7); };
+    var month = function (t) { return date(t).slice(0, 7); };
     return evenings.slice(chosen + 1).filter(function (e) { return month(e.from) > month(evenings[chosen].from); })[0];
   }
   /* The building, the floor and the postcode, which is what a phone's map and a newcomer need. */
@@ -46,14 +49,14 @@
     var M = window.MKM;
     if (!M || !M.sessions) return null;
     return evenings.slice(chosen + 1).map(function (e) {
-      var key = new Date(e.from).toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
+      var key = date(e.from);
       var id = Object.keys(M.sessions).filter(function (k) { return M.sessions[k].place === e.place; })[0];
       if (!id || (M.bookTo && key > M.bookTo) || (M.cancelled || {})[key + '|' + id]) return null;
       return { e: e, price: key <= (M.freeTo || '') ? 'Free' : (M.prices || {}).session, under16: M.sessions[id].under16, helper: M.helper };
     }).filter(function (x) { return x && x.price; })[0] || null;
   }
 
-  function signIn(e, m) {
+  function signIn(e, m, money) {
     var s = el('article', 'sheet'), t = el('table', 'sign'), head = el('tr'), count = el('p', 'count');
     s.appendChild(el('h1', '', 'Sign-in'));
     s.appendChild(el('p', 'when', e ? e.place + ', ' + day(e.from) + ', ' + times(e) + '. The host fills this in and keeps it.' : 'Date and place: ______________________________'));
@@ -72,6 +75,12 @@
     heard.appendChild(document.createTextNode('First-timers heard from'));
     ['Friend', 'Meetup', 'Search', 'Social', 'Poster', 'Other'].forEach(function (x) { var n = el('span', '', x); n.appendChild(el('i')); heard.appendChild(n); });
     s.appendChild(heard);
+    if (money) {
+      var did = el('p', 'count heard');
+      did.appendChild(document.createTextNode('Money cards'));
+      ['Taken', 'Finished'].forEach(function (x) { var n = el('span', '', x); n.appendChild(el('i')); did.appendChild(n); });
+      s.appendChild(did);
+    }
     return s;
   }
   function sayIt() {
@@ -109,6 +118,25 @@
     }
     return s;
   }
+  /* For a parent with an hour to wait. One job, finished before they go home. It adds up and signposts, and never says what to buy, borrow or invest. */
+  function moneyCards() {
+    var s = el('article', 'sheet cards fours');
+    function row(text, cls) { var r = el('p', 'row' + (cls || ''), text); r.appendChild(el('i', '', '£')); return r; }
+    for (var i = 0; i < 4; i++) {
+      var c = el('div', 'card money'), now = el('p', 'now'), end = el('div', 'end');
+      c.appendChild(el('h2', '', 'Once-a-year costs'));
+      c.appendChild(el('p', '', 'Add them up, then put a bit by each month. Guesses will do.'));
+      ['Car: tax, MOT, insurance', 'School uniform and trips', 'Birthdays', 'Holiday', 'Christmas', 'Something else'].forEach(function (x) { c.appendChild(row(x)); });
+      c.appendChild(row('Total', ' sum')); c.appendChild(row('Divide by 12: each month', ' sum'));
+      now.appendChild(el('b', '', 'Now, on your phone'));
+      now.appendChild(document.createTextNode('Set up a standing order for that, just after you’re paid, to an account or pot you don’t spend from. Too much? Start with one line.'));
+      c.appendChild(now);
+      end.appendChild(el('span', '', 'Behind with bills? Citizens Advice Milton Keynes is free: 0808 278 7991, weekdays 9:30am to 4pm.'));
+      end.appendChild(el('b', '', 'Yours to keep. Nobody asks what you wrote.'));
+      c.appendChild(end); s.appendChild(c);
+    }
+    return s;
+  }
   /* For the wall of the place we've just played in, until the next evening there. */
   function poster(e) {
     var s = el('article', 'sheet poster'), end = el('p', 'end');
@@ -123,17 +151,18 @@
     return s;
   }
   function build() {
-    var e = evenings[chosen], next = evenings.slice(chosen + 1, chosen + 3), pack = $('pack'), m = maths();
+    var e = evenings[chosen], next = evenings.slice(chosen + 1, chosen + 3), pack = $('pack'), m = maths(), money = !!e && date(e.from) <= MONEY_TO;
     var here = e && evenings.slice(chosen + 1).filter(function (x) { return x.place === e.place; })[0];
     $('bye').textContent = next[0] ? 'See you on ' + day(next[0].from) + ' ' + spot(next[0].place) + '?' : 'See you next time?';
     $('cost').textContent = 'Your first evening each month is free. Come to them all for ' + PRICE + ' a month' + (next[0] ? ': the code on your card is how you join.' : '.');
-    $('maths').hidden = !m; $('wall').hidden = !here;
-    $('sheets').textContent = ['Four', 'Five', 'Six'][(m ? 1 : 0) + (here ? 1 : 0)] + ' sheets of A4: sign-in, what to say, ' + (here ? 'a poster, ' : '') + (m ? '16 chess cards and 8 maths cards to cut out.' : 'and 16 cards to cut out.');
+    $('maths').hidden = !m; $('wall').hidden = !here; $('money').hidden = !money;
+    $('sheets').textContent = ['Four', 'Five', 'Six', 'Seven'][(m ? 1 : 0) + (here ? 1 : 0) + (money ? 1 : 0)] + ' sheets of A4: sign-in, what to say, ' + (here ? 'a poster, ' : '') + 'and cards to cut out: 16 chess' + (m ? ', 8 maths' : '') + (money ? ', 4 money' : '') + '.';
     pack.textContent = '';
-    pack.appendChild(signIn(e, m)); pack.appendChild(sayIt());
+    pack.appendChild(signIn(e, m, money)); pack.appendChild(sayIt());
     if (here) pack.appendChild(poster(here));
     if (next.length) for (var i = 0; i < 2; i++) pack.appendChild(cards(next, free()));
     if (m) pack.appendChild(mathsCards(m));
+    if (money) pack.appendChild(moneyCards());
   }
   function choose() {
     evenings.slice(0, 3).forEach(function (e, i) {
