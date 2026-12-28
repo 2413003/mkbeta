@@ -23,7 +23,9 @@ can be 16 or over, and takes you home by car or taxi, not public transport.
 Insights](https://areainsights.co.uk/?p=789)). We found no count of how many have nobody to ask.
 
 We read one page each of six Mumsnet threads and one MoneySavingExpert thread (2013 to November 2026, about 110 people, a few of them on more than one, our count
-through a tool's summary). Of those who said what they did with nobody to help:
+through a tool's summary). The ones not linked elsewhere here are from [2013](https://forums.moneysavingexpert.com/discussion/4844463/hospital-day-surgery-what-to-do/p2),
+[August 2025](https://www.mumsnet.com/talk/_chat/5398461-someone-to-collect-me-after-general-anaesthetic-in-cheltenham-on-friday-how?page=1) and
+[September 2025](https://www.mumsnet.com/talk/_chat/5405906-patients-with-nobody-to-take-them-home-after-surgery). Of those who said what they did with nobody to help:
 
 - three told the hospital somebody was there when nobody was
 - three stayed in overnight, or were about to
