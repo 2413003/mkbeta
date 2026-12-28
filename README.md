@@ -128,10 +128,10 @@ MK Done, MK Appeal and MK Start are there as plans only, dropped on 26, 27 and 2
   have to be eaten that day, and brings everything on Saturdays from 9 January 2027 (`FIRST` in `box.py`: move it on if it has passed): warm at 12 to 1pm or 6 to 7pm, Galen's hours, the rest
   5 to 7pm. `box.py anyday` keeps every day instead, if Galen says he can do it. `share.jpg` and new words change the card people see when the link is sent, which says "low cost meals" today.
   Of about 67 people in three threads on dinners for one, one mentioned protein, 15 cook and freeze their own, and 8 called ready meals unhealthy. The three on one page who said they buy
-  from a local cook were all happy, and two named Saturday (27 December 2026; one website, 2018). For warm: adults start thinking about dinner at about 3pm the same day
-  (OnePoll for Dolmio, 2,000 adults, 2024), so a warm dinner ordered days ahead suits a planned night, and a frozen one suits a tired one. It also shows the hygiene rating, and adds
+  from a local cook were all happy, and two named Saturday (27 December 2026; one website, 2018). For warm: the average adult starts thinking about what to eat at 3:10pm that day
+  (OnePoll for Dolmio, 2,000 adults, 2024), so a warm dinner ordered days ahead may suit a planned night, and a frozen one a tired one. Nobody has asked our own customers. The change also shows the hygiene rating, and adds
   mkfood.co.uk/gift, which sends a frozen box to new parents: asked for the best present they were given, 28 of 41 people named food. Prices, boxes and checkouts don't change. The Saturdays, "homemade" and a
-  gift's handwritten card need Galen's yes; a gift order ends in `ref-gift`, where a visitor's source already goes, so the private orders page needs no change. The reasons are in the MK Food tab.
+  gift's handwritten card need Galen's yes; a gift order ends in `ref-gift`, where a visitor's source already goes, so the private orders page should need no change: check it with the first gift. The reasons are in the MK Food tab.
 - `_ready/pets/estates.py` and `test.js`: the same for `mkpets`. The live page promises visits "every day, even Christmas" and a free week if one is
   missed, with nobody on record to make them. This says it hasn't started yet and asks which estate to start on. The reasons are in the MK Pets tab.
 - `_ready/health/today.patch` and `test.js`: the same for `mkhealth` (`git apply today.patch` there). The live page sends a suspected broken bone to

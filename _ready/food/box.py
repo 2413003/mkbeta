@@ -68,7 +68,7 @@ swap('''.meals{padding-bottom:''', '''
 swap("document.documentElement.classList.add('ordered');try{", "document.documentElement.classList.add('ordered');if(/[?&]gift(=|&|$)/.test(location.search))document.documentElement.classList.add('gift');try{")
 swap("var KEEP='mkfood-order',LAST='mkfood-last',count={},arrive='';", """var KEEP='mkfood-order',LAST='mkfood-last',count={},arrive='';
 // GIFT is true on /?gift. The order then ends in ref-gift, so whoever packs it knows to write the card. It uses the place where a visitor's
-// source already goes, so the orders page needs no change.
+// source already goes, so the orders page should need no change.
 var GIFT=document.documentElement.classList.contains('gift');
 if(GIFT){REF='gift'+(REF?'-'+REF:'');document.title='Dinners for new parents | MK Food'}""")
 swap("function every(){return $('plan-sub')", "function every(){return !GIFT&&$('plan-sub')")
