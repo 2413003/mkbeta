@@ -34,7 +34,7 @@ sit a GCSE paper written for them at MK Chess's hosted evenings, mark it, fix it
 
 `_retired/` holds the three closed services, complete with their tests, and isn't published. Each one's old address says
 it has closed. MK Duo is there too: built, tested and dropped before it opened (25 December 2026), so it has no old address.
-MK Done and MK Appeal are there as plans only, dropped on 26 and 27 December 2026.
+MK Done, MK Appeal and MK Start are there as plans only, dropped on 26, 27 and 28 December 2026.
 
 ## What is here
 
@@ -103,8 +103,8 @@ MK Done and MK Appeal are there as plans only, dropped on 26 and 27 December 202
 - `_tests/`: checks to run before every push. Not published either.
 - `_retired/`: closed services, kept whole. Not published.
 - `_ready/<short-name>/`: a service being worked up. Not published. It moves out, and gets its tile, only once Galen has said yes.
-- `_ready/start/`: MK Start, the service being worked up now: a first weekend job, by asking three real places in person before you go home. One page,
-  nothing built: the visit minute by minute, what we'd never do, and ten reasons it would fail.
+- `_ready/someone/`: MK Someone, the service being worked up now: for people who live alone, a dozen others they've met who'd fetch them from hospital and stay
+  the night. One page, nothing built: the evening and the day itself, how big the group has to be, and ten reasons it would fail.
 - `_ready/math/evening.py` and `test.js`: a tested change for `mkmath-site`, waiting for a session that can reach that repo. Run it there, then `test.js` and that
   repo's tests, push, then delete both from here. Since 27 December 2026 the paper opens with a sort, not a race: students tick what they can do, ring what
   they don't like the look of, start with one they ticked, and pick which one to fix first. At one college, 48% of the ratings 65 resit students gave a past paper

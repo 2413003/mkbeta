@@ -1,7 +1,11 @@
 # MK Start (working name)
 
-Being worked up, not open. Nothing is built, on purpose. The seven answers and every detail's Yes, No or Unknown are in the "Demand gaps"
-tab of the MK Engine doc. This is the one-page plan: the visit as the customer lives it, what we'd never do, and why it could fail.
+Dropped on 28 December 2026, as a plan. Nothing was built. It set its own test the day before: "If only confident young people walk in, drop it."
+On the one page found about very shy teenagers (21 people, Mumsnet, December 2021, page 1 of 2), nobody describes a shy one walking in and asking. Some
+found work away from customers, such as washing pots or typing up data. Others say the job itself brought them out, and one began by volunteering beside a
+parent. That one case is the only sign that having somebody with you helps, and it wasn't asking for a job. On two more pages (31 people, May 2021 and September 2026) nobody who hires says
+what time of day to come. The one who does hire says "We often have people approach us asking for work." So it would mostly help those who can already do it,
+free, on a Saturday. All read through a tool's summary. What follows is as it stood.
 
 Who it is for: a 16 or 17-year-old in Milton Keynes who wants a weekend job and hears nothing back.
 Their problem: "The other 50+ no reply" (a parent, Mumsnet, November 2025).
