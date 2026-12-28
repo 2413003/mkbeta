@@ -62,7 +62,8 @@ MK Done, MK Appeal and MK Start are there as plans only, dropped on 26, 27 and 2
   "Nobody to share with?" (28 December 2026) is for the parent the page used to turn away: one who knows no other family. On four Mumsnet pages, three parents had no way to get a child to
   school. Of about 50 people answering, roughly ten each said ask the school, ask the council or get a taxi, and two or three named an organisation that gives lifts (read through a tool's
   summary). So it gives the help Milton Keynes already has: the £1.20 All in 1 card, MK Connect, free school travel and breakfast clubs. The prices, hours and rules are the council's, and the page
-  gives the date they were checked. Check them again by 1 April 2027 and each September, and change that date. No page we read says from what age a child can use MK Connect alone, so it says to ask.
+  gives the date they were checked. Check them again by 1 April 2027 and each September, and change that date. MK Connect's operator said in
+  March 2021 that under 14s must be booked and accompanied by an adult. No newer page we read gives an age, so the page says "may" and to ask first.
 - `evening/`: for whoever hosts an MK Chess evening, not for customers: it isn't linked, listed or in the sitemap. It prints a sign-in sheet, what
   to say, and a card for each player with the next two evenings and room for the name of someone to play again. Club members who make a friend, or
   whom staff speak to face to face, are far less likely to cancel (25 December 2026; the evidence is in the MK Chess tab). The ticks on the sign-in
