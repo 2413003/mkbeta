@@ -15,14 +15,16 @@ for(const w of [390,1280]){const phone=w===390,c=await b.newContext({viewport:{w
  const high=async()=>[(await p.locator('#plan').boundingBox()).height,await f.locator('main').evaluate(e=>e.getBoundingClientRect().height)];
  let [out,inn]=await high();if(out<inn||out>inn+40)bad(`${w} the frame is ${out} high for ${inn}`);
  if(dir)await p.screenshot({path:`${dir}/front-${w}.png`,fullPage:true});
+ await f.locator('#nobody summary').click();await p.waitForTimeout(400);if(!await f.locator('#nobody li').last().isVisible())bad(w+' "Nobody to share with?" does not open');
+ [out,inn]=await high();if(out<inn||out>inn+40)bad(`${w} with that open, the frame is ${out} high for ${inn}`);if(dir)await p.screenshot({path:`${dir}/front-nobody-${w}.png`,fullPage:true});await f.locator('#nobody summary').click();
  await f.locator('#one').click();await f.locator('#name-0').fill('Priya');await f.locator('#name-1').fill('Tom');await f.locator('#send').click();await f.locator('#sent').waitFor();
  const text=await f.locator('body').evaluate(()=>window.got[0]||'');if(!/^Shall we try sharing the school run\?/.test(text)||!/https:\/\/mkbeta\.co\.uk\/ride\/#/.test(text))bad(w+' sent: '+text);
  await p.waitForTimeout(300);[out,inn]=await high();if(out<inn||out>inn+40)bad(`${w} after sending, the frame is ${out} high for ${inn}`);
- for(const [h,t] of [['safety','Safety Policies'],['environment','Environmental impact'],['pricing','Pricing'],['about','About'],['contact','Contact']]){await p.goto(U+'#'+h);await p.waitForTimeout(200);
+ for(const [h,t] of [['safety','Safety Policies'],['environment','Environmental impact'],['pricing','Pricing'],['about','About'],['contact','Contact'],['privacy','Privacy']]){await p.goto(U+'#'+h);await p.waitForTimeout(200);
   const see=(await p.locator('main').innerText()).trim();if(!see.startsWith(t))bad(w+' #'+h+' shows '+see.slice(0,40));if(!await fits())bad(w+' sideways at '+h);
   if(dir&&h==='safety')await p.screenshot({path:`${dir}/front-safety-${w}.png`,fullPage:true})}
  await p.goto(U+'#safety');await p.locator('#safety-section .button').click();await p.waitForTimeout(200);if(!await p.locator('#plan').isVisible())bad(w+' the button does not open the plan');
- for(const h of ['drive','request','school-run','opening-hours','pickup','parents','pricing-more-info','what-does-mkride-do']){await p.goto('about:blank');await p.goto(U+'#'+h);await p.waitForTimeout(100);if(!await p.locator('#plan').isVisible())bad(w+' #'+h+' does not go home')}
- const all=await p.evaluate(()=>document.documentElement.innerHTML);for(const x of ['DBS','vetted','SMS','taxi or','Opening Hours','drop-off and pick-up','Spare back seats','merchandise','See prices'])if(all.includes(x))bad(w+' still says '+x);
+ for(const h of ['drive','request','book','school-run','opening-hours','pickup','parents','pricing-more-info','what-does-mkride-do']){await p.goto('about:blank');await p.goto(U+'#'+h);await p.waitForTimeout(100);if(!await p.locator('#plan').isVisible())bad(w+' #'+h+' does not go home')}
+ const all=await p.evaluate(()=>document.documentElement.innerHTML);for(const x of ['DBS','vetted','SMS','taxi or','Opening Hours','drop-off and pick-up','Spare back seats','merchandise','See prices','Request a ride','text you to confirm','share them with your driver'])if(all.includes(x))bad(w+' still says '+x);
  await c.close()}
 await b.close();console.log(n?n+' wrong':'clean')})().catch(e=>{console.log(String(e).slice(0,500));process.exit(1)});

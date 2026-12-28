@@ -174,4 +174,14 @@ await p.setContent(`<div style="margin:0 22px"><iframe id="mkr" src="${base}" ti
 await p.waitForTimeout(800);const fr=p.frames()[1];
 ok(await fr.evaluate(()=>getComputedStyle(document.querySelector('.foot')).display==='none'&&document.documentElement.scrollHeight<=innerHeight+1),'fits its frame');
 await p.screenshot({path:out+'ride-inside-390.png',fullPage:true});
+/* A parent with nobody to share with. */
+await fr.click('#nobody summary');await p.waitForTimeout(400);
+ok(await fr.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+1),'its frame grows when "Nobody to share with?" opens');
+for(const w of [320,390,1280]){const n=await pg(w,844);await n.goto(base);
+  ok(!(await n.isVisible('#nobody li')),'the other ways to school start closed');
+  await n.click('#nobody summary');ok((await n.$$eval('#nobody a',a=>a.map(e=>e.href))).join()==='https://getaroundmk.org.uk/on-board/bus-tickets/all-in-one,tel:+441908252526,https://www.milton-keynes.gov.uk/schools-and-lifelong-learning/information-parents/school-travel-support','the three places to go');
+  ok(await n.isVisible('#nobody li:last-child')&&await n.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'the other ways to school fit at '+w);
+  if(w!==320)await n.screenshot({path:out+`ride-nobody-${w}.png`,fullPage:true});
+  await n.goto('about:blank');await n.goto(base+'#'+Buffer.from(JSON.stringify([1,3,['A',1,3,31,31],['B',1,3,31,31]])).toString('base64url'));
+  ok(await n.isVisible('.got')&&!(await n.isVisible('#nobody')),'a plan someone sent you doesn’t ask if you have nobody');await n.context().close()}
 console.log(errs.length?[...new Set(errs)].join('\n'):'ride clean');await b.close();process.exit(errs.length?1:0)})();

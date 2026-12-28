@@ -59,6 +59,10 @@ MK Done, MK Appeal and MK Start are there as plans only, dropped on 26, 27 and 2
   calendar file were left out on purpose: nobody on ten pages of parents talking about lifts said they forget whose turn it is. `week.js` works out the week, `ride.js` is the page. The whole
   plan lives in the link after the `#`, so no name reaches us, and nothing is counted. The front page's MK Ride row opens it. mkride.co.uk left
   Carrd on 26 December and has its own repo, `mkride`. It can show the same page in a frame (`ride.js` tells the frame its height): see `_ready/ride/`.
+  "Nobody to share with?" (28 December 2026) is for the parent the page used to turn away: one who knows no other family. On four Mumsnet pages, three parents had no way to get a child to
+  school. Of about 50 people answering, roughly ten each said ask the school, ask the council or get a taxi, and two or three named an organisation that gives lifts (read through a tool's
+  summary). So it gives the help Milton Keynes already has: the £1.20 All in 1 card, MK Connect, free school travel and breakfast clubs. The prices, hours and rules are the council's, and the page
+  gives the date they were checked. Check them again by 1 April 2027 and each September, and change that date. No page we read says from what age a child can use MK Connect alone, so it says to ask.
 - `evening/`: for whoever hosts an MK Chess evening, not for customers: it isn't linked, listed or in the sitemap. It prints a sign-in sheet, what
   to say, and a card for each player with the next two evenings and room for the name of someone to play again. Club members who make a friend, or
   whom staff speak to face to face, are far less likely to cancel (25 December 2026; the evidence is in the MK Chess tab). The ticks on the sign-in
@@ -136,8 +140,9 @@ MK Done, MK Appeal and MK Start are there as plans only, dropped on 26, 27 and 2
   adverts like these on their own found few takers, and someone who ran kiosks said the sums didn't work. On four others, 13 of 53 people named word of mouth as what works, not all from
   their own firm. Against closing it: an electrician got a lot of work from £1-a-week ads in paper shops and post offices. The reasons are in the MK Ads tab.
 - `_ready/ride/front.py` and `test.js`: the same for `mkride`, which is what mkride.co.uk shows since 27 December 2026 (`python3 front.py` there). The live page is a taxi with a
-  Book button, and promises vetted, DBS-checked drivers, texts at pick-up and hours for rides, with no driver on record. This opens on the page in `ride/`, says who does the driving, and
-  takes the rest off. Dropping the DBS promise is a safeguarding decision, so it needs Galen's yes. The reasons are in the MK Ride tab.
+  form that takes ride requests and says "We'll text you to confirm". It promises vetted, DBS-checked drivers, texts at pick-up and hours for rides, with no driver on record. This opens on the page
+  in `ride/`, says who does the driving, and takes the rest off, the form too: it stays in that repo's history for the day a checked driver is ready. Dropping the DBS promise is a safeguarding
+  decision, so it needs Galen's yes. Fitted to the live site again on 28 December. The reasons are in the MK Ride tab.
 - `_ready/maps/index.html` and `test.js`: the same for `mkdiscover` (mkmaps.co.uk). The live page is a list with no pins until you share where you are and
   no date or address on any card, and its "Now" filter goes by a stored tick, not opening hours. Of 14 parents who said how they find clubs, 8 ask each other
   and none named a map. This is the whole site in one page: a box that searches Google Maps, the council's redway map, and what's on from Destination

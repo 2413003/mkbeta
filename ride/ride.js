@@ -316,7 +316,7 @@
       $('send').textContent = 'Send it back';
     }
     $('cols').classList.toggle('got', !!got);
-    $('send').hidden = $('ask').hidden = !!got; $('change').hidden = !got;
+    $('send').hidden = $('ask').hidden = $('nobody').hidden = !!got; $('change').hidden = !got;
     controls(); families(); draw();
   }
   ['school', 'club'].forEach(function (k) { $('for-' + k).onchange = function () { state.club = k === 'club'; state.from = null; controls(); families(); changed(); }; });
@@ -348,6 +348,7 @@
   $('contact').href = 'mailto:' + ['bookings', 'mkride.co.uk'].join('@');
   window.addEventListener('hashchange', function () { if (unpack(location.hash.slice(1))) start(); });
   window.addEventListener('resize', tell);
+  $('nobody').ontoggle = tell;
   if (inside) document.documentElement.classList.add('inside');
   start();
 })();

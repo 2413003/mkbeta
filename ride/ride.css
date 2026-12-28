@@ -6,6 +6,17 @@ main { padding-top: 20px; }
 h1 { font-size: clamp(36px, 10vw, 72px); letter-spacing: -.04em; }
 .lede { margin-top: 12px; max-width: 26em; font-size: clamp(18px, 2.1vw, 22px); line-height: 1.42; color: var(--mute); text-wrap: pretty; }
 .cols { display: grid; gap: 32px; margin-top: 28px; }
+
+/* For a parent who knows nobody to ask: what else gets a child to school here. */
+.alone { margin-top: 6px; }
+.alone + .cols { margin-top: 14px; }
+.alone summary { display: inline-flex; align-items: center; min-height: 44px; font: 600 16px/1.3 var(--font); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; list-style: none; }
+.alone summary::-webkit-details-marker { display: none; }
+.alone ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 12px; margin-top: 8px; }
+.alone li { padding: 18px 16px 10px; border-radius: 22px; background: var(--panel); }
+.alone li h2 { font-size: 19px; line-height: 1.3; letter-spacing: -.01em; }
+.alone li p { margin: 6px 0 8px; font-size: 16px; line-height: 1.5; text-wrap: pretty; }
+.alone li a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 16px; text-underline-offset: 4px; }
 .hint { margin: 16px 0 12px; font-size: 16px; color: var(--mute); }
 
 .runs { margin-top: 12px; }
@@ -93,3 +104,4 @@ textarea { width: 100%; height: 220px; margin-top: 12px; padding: 12px; border: 
 .inside main { padding: 0 2px 8px; }
 .inside h1 { font-size: 32px; text-align: center; }
 .inside .lede { margin-inline: auto; text-align: center; }
+.inside .alone summary { display: flex; justify-content: center; }
