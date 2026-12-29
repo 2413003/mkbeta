@@ -56,16 +56,18 @@
     }).filter(function (x) { return x && x.price; })[0] || null;
   }
 
+  /* A newcomer's first minute is a game, not a form: under 16s are signed in as they arrive, everyone else once they're playing. */
   function signIn(e, m, money) {
     var s = el('article', 'sheet'), t = el('table', 'sign'), head = el('tr'), count = el('p', 'count');
     s.appendChild(el('h1', '', 'Sign-in'));
-    s.appendChild(el('p', 'when', e ? e.place + ', ' + day(e.from) + ', ' + times(e) + '. The host fills this in and keeps it.' : 'Date and place: ______________________________'));
-    [['Name', 45], ['Emergency phone', 34], ['Under 16: their adult', 34], ['Visit', 35], ['Has played', 40]].forEach(function (c) { var h = el('th', '', c[0]); h.style.width = c[1] + 'mm'; head.appendChild(h); });
+    s.appendChild(el('p', 'when', e ? e.place + ', ' + day(e.from) + ', ' + times(e) + '.' : 'Date and place: ______________________________'));
+    s.appendChild(el('p', 'when', 'Under 16s as they arrive. Everyone else once they’re playing. The host fills this in and keeps it.'));
+    [['Name', 58], ['Emergency phone', 42], ['Under 16: their adult', 48], ['Visit', 40]].forEach(function (c) { var h = el('th', '', c[0]); h.style.width = c[1] + 'mm'; head.appendChild(h); });
     t.appendChild(head);
     for (var i = 0; i < ROWS; i++) {
       var r = el('tr');
       for (var j = 0; j < 3; j++) r.appendChild(el('td'));
-      [['1st', '2nd', '3+'], ['No', 'Some', 'Lots']].forEach(function (set) { var d = el('td'), w = el('div', 'ticks'); set.forEach(function (x) { w.appendChild(el('span', 'tick', x)); }); d.appendChild(w); r.appendChild(d); });
+      var d = el('td'), w = el('div', 'ticks'); ['1st', '2nd', '3+'].forEach(function (x) { w.appendChild(el('span', 'tick', x)); }); d.appendChild(w); r.appendChild(d);
       t.appendChild(r);
     }
     s.appendChild(t);
@@ -155,7 +157,7 @@
     var here = e && evenings.slice(chosen + 1).filter(function (x) { return x.place === e.place; })[0];
     $('bye').textContent = next[0] ? 'See you on ' + day(next[0].from) + ' ' + spot(next[0].place) + '?' : 'See you next time?';
     $('cost').textContent = 'Your first evening each month is free. Come to them all for ' + PRICE + ' a month' + (next[0] ? ': the code on your card is how you join.' : '.');
-    $('maths').hidden = !m; $('wall').hidden = !here; $('money').hidden = !money;
+    $('maths').hidden = !m; $('money').hidden = $('done').hidden = !money; $('parents').hidden = !m && !money; $('wall').hidden = !here;
     $('sheets').textContent = ['Four', 'Five', 'Six', 'Seven'][(m ? 1 : 0) + (here ? 1 : 0) + (money ? 1 : 0)] + ' sheets of A4: sign-in, what to say, ' + (here ? 'a poster, ' : '') + 'and cards to cut out: 16 chess' + (m ? ', 8 maths' : '') + (money ? ', 4 money' : '') + '.';
     pack.textContent = '';
     pack.appendChild(signIn(e, m, money)); pack.appendChild(sayIt());

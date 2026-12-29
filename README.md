@@ -75,7 +75,12 @@ MK Done, MK Appeal, MK Start and MK Someone are there as plans only, dropped on 
   Since 26 December 2026 the host also asks first-timers how they heard, as a tally with no names, and leaves a poster at the venue for the next evening there. MK Chess
   doesn't know what brings people. The poster is also the trial of MK Ads' whole idea, an ad on a local wall. The bar for it is in the MK Ads tab of the MK
   Engine doc. No poster prints if no evening in that place is on the calendar.
-  At 6:30 the host asks the parents there whether they know anyone doing GCSE maths, and gives those who do a card for MK Math's next evening. Parents
+  Since 29 December 2026 a game comes before the form. The old sheet had one host write a name, a phone number and three answers before anyone sat down. Now under 16s are still signed in
+  as they arrive, and everyone else at their board once they're playing. In all three accounts of a first visit we read (2010, 2014 and 2018, none from the UK), a member played the newcomer,
+  and none describes waiting. One club gives a committee member that job each week (2021), and a London night's host greets you, asks your level and matches you (September 2026). So with two people, one
+  only gives first games. By our own estimate, not a count, 12 people arriving in 15 minutes to one host would wait up to about 3 minutes, not 7. Against it: nobody we read said a form put them off. The parents' questions moved
+  into the same round as the form, so the host is free when first games end. "Has played" came off the sheet, because nothing was counted from it.
+  Once everyone is playing, the host asks the parents there whether they know anyone doing GCSE maths, and gives those who do a card for MK Math's next evening. Parents
   arrange nearly all tutoring (93% of tutored students in one survey). Of about 15 who said how they found theirs, 9 used a tutoring site or firm, 5 people
   they know or a local group, and none a leaflet or an advert (25 December 2026; the evidence is in the MK Math tab). So the cards are handed over, never
   left out. The parent books but the student has to turn up, so since 27 December the host asks the student too if they're there, and the card says nobody
