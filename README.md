@@ -122,7 +122,8 @@ MK Done, MK Appeal and MK Start are there as plans only, dropped on 26, 27 and 2
   were "this makes me panic" (2025). The sort is our own idea, not tested. The host also asks what nearly put them off coming. The reasons are in the MK Math tab under Customers in the MK Engine doc.
   It sets `helper: true` in that `config.js`, and the maths cards from `evening/` then promise someone to help. `evening.py adults` also says people who have
   left school can come, once Galen says yes.
-- `_ready/food/box.py`, `share.jpg` and `test.js`: the same for `mkfood` (`python3 box.py` there). The live page calls itself "High protein, low cost meals" and starts a stranger
+- `_ready/food/box.py`, `share.jpg` and `test.js`: **out of date, don't run it.** On 29 December 2026 Galen chose any number of meals, up to 10 the same day, and `box.py` no longer fits that page. The
+  MK Food tab says what still stands. What follows is from before that. For `mkfood` (`python3 box.py` there). The live page calls itself "High protein, low cost meals" and starts a stranger
   at 24 meals for £86.25. Since the evening of 28 December 2026 it also sells them warm or chilled, so one tap turns 24 into 24 hot dinners at one door, and it takes orders for any day from
   three days ahead, with nobody on record to cook or bring them. This says "Homemade dinners, cooked in MK", starts at six for £29.25, sells warm and chilled 6 or 12 at a time because they
   have to be eaten that day, and brings everything on Saturdays from 9 January 2027 (`FIRST` in `box.py`: move it on if it has passed): warm at 12 to 1pm or 6 to 7pm, Galen's hours, the rest
@@ -132,8 +133,11 @@ MK Done, MK Appeal and MK Start are there as plans only, dropped on 26, 27 and 2
   (OnePoll for Dolmio, 2,000 adults, 2024), so a warm dinner ordered days ahead may suit a planned night, and a frozen one a tired one. Nobody has asked our own customers. The change also shows the hygiene rating, and adds
   mkfood.co.uk/gift, which sends a frozen box to new parents: asked for the best present they were given, 28 of 41 people named food. Prices, boxes and checkouts don't change. The Saturdays, "homemade" and a
   gift's handwritten card need Galen's yes; a gift order ends in `ref-gift`, where a visitor's source already goes, so the private orders page should need no change: check it with the first gift. The reasons are in the MK Food tab.
-- `_ready/pets/estates.py` and `test.js`: the same for `mkpets`. The live page promises visits "every day, even Christmas" and a free week if one is
-  missed, with nobody on record to make them. This says it hasn't started yet and asks which estate to start on. The reasons are in the MK Pets tab.
+- `_ready/pets/ask.patch` and `test.js`: the same for `mkpets` (`git apply ask.patch` there). The live page takes requests for walks, visits and classes, "every day, even Christmas",
+  with nobody on record to do them. This takes the requests off and says who to ask: a message to send a friend, the nurses at the nearest vets, then sitters already here, and for walks the
+  Parks Trust's own list of licensed walkers. Until 29 December 2026 the plan was two paid people on each estate. Against it: Rover's Milton Keynes page shows sitters at about £12 a visit, one
+  with 89 repeat owners, and of 17 people answering an owner on one Mumsnet page (October 2024) none said they couldn't find anyone. For it: one local sitter says places are limited. In one survey 69% of owners leave pets with family and friends (Go.Compare, 2023, sample size not
+  given). The message is our own idea and nobody asked for one. The reasons are in the MK Pets tab.
 - `_ready/health/today.patch` and `test.js`: the same for `mkhealth` (`git apply today.patch` there). The live page sends a suspected broken bone to
   the urgent treatment centre, which has no X-ray and asks people to ring first. This makes the first screen "Who can see you today", with the right
   place, the number to ring and the hospital's live waits. The reasons are in the MK Health tab.
