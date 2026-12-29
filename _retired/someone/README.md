@@ -1,7 +1,13 @@
 # MK Someone (working name)
 
-Being worked up, not open. Nothing is built, on purpose. The seven answers and every detail's Yes, No or Unknown are in the "Demand gaps"
-tab of the MK Engine doc. This is the one-page plan: the evening and the day as the customer lives them, what we'd never do, and why it could fail.
+Dropped on 29 December 2026, as a plan. Nothing was built. It set its own test the day before: if only the hospital comes up, drop it, because about 1 in 500 is too
+rare to meet for. On three more Mumsnet pages about living alone or growing old without family (39 people, our count through a tool's summary:
+[November 2025](https://www.mumsnet.com/talk/_chat/5438745-not-financially-practically-what-can-you-do-to-prepare-for-old-age?page=3), page 3 of 8;
+[April 2024](https://www.mumsnet.com/talk/preppers/5050794-single-person-preps); [January 2020](https://www.mumsnet.com/talk/am_i_being_unreasonable/3808045-Tips-for-living-alone?page=2), page 2 of 2),
+nobody names a favour they need every month, and nobody suggests swapping help with others who live alone. The commonest fear, named by about 8 of 22 on one page, is
+having nobody to speak up for them in hospital, which people from a monthly table can't promise to do. Four of the eight on another already have keys or somebody to get in.
+Against dropping it: groups for people ageing without children do last in Britain. [York's](https://www.awwoc.org/localgroups) meets every month in a pub. But that page describes
+talks and lunch, and says nothing about favours. What MK Someone found for MK Health still stands. What follows is as it stood.
 
 Who it is for: someone in Milton Keynes who lives alone and has nobody near enough to ask.
 Their problem: the hospital won't let them have a day operation unless an adult takes them home and stays 24 hours. "[What do people do who have no
