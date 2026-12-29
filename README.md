@@ -90,7 +90,7 @@ MK Done, MK Appeal, MK Start and MK Someone are there as plans only, dropped on 
   Since 29 December 2026 it also prints **the maths table**, one sheet for whoever sits with MK Math's students that night, and links to the papers. Before, a host who printed only this page
   had nothing for a student who had booked, and MK Math's own sheet still gives 55 silent minutes and ten to fix it. The new evening waited for a repo this task can't reach, but most of it is what
   people do in the room, so the sheet does it with the papers that site prints now: tick, ring, start with a tick, stop at 6:40, then someone sits with them until 7:15. Marks don't go in that
-  night. In 150 made-up papers for each of seven students, counting unreached questions as 0 put the level 0.3 to 0.8 of a grade too low, against 0.2 or less when every question was tried.
+  night. In 150 made-up papers for each of seven students, counting unreached questions as 0 put the level 0.3 to 0.8 of a grade lower than when every question was tried.
   Parents stay with the chess, unless the student asks. Our idea was that the parent who has to stay could be the helper. Against it: of about 15 parents on one Mumsnet thread about GCSEs (June 2026), 8 keep
   out of it or their teenager wants them to, and 2 to 4 teach them and say it helps. Across 20 studies, parents who control or interfere go with lower maths marks, most of all in high school (Jiang and
   others, 2023; it doesn't show the cause), and the EEF says to be cautious about parents helping older children directly. So the sheet asks parents for one thing at home: which one are you doing today?
