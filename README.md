@@ -122,17 +122,6 @@ MK Done, MK Appeal, MK Start and MK Someone are there as plans only, dropped on 
   were "this makes me panic" (2025). The sort is our own idea, not tested. The host also asks what nearly put them off coming. The reasons are in the MK Math tab under Customers in the MK Engine doc.
   It sets `helper: true` in that `config.js`, and the maths cards from `evening/` then promise someone to help. `evening.py adults` also says people who have
   left school can come, once Galen says yes.
-- `_ready/food/box.py`, `share.jpg` and `test.js`: **out of date, don't run it.** On 29 December 2026 Galen chose any number of meals, up to 10 the same day, and `box.py` no longer fits that page. The
-  MK Food tab says what still stands. What follows is from before that. For `mkfood` (`python3 box.py` there). The live page calls itself "High protein, low cost meals" and starts a stranger
-  at 24 meals for £86.25. Since the evening of 28 December 2026 it also sells them warm or chilled, so one tap turns 24 into 24 hot dinners at one door, and it takes orders for any day from
-  three days ahead, with nobody on record to cook or bring them. This says "Homemade dinners, cooked in MK", starts at six for £29.25, sells warm and chilled 6 or 12 at a time because they
-  have to be eaten that day, and brings everything on Saturdays from 9 January 2027 (`FIRST` in `box.py`: move it on if it has passed): warm at 12 to 1pm or 6 to 7pm, Galen's hours, the rest
-  5 to 7pm. `box.py anyday` keeps every day instead, if Galen says he can do it. `share.jpg` and new words change the card people see when the link is sent, which says "low cost meals" today.
-  Of about 67 people in three threads on dinners for one, one mentioned protein, 15 cook and freeze their own, and 8 called ready meals unhealthy. The three on one page who said they buy
-  from a local cook were all happy, and two named Saturday (27 December 2026; one website, 2018). For warm: the average adult starts thinking about what to eat at 3:10pm that day
-  (OnePoll for Dolmio, 2,000 adults, 2024), so a warm dinner ordered days ahead may suit a planned night, and a frozen one a tired one. Nobody has asked our own customers. The change also shows the hygiene rating, and adds
-  mkfood.co.uk/gift, which sends a frozen box to new parents: asked for the best present they were given, 28 of 41 people named food. Prices, boxes and checkouts don't change. The Saturdays, "homemade" and a
-  gift's handwritten card need Galen's yes; a gift order ends in `ref-gift`, where a visitor's source already goes, so the private orders page should need no change: check it with the first gift. The reasons are in the MK Food tab.
 - `_ready/pets/ask.patch` and `test.js`: the same for `mkpets` (`git apply ask.patch` there). The live page takes requests for walks, visits and classes, "every day, even Christmas",
   with nobody on record to do them. This takes the requests off and says who to ask: a message to send a friend, the nurses at the nearest vets, then sitters already here, and for walks the
   Parks Trust's own list of licensed walkers. Until 29 December 2026 the plan was two paid people on each estate. Against it: Rover's Milton Keynes page shows sitters at about £12 a visit, one
@@ -162,6 +151,9 @@ MK Done, MK Appeal, MK Start and MK Someone are there as plans only, dropped on 
   and none named a map. This is the whole site in one page: a box that searches Google Maps, the council's redway map, and what's on from Destination
   Milton Keynes. Copy `index.html` over the old one there, delete `app.js`, `compact-overrides.js`, `styles.css` and `config.js`, and cut that README to
   match. Leave its database alone. The reasons are in the MK Maps tab.
+- MK Food has nothing waiting here. On 29 December 2026 Galen chose any number of meals at £4 each, up to 10 the same day. The change that waited for `mkfood` (six to start, Saturdays only, a
+  page for presents) would have undone that, so it was deleted: it's in this repo's history at 558a8a6. What the page still needs is two lines to paste, and the test with ten people counts itself. Both are in the
+  MK Food tab of the MK Engine doc.
 - `_template/`: the starting point for a new site. Not published, because its name starts with an underscore.
 
 ## Add a service
