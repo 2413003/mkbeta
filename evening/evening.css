@@ -3,7 +3,7 @@
 #main { max-width: 752px; padding-top: 28px; padding-bottom: 72px; }
 .lede { margin-top: 14px; font-size: clamp(18px, 2.4vw, 21px); line-height: 1.45; color: var(--mute); text-wrap: pretty; }
 .dates { margin-top: 28px; }
-#print { margin-top: 24px; min-width: 200px; }
+.go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; } #print { min-width: 200px; } .go [hidden] { display: none; }
 .err { margin-top: 20px; font-weight: 600; color: #b3221a; }
 .hint { margin-top: 12px; font-size: 16px; color: var(--mute); }
 section { margin-top: 52px; }
@@ -13,7 +13,7 @@ h2 { font-size: 28px; }
 .say b { display: block; font: 600 16px/1.35 var(--font); color: var(--mute); }
 .say p { margin-top: 4px; text-wrap: pretty; }
 .say q, .p-say q { font-weight: 700; quotes: '“' '”'; }
-@media (max-width: 599px) { #print { width: 100%; } .chip { flex: 1 1 100%; } .chip span { width: 100%; } }
+@media (max-width: 599px) { .go .btn { width: 100%; } .chip { flex: 1 1 100%; } .chip span { width: 100%; } }
 @media (min-width: 640px) { .say li { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 16px; } .say p { margin: 0; } }
 #pack { display: none; }
 
@@ -38,8 +38,12 @@ h2 { font-size: 28px; }
   .heard { gap: 3.5mm; margin-top: 6mm; font-size: 9.5pt; white-space: nowrap; } .heard i { width: 8.5mm; margin-left: 1mm; }
 
   .p-say { margin-top: 5mm; }
-  .p-say li { display: grid; grid-template-columns: 38mm 1fr; gap: 4mm; padding: 2.9mm 0; border-top: .3mm solid #777; font-size: 14pt; line-height: 1.35; }
+  .p-say li { display: grid; grid-template-columns: 38mm 1fr; gap: 4mm; padding: 2.6mm 0; border-top: .3mm solid #777; font-size: 14pt; line-height: 1.32; }
   .p-say b { font-weight: 600; }
+
+  .mtable .p-say { margin-top: 4mm; } .mtable .p-say li { grid-template-columns: 29mm 1fr; padding: 2.2mm 0; font-size: 12.5pt; line-height: 1.35; }
+  .mtable .steps { display: grid; gap: 1mm; margin: 2mm 0; } .mtable .steps b { display: inline-block; width: 6mm; font-weight: 700; }
+  .mtable .line { display: block; height: 8mm; border-bottom: .3mm solid #000; }
 
   .poster { display: flex; flex-direction: column; height: 250mm; padding: 8mm 4mm 0; }
   .poster h1 { font-size: 76pt; line-height: .98; letter-spacing: -.045em; }

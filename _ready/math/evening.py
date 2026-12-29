@@ -11,7 +11,7 @@ def swap(f, old, new):
 
 r = 'assets/js/room.js'
 swap(r, "{ marks: 50, calc: n % 2 === 0 }", "{ marks: 30, calc: n % 2 === 0 }")
-swap(r, 'No help during the paper. You’re free to run the chess: look in every 15 minutes.', 'You’re free to run the chess: look in twice. Pen stopped? <b>“Ring it, and go to one you ticked.”</b> None left? Give them their mark scheme and start fixing now. An unfinished paper still works.')
+swap(r, 'No help during the paper. You’re free to run the chess: look in every 15 minutes.', 'You’re free to run the chess: look in twice. Pen stopped? <b>“Ring it, and go to one you ticked.”</b> None left? Give them their mark scheme and start fixing now. Their adult stays with the chess, unless the student asks.')
 swap(r, 'Under 16s need an emergency contact.</td>', 'Under 16s need an emergency contact. Introduce whoever will sit with them later, by first name.</td>')
 swap(r, '“This paper was written for you. Show your working. If you’re stuck, move on. You have 55 minutes.”', '“This paper was written for you. Read it through first. Tick the ones you can do, ring the ones you don’t like the look of, and start with one you ticked. We do the ringed ones together after. You have until twenty to seven.”')
 swap(r, 'Show your working: most of the marks are for method. Stuck? Move on and come back.</p>', 'Read it through first. Tick the questions you can do. Ring the ones you don’t like the look of. Start with one you ticked. We do the ringed ones together after.</p><p>Show your working: most of the marks are for method.</p>')
@@ -20,7 +20,7 @@ swap(r, '<th>7:00</th><td>Pens down. Swap papers, and give each marker the schem
 swap(r, '<th>7:12</th><td>Papers back. Each student', '<th>6:50</th><td>Each student')
 swap(r, '<th>7:18</th><td>Everyone fixes two questions they dropped, on their phone or from the scheme. Sit them with someone who got it right.</td></tr>', '<th>6:55</th><td><b>Someone sits at this table until the end</b>, with the card on the next page. <b>“Which of your rings shall we do first?”</b> One question at a time: see how it’s done, cover it, do one like it. No phone? Use “One more like each”.</td></tr>\' +\n      \'<tr><th>7:20</th><td>Ask each student quietly. <b>“What can you do now that you couldn’t at six?”</b> Telling whoever brought them is up to them. <b>“What nearly put you off coming?”</b> Write that here, with no name: <span class="put"></span></td></tr>')
 swap(r, '<th>7:28</th>', '<th>7:25</th>')
-swap(r, '<p>Students keep their papers. Stuck on a method? The scheme has every line. If it still isn’t clear, say you’ll find out.</p>', '<p>Students take home their paper, their scheme and “One more like each”: one question a day until next time.</p>')
+swap(r, '<p>Students keep their papers. Stuck on a method? The scheme has every line. If it still isn’t clear, say you’ll find out.</p>', '<p>Students take home their paper, their scheme and “One more like each”: one question a day until next time. Their adult: <b>“No need to explain it. Just ask which one they’re doing today.”</b></p>')
 swap(r, "  function scheme(s, p) {", """  // For whoever sits at the table: how to help without being a teacher.
   function card() {
     var a = el('article', 'sheet-p help');
@@ -44,6 +44,7 @@ swap(r, 'A4, one side: your host sheet, each student’s own paper, 3 spares, th
 
 c = 'assets/css/room.css'
 swap(c, "  body[data-print=\"poster\"] .poster {", """  .put { display: block; height: 9mm; border-bottom: 1px solid #16161a; }
+  .who + table th, .who + table td { padding-top: 1.7mm; padding-bottom: 1.7mm; }
   .help ol { margin-top: 6mm; padding: 0; list-style: none; counter-reset: h; } .help li { counter-increment: h; position: relative; padding: 4mm 0 4mm 14mm; border-top: 1px solid #16161a; break-inside: avoid; } .help li::before { content: counter(h); position: absolute; left: 0; top: 3.4mm; font: 700 20pt/1 var(--font); } .help li b { display: block; font: 700 16pt/1.3 var(--font); }
   .more h2, .ms h2.ms-more { font: 700 15pt/1.2 var(--print); letter-spacing: 0; } .ms h2.ms-more { margin: 8mm 0 3mm; } .more > p:not(.q-m) { margin: 1.5mm 0 5mm; } #pack .more { font-size: 11pt; } .more .more-in { columns: 2; column-gap: 10mm; } #pack .more .q { padding: 2.5mm 0; margin: 0; border-top: 1px solid #bbb; } .more .q-space, .more .q-m { display: none; } .more .q-in { grid-template-columns: 7mm minmax(0, 1fr); } .more .q svg { max-width: 100%; max-height: 32mm; } #pack .more table { width: auto; font-size: 9pt; } #pack .more td, #pack .more th { min-width: 0; padding: 1mm 1.6mm; }
   .ms-in.small { columns: 3; column-gap: 6mm; font-size: 9pt; }

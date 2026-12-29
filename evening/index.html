@@ -23,14 +23,16 @@
 <p class="lede">Nobody new sits alone, and everyone leaves with a next game.</p>
 <fieldset class="dates" id="dates" hidden><legend class="sr">Which evening?</legend><div class="chips" id="chips"></div></fieldset>
 <p class="err" id="err" role="alert" hidden></p>
-<button class="btn" type="button" id="print" disabled>Print</button>
-<p class="hint" id="sheets">Seven sheets of A4: sign-in, what to say, a poster, and cards to cut out: 16 chess, 8 maths, 4 money.</p>
+<div class="go"><button class="btn" type="button" id="print" disabled>Print</button>
+<a class="btn quiet" id="papers" href="https://2413003.github.io/mkmath-site/room/" hidden>Print the maths papers</a></div>
+<p class="hint" id="sheets">Eight sheets of A4: sign-in, what to say, the maths table, a poster, and cards to cut out: 16 chess, 8 maths, 4 money.</p>
+<p class="hint" id="spares" hidden>GCSE maths is on too. Print its papers even if nobody has booked: there are three spares.</p>
 
 <section aria-labelledby="say-h">
 <h2 id="say-h">What to say</h2>
 <ol class="say" id="say">
 <li><b>5:50</b><p>Stand near the door. One board ready, one chair empty. Two of you? One stays at the door. The other gives everyone new their first game.</p></li>
-<li><b>They arrive</b><p><q>Hello, have you been before? How much have you played?</q> Under 16? Sign them in now, with their adult.</p></li>
+<li><b>They arrive</b><p><q>Hello, have you been before? How much have you played?</q> <span id="tonight" hidden>Here for maths? Walk them to the maths table. </span>Under 16? Sign them in now, with their adult.</p></li>
 <li><b>First game</b><p>Straight away. Walk them to someone near their level and say both names. Adults with adults, juniors with juniors. Nobody free? Ask a regular to play an adult, and play a junior yourself. Never played? Just kings and pawns, beside someone who explains.</p></li>
 <li><b>All playing</b><p>Now sign in everyone else, at their board. First time? <q>How did you hear about us?</q> Add a mark at the bottom.</p></li>
 <li id="parents" hidden><b>Parents</b><p><span id="money" hidden>Give them a money card and a pen. <q>Something to do while they play, if you’d like it.</q> </span><span id="maths" hidden>Ask: <q>Do you know anyone doing GCSE maths?</q> Yes? Give them a maths card. <q>What are they doing for it now?</q> Is the student there too? Ask them as well.</span></p></li>

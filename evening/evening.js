@@ -44,17 +44,16 @@
 
   function spot(p) { return p === 'Bletchley' ? 'in Bletchley' : (/Centre$/.test(p) ? 'at the ' : 'at ') + p; }
 
-  /* The next evening after tonight that MK Math takes bookings for, or nothing. */
-  function maths() {
+  /* MK Math at this evening, if people can book it. */
+  function mathsAt(e) {
     var M = window.MKM;
-    if (!M || !M.sessions) return null;
-    return evenings.slice(chosen + 1).map(function (e) {
-      var key = date(e.from);
-      var id = Object.keys(M.sessions).filter(function (k) { return M.sessions[k].place === e.place; })[0];
-      if (!id || (M.bookTo && key > M.bookTo) || (M.cancelled || {})[key + '|' + id]) return null;
-      return { e: e, price: key <= (M.freeTo || '') ? 'Free' : (M.prices || {}).session, under16: M.sessions[id].under16, helper: M.helper };
-    }).filter(function (x) { return x && x.price; })[0] || null;
+    if (!M || !M.sessions || !e) return null;
+    var key = date(e.from), id = Object.keys(M.sessions).filter(function (k) { return M.sessions[k].place === e.place; })[0];
+    if (!id || (M.bookTo && key > M.bookTo) || (M.cancelled || {})[key + '|' + id]) return null;
+    return { e: e, price: key <= (M.freeTo || '') ? 'Free' : (M.prices || {}).session, under16: M.sessions[id].under16, helper: M.helper };
   }
+  /* The next evening after tonight that MK Math takes bookings for, or nothing. */
+  function maths() { return evenings.slice(chosen + 1).map(mathsAt).filter(function (x) { return x && x.price; })[0] || null; }
 
   /* A newcomer's first minute is a game, not a form: under 16s are signed in as they arrive, everyone else once they're playing. */
   function signIn(e, m, money) {
@@ -90,6 +89,32 @@
     list.className = 'p-say'; [].slice.call(list.querySelectorAll('[hidden]')).forEach(function (n) { n.remove(); });
     [list].concat([].slice.call(list.querySelectorAll('[id]'))).forEach(function (n) { n.removeAttribute('id'); });
     s.appendChild(el('h1', '', 'What to say')); s.appendChild(list);
+    return s;
+  }
+  /* MK Math's table tonight. Its own site still prints a 55-minute silent paper with ten minutes to fix it. This runs the same paper the better way:
+     what they can do first, stop at 6:40, then someone sits with them. The rest goes home, and the marks go in once it's finished: entered
+     tonight, with 0 for every question they ran out of time for, they put a student about half a grade too low. Parents stay with the chess: see the README for why.
+     It stops printing when MK Math's settings say helper: true, because its own host sheet then says all this. */
+  function mathsTable(e, money) {
+    var s = el('article', 'sheet mtable'), list = el('ol', 'p-say'), count = el('p', 'count');
+    s.appendChild(el('h1', '', 'The maths table'));
+    s.appendChild(el('p', 'when', e.place + ', ' + day(e.from) + '. Use these times, not the ones that print with the papers.'));
+    [['5:45', 'Papers face down on a table away from the boards. Spare pens.'],
+      ['6:00', 'Sign them in. Back again? Scan the code on their phone with yours. Say who’ll sit with them later, by first name: you, or another DBS-checked volunteer.'],
+      ['6:05', '<q>Read it all first. Tick the ones you can do. Ring the ones you don’t like the look of. Start with a tick. We stop at twenty to seven, so you won’t finish, and that’s fine. Then we do your rings together.</q>'],
+      ['Their adult', 'Staying? <q>Come and play a game. They’ll be fine here.</q> ' + (money ? 'Or a money card. ' : '') + 'Only at this table if the student asks.'],
+      ['6:20', 'Look in. Pen stopped? <q>Ring it, and go to one you ticked.</q> None left? Start on the rings now.'],
+      ['6:40', 'Pens down. Give them their own mark scheme, to mark what they’ve done. Never read a mark out.'],
+      ['6:50 to 7:15', 'Sit with them. <q>Which ring shall we do first?</q> They pick it, and they hold the pen. You don’t need to know the maths.' +
+        '<span class="steps"><span><b>1</b><q>Read it to me.</q></span><span><b>2</b><q>What do they want?</q></span><span><b>3</b><q>Show me your first line.</q> Nothing? Uncover one line of the scheme.</span><span><b>4</b><q>Cover it up. Now do it again.</q></span></span>' +
+        'Count to ten before you speak. Not sure either? Say so, and read the scheme together.'],
+      ['7:20', 'Quietly: <q>What can you do now that you couldn’t at six?</q> Then: <q>What nearly put you off coming?</q> <i class="line"></i>'],
+      ['Going home', '<q>Take the paper and the scheme. One question a day. Still stuck? Leave the ring on and bring it back.</q> All done? They scan the code and put their marks in. Not tonight: any they haven’t reached would count as nought.'],
+      ['Their adult', '<q>No need to explain any of it. Just ask which one they’re doing today.</q>']
+    ].forEach(function (x) { var r = el('li'), p = el('p'); r.appendChild(el('b', '', x[0])); p.innerHTML = x[1]; r.appendChild(p); list.appendChild(r); });
+    s.appendChild(list);
+    ['Booked', 'Came', 'Questions fixed', 'Been before'].forEach(function (x) { var n = el('span', '', x); n.appendChild(el('i')); count.appendChild(n); });
+    s.appendChild(count);
     return s;
   }
   function cards(next, gratis) {
@@ -153,14 +178,15 @@
     return s;
   }
   function build() {
-    var e = evenings[chosen], next = evenings.slice(chosen + 1, chosen + 3), pack = $('pack'), m = maths(), money = !!e && date(e.from) <= MONEY_TO;
+    var e = evenings[chosen], next = evenings.slice(chosen + 1, chosen + 3), pack = $('pack'), m = maths(), now = mathsAt(e), sheet = now && !now.helper, money = !!e && date(e.from) <= MONEY_TO;
     var here = e && evenings.slice(chosen + 1).filter(function (x) { return x.place === e.place; })[0];
     $('bye').textContent = next[0] ? 'See you on ' + day(next[0].from) + ' ' + spot(next[0].place) + '?' : 'See you next time?';
     $('cost').textContent = 'Your first evening each month is free. Come to them all for ' + PRICE + ' a month' + (next[0] ? ': the code on your card is how you join.' : '.');
-    $('maths').hidden = !m; $('money').hidden = $('done').hidden = !money; $('parents').hidden = !m && !money; $('wall').hidden = !here;
-    $('sheets').textContent = ['Four', 'Five', 'Six', 'Seven'][(m ? 1 : 0) + (here ? 1 : 0) + (money ? 1 : 0)] + ' sheets of A4: sign-in, what to say, ' + (here ? 'a poster, ' : '') + 'and cards to cut out: 16 chess' + (m ? ', 8 maths' : '') + (money ? ', 4 money' : '') + '.';
+    $('maths').hidden = !m; $('money').hidden = $('done').hidden = !money; $('parents').hidden = !m && !money; $('wall').hidden = !here; $('papers').hidden = $('spares').hidden = $('tonight').hidden = !now;
+    $('sheets').textContent = ['Four', 'Five', 'Six', 'Seven', 'Eight'][(m ? 1 : 0) + (sheet ? 1 : 0) + (here ? 1 : 0) + (money ? 1 : 0)] + ' sheets of A4: sign-in, what to say, ' + (sheet ? 'the maths table, ' : '') + (here ? 'a poster, ' : '') + 'and cards to cut out: 16 chess' + (m ? ', 8 maths' : '') + (money ? ', 4 money' : '') + '.';
     pack.textContent = '';
     pack.appendChild(signIn(e, m, money)); pack.appendChild(sayIt());
+    if (sheet) pack.appendChild(mathsTable(e, money));
     if (here) pack.appendChild(poster(here));
     if (next.length) for (var i = 0; i < 2; i++) pack.appendChild(cards(next, free()));
     if (m) pack.appendChild(mathsCards(m));

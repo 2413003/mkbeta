@@ -87,6 +87,14 @@ MK Done, MK Appeal, MK Start and MK Someone are there as plans only, dropped on 
   reads their marks out. Ofsted, after visiting 51 schools, 22 of them
   secondary, says most pupils feared being judged or looking stupid if they asked in class (October 2023). Dates, price and the under-16s line come from
   mkmath-site's `config.js`; past its `bookTo` date, or if it doesn't load, there is no maths question and no card.
+  Since 29 December 2026 it also prints **the maths table**, one sheet for whoever sits with MK Math's students that night, and links to the papers. Before, a host who printed only this page
+  had nothing for a student who had booked, and MK Math's own sheet still gives 55 silent minutes and ten to fix it. The new evening waited for a repo this task can't reach, but most of it is what
+  people do in the room, so the sheet does it with the papers that site prints now: tick, ring, start with a tick, stop at 6:40, then someone sits with them until 7:15. Marks don't go in that
+  night. In 150 made-up papers for each of seven students, counting unreached questions as 0 put the level 0.3 to 0.8 of a grade too low, against 0.2 or less when every question was tried.
+  Parents stay with the chess, unless the student asks. Our idea was that the parent who has to stay could be the helper. Against it: of about 15 parents on one Mumsnet thread about GCSEs (June 2026), 8 keep
+  out of it or their teenager wants them to, and 2 to 4 teach them and say it helps. Across 20 studies, parents who control or interfere go with lower maths marks, most of all in high school (Jiang and
+  others, 2023; it doesn't show the cause), and the EEF says to be cautious about parents helping older children directly. So the sheet asks parents for one thing at home: which one are you doing today?
+  It prints for evenings people can book, and stops when `config.js` there says `helper: true`, because that site's own sheet then says it.
   Since 28 December 2026 it also prints four money cards for parents who wait: add up the costs that come once a year, divide by 12, set up a standing order. This is the trial of MK Money,
   whose own site isn't live. On three Mumsnet pages, someone asked about getting a person to help with their money. Of 41 people who answered, most said do it yourself or use a free site.
   One who asked said what was missing was time and accountability, not knowledge, and later that it took a few hours. A parent who waits has 90 minutes in that room. Putting money by in separate accounts was the commonest thing that worked in a fourth thread (6 of 21). Against it: nobody asked for a card, and London's
@@ -124,7 +132,7 @@ MK Done, MK Appeal, MK Start and MK Someone are there as plans only, dropped on 
 - `_ready/math/evening.py` and `test.js`: a tested change for `mkmath-site`, waiting for a session that can reach that repo. Run it there, then `test.js` and that
   repo's tests, push, then delete both from here. Since 27 December 2026 the paper opens with a sort, not a race: students tick what they can do, ring what
   they don't like the look of, start with one they ticked, and pick which one to fix first. At one college, 48% of the ratings 65 resit students gave a past paper
-  were "this makes me panic" (2025). The sort is our own idea, not tested. The host also asks what nearly put them off coming. The reasons are in the MK Math tab under Customers in the MK Engine doc.
+  were "this makes me panic" (2025). The sort is our own idea, not tested. The host also asks what nearly put them off coming. Since 29 December it also keeps parents with the chess, as `evening/` does. The reasons are in the MK Math tab under Customers in the MK Engine doc.
   It sets `helper: true` in that `config.js`, and the maths cards from `evening/` then promise someone to help. `evening.py adults` also says people who have
   left school can come, once Galen says yes.
 - `_ready/pets/ask.patch` and `test.js`: the same for `mkpets` (`git apply ask.patch` there). The live page takes requests for walks, visits and classes, "every day, even Christmas",

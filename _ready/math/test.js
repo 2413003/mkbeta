@@ -23,7 +23,7 @@ for(const w of [390,1280]){
  const h=await open();await h.goto(AT+'room/#a='+link);await h.waitForTimeout(300);ok(/Maya is on the list/.test(await h.innerText('main')),w+' not on the list');
  await h.locator('button',{hasText:/Print the evening/}).click();await h.waitForTimeout(500);ok(await h.evaluate(()=>window.printed),w+' did not print');
  const pdf=D+w+'-evening.pdf';await h.pdf({path:pdf,preferCSSPageSize:true});const t=n=>execFileSync('pdftotext',['-f',''+n,'-l',''+n,'-layout',pdf,'-']).toString().replace(/\s+/g,' ');
- ok(/Tick the ones you can do, ring the ones you don’t like the look of/.test(t(1))&&/What nearly put you off coming/.test(t(1))&&/every parent|one question a day until next time/.test(t(1)),w+' host sheet runs over: '+t(1).slice(-160));
+ ok(/Tick the ones you can do, ring the ones you don’t like the look of/.test(t(1))&&/What nearly put you off coming/.test(t(1))&&/Their adult stays with the chess/.test(t(1))&&/No need to explain it/.test(t(1))&&/every parent|one question a day until next time/.test(t(1)),w+' host sheet runs over: '+t(1).slice(-160));
  ok(!/55 minutes|in front of them|No help during/.test(t(1)),w+' host sheet keeps an old line');ok(/^ ?Helping someone fix a question/.test(t(2))&&/They pick the question/.test(t(2)),w+' card for the helper');
  ok(/Maya/.test(t(3))&&/3[0-3] minutes/.test(t(3))&&/Ring the ones you don’t like the look of/.test(t(3)),w+' cover '+t(3).slice(0,300));
  // ten students: the host sheet still fits one side
