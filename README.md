@@ -119,7 +119,7 @@ MK Done, MK Appeal, MK Start, MK Someone and MK Natter are there as plans only, 
   closed. The evening minute by minute, the bar and what would end it are in the MK Date tab of the MK Engine doc. MK Date's own site is in `mkdate`, not live. Test: `_tests/date.js`.
 - `music/`: MK Music, since 30 December 2026. Where to play with other people here, in order of how much of the room hears you on your own: ukulele groups that share a songbook, then
   sessions where you take a turn or just listen, then a stage. Each shows its next date, and a message to ask a friend. The site it replaces, `mkmusic-site`, promised a jam and teachers nobody
-  has. Why this order: of six people who described playing with others for the first time on three old forum pages (mostly American, about whistles and folk tunes), four couldn't keep up, so the page starts with
+  has. Why this order: of six people describing an early try at playing with others on three old forum pages (mostly American, about whistles and folk tunes, read through a tool's summary), at least three couldn't keep up, so the page starts with
   groups whose songs you can learn first. It doesn't match strangers: four people on one guitar site asked for someone near them to play with (2021 to 2026) and one is known to have met anyone, because
   nobody else was near. A room that meets on a fixed day has no such problem. MK does nothing in person here, so it isn't on the front page (see "The bar for a service"); it is in the sitemap, so people who search can
   find it. "Checked" on the page is the oldest check. Three months later the page says at the top that it may be out of date. To check: read each session's own page, then change `data-checked` and the note.
