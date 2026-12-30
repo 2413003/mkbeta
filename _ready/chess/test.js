@@ -46,7 +46,7 @@ for(const w of [390,1280]){
  const D={'2026-12-24T18:00:00Z':['Learn Chess','CANCELLED','Wed 6 January','Thurs 14 January'],'2027-01-02T10:00:00Z':['Fri 29 January','Wed 6 January','Thurs 14 January'],'2027-03-15T10:00:00Z':['Fri 26 March','Wed 7 April','Thurs 8 April']};
  for(const [now,want] of Object.entries(D)){p=await start(now);await p.goto(U);await p.clock.runFor(2500);const s=await p.innerText('#upcomingsessions1');
   for(const x of [...want,'Unity Place, Central MK','Bletchley, by the station','National Badminton Centre'])if(s.split(x).length!==2)bad(`${w} ${now.slice(0,10)} ${x} x${s.split(x).length-1}`);
-  if(!/Your first visit is free/.test(await p.innerText('.mk-first')))bad(w+' first time');await p.wide('home '+now);await p.shot('home-'+now.slice(0,10));
+  if(!/any time before 6:45\. Your first visit is free/.test(await p.innerText('.mk-first')))bad(w+' first time');await p.wide('home '+now);await p.shot('home-'+now.slice(0,10));
   if(now.startsWith('2027-01'))for(const [id,go] of [['text105','unity-place'],['text116','bletchley'],['text132','nextevent']])if((await p.getAttribute(`#${id} a`,'href'))!=='#'+go)bad(w+' '+id+' opens the wrong evening');}
  for(const old of ['#school-chess-club','#school-clubs']){p=await start();await p.goto(U+old);await p.waitForURL('**/schools/').catch(()=>bad(w+' '+old+' stays'));}
  p=await start();await p.goto(U);await p.waitForTimeout(800);const l=p.locator('a:visible',{hasText:'Chess club for your school'});if(await l.count()!==1)bad(w+' footer link x'+await l.count());else{await l.scrollIntoViewIfNeeded();await p.shot('footer');await l.click();await p.waitForURL('**/schools/').catch(()=>bad(w+' footer link'))}

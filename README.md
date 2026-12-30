@@ -80,6 +80,11 @@ MK Done, MK Appeal, MK Start, MK Someone and MK Natter are there as plans only, 
   and none describes waiting. One club gives a committee member that job each week (2021), and a London night's host greets you, asks your level and matches you (September 2026). So with two people, one
   only gives first games. By our own estimate, not a count, 12 people arriving in 15 minutes to one host would wait up to about 3 minutes, not 7. Against it: nobody we read said a form put them off. The parents' questions moved
   into the same round as the form, so the host is free when first games end. "Has played" came off the sheet, because nothing was counted from it.
+  Since 30 December 2026 someone who can't make 6 is told it's fine: the card and the poster say come by 6:45, and the host faces the door until then, plays them until someone's free, and marks "After 6:15". Before, nothing said
+  so, and anyone who walked in once the games had begun met nobody. We had worked on the fear of coming alone. At parkrun, a free weekly event, the start time stops more people: 20% of 3,094 who signed up and never came
+  named it, and 24% of 2,673 who came once. 9% and 8% didn't want to go alone (UK, Ireland and Australia, autumn 2019, up to three reasons each; the 8% was read through a tool's summary). It's a Saturday morning run, not chess. Of the seven
+  people who said why they left MK Chess, four no longer came or had no time (its Stripe, 25 December 2026). Against it: none of our own players has said 6 is too early. 6:45 leaves time for a game, and MK Math needs the host at 6:50. The time comes from the
+  evening's own start; the words on the host's sheet don't, so change them if an evening ever starts at another time. To make room, a second date at the same place now says "Same place". The bar is in the MK Chess tab.
   Once everyone is playing, the host asks the parents there whether they know anyone doing GCSE maths, and gives those who do a card for MK Math's next evening. Parents
   arrange nearly all tutoring (93% of tutored students in one survey). Of about 15 who said how they found theirs, 9 used a tutoring site or firm, 5 people
   they know or a local group, and none a leaflet or an advert (25 December 2026; the evidence is in the MK Math tab). So the cards are handed over, never

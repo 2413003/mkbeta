@@ -42,6 +42,9 @@
     return [a[0].replace(/ (upstairs|downstairs)$/, ', $1')].concat(a[0].indexOf(e.place) < 0 ? e.place : [], code || []).join(', ');
   }
 
+  /* Three quarters of an hour after it starts there's still time for a game, and MK Math doesn't need the host until 6:50. */
+  function late(e) { return clock(e.from + 45 * 6e4).replace(/[ap]m$/, ''); }
+
   function spot(p) { return p === 'Bletchley' ? 'in Bletchley' : (/Centre$/.test(p) ? 'at the ' : 'at ') + p; }
 
   /* MK Math at this evening, if people can book it. */
@@ -70,7 +73,7 @@
       t.appendChild(r);
     }
     s.appendChild(t);
-    ['Came', '1st visit', '2nd visit'].concat(m ? 'Maths cards taken' : []).forEach(function (x) { var n = el('span', '', x); n.appendChild(el('i')); count.appendChild(n); });
+    ['Came', 'After 6:15', '1st visit', '2nd visit'].concat(m ? 'Maths cards' : []).forEach(function (x) { var n = el('span', '', x); n.appendChild(el('i')); count.appendChild(n); });
     s.appendChild(count);
     var heard = el('p', 'count heard');   // a tally, not a name: it says what brings people, and whether the poster does
     heard.appendChild(document.createTextNode('First-timers heard from'));
@@ -122,7 +125,8 @@
     for (var i = 0; i < 8; i++) {   // eight to a sheet
       var c = el('div', 'card'), h = el('h2', '', 'Next game: you and'), end = el('div', 'end'), w = el('div');
       h.appendChild(el('i')); c.appendChild(h);
-      next.forEach(function (e) { var p = el('p'); p.appendChild(el('b', '', day(e.from) + ', ' + times(e))); p.appendChild(document.createTextNode(place(e))); c.appendChild(p); });
+      next.forEach(function (e, n) { var p = el('p'); p.appendChild(el('b', '', day(e.from) + ', ' + times(e))); p.appendChild(document.createTextNode(n && place(e) === place(next[0]) ? 'Same place' : place(e))); c.appendChild(p); });
+      c.appendChild(el('p', '', 'Can’t make ' + clock(next[0].from).replace(/(:00)?[ap]m$/, '') + '? Come by ' + late(next[0]) + '.'));
       end.innerHTML = '<svg viewBox="0 0 29 29" role="img" aria-label="Scan to join"><path d="' + PLANS + '"/></svg>';
       if (gratis) { w.appendChild(el('b', '', 'Your next free evening')); w.appendChild(el('span', '', day(gratis.from) + ', ' + gratis.place)); }
       w.appendChild(el('b', '', 'Every evening, ' + PRICE + ' a month')); w.appendChild(el('span', '', 'Scan, or mkchess.co.uk'));
@@ -169,8 +173,8 @@
     var s = el('article', 'sheet poster'), end = el('p', 'end');
     s.appendChild(el('h1', '', 'Play chess here'));
     s.appendChild(el('p', 'on', day(e.from))); s.appendChild(el('p', 'on', times(e)));
-    s.appendChild(el('p', '', 'Just turn up. One evening a month is free.'));
-    s.appendChild(el('p', '', 'New to chess? We’ll show you how.'));
+    s.appendChild(el('p', '', 'Just turn up, any time before ' + late(e) + '.'));
+    s.appendChild(el('p', '', 'One evening a month is free.')); s.appendChild(el('p', '', 'New to chess? We’ll show you how.'));
     var board = ''; for (var i = 0; i < 8; i++) board += 'M' + i + ' ' + (i % 2) + 'h1v1h-1z';   // two rows of a chessboard, to be seen across a room
     s.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 8 2" aria-hidden="true"><path d="' + board + '"/></svg>');
     end.appendChild(document.createTextNode(e.where + '. All ages, under 16s with an adult. Check it’s on before you set out:'));
