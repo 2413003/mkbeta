@@ -1,7 +1,14 @@
 # MK Natter (working name)
 
-Being worked up, not open. Nothing is built, on purpose. The seven answers and every detail's Yes, No or Unknown are in the "Demand gaps" tab of the MK Engine
-doc. This is the one-page plan: the evening as the customer lives it, what we'd never do, and why it could fail.
+Dropped on 30 December 2026, as a plan. Nothing was built. It set its own test the day before: find a parent on their own who went out in the evening with the child
+along, and went back. If nobody has, drop it. On three more Mumsnet pages (34 people, our count through a tool's summary:
+[September 2026](https://www.mumsnet.com/talk/lone_parents/5582861-how-do-lone-parents-cope-with-loneliness);
+[April 2014](https://www.mumsnet.com/talk/lone_parents/2045699-How-do-you-make-a-new-life-when-you-cant-go-out);
+[April 2017](https://www.mumsnet.com/talk/parenting/2915632-Sociasling-in-the-evenings?page=2), page 2 of 2) nobody had. The nearest took theirs to a folk session in a pub, at lunchtime, and kept
+going. The one evening group mentioned, in Dublin, met at 8pm on a school night, and the person who mentions it doesn't say they went.
+Against dropping it: one mother took her children to a group for adults and "was then asked not to bring them" (September 2026). So a place that welcomes them may be worth something, and MK
+Chess already is one: that has gone to MK Chess, in the "Demand gaps" tab of the MK Engine doc. On two more pages of [Gingerbread's
+list](https://www.gingerbread.org.uk/your-community/groups/page/4/) there's no group in Milton Keynes. The nearest on them is Northampton's. What follows is as it stood.
 
 Who it is for: someone in Milton Keynes raising children on their own, with nobody to leave them with in the evening. Children of about 6 to 12.
 Their problem: "I could genuinely kill for a bit of adult conversation on a night time" ([Mumsnet](https://www.mumsnet.com/talk/lone_parents/4943281-10-years-into-single-parenting-still-as-isolated-as-ever), November 2023).
