@@ -140,9 +140,11 @@ MK Done, MK Appeal, MK Start and MK Someone are there as plans only, dropped on 
   Parks Trust's own list of licensed walkers. Until 29 December 2026 the plan was two paid people on each estate. Against it: Rover's Milton Keynes page shows sitters at about £12 a visit, one
   with 89 repeat owners, and of 17 people answering an owner on one Mumsnet page (October 2024) none said they couldn't find anyone. For it: one local sitter says places are limited. In one survey 69% of owners leave pets with family and friends (Go.Compare, 2023, sample size not
   given). The message is our own idea and nobody asked for one. The reasons are in the MK Pets tab.
-- `_ready/health/today.patch` and `test.js`: the same for `mkhealth` (`git apply today.patch` there). The live page sends a suspected broken bone to
-  the urgent treatment centre, which has no X-ray and asks people to ring first. This makes the first screen "Who can see you today", with the right
-  place, the number to ring and the hospital's live waits. The reasons are in the MK Health tab.
+- `_ready/health/index.html`, `README.md` and `test.js`: the same for `mkhealth`. The live page sends a suspected broken bone to the urgent treatment centre, which has no X-ray and asks
+  people to ring first. This is the whole site in one page, "Who can see you today": copy the first two files over the ones there and keep the icons and `CNAME`. Since 30 December 2026 it starts with what stops most people.
+  In a Worcestershire survey (811 people, summer 2025; 649 answered this) 40% said services weren't there when they needed them and 39% couldn't get an appointment. Only 19% weren't sure which service to use, which was all the
+  older change answered. So the first row is what to say when the surgery says ring tomorrow, which it isn't allowed to. The A to Z of 18 conditions, the search, the menu and the list of
+  services are gone: nhs.uk has them. So is the idea of leaving cards at a surgery's front desk. No surgery would hand out that first row. The reasons are in the MK Health tab.
 - `_ready/music/together.patch` and `test.js`: the same for `mkmusic-site` (`git apply together.patch` there). The live page asks people to wait for a first
   jam with no date, and offers teachers when there are none. This sends them to the free sessions already on every week, offers to find someone to go
   with, and says there are no teachers yet. The reasons are in the MK Music tab.
