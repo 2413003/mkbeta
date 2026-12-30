@@ -16,6 +16,12 @@ for(const w of [320,390,1280]){
  for(const d of ['Tuesday','Thursday'])await p.locator('#days .chip',{hasText:d}).click();
  await p.waitForSelector('#ready:not([hidden])');const text=await p.inputValue('#text');await shot(p,`club-make-${w}`);
  ok(/After Friday 5 February I’ll tell you/.test(text)&&/week of 22 February/.test(text)&&/With 12 or more/.test(text)&&/£4 a week/.test(text)&&/which day suits most/.test(text),w+' message '+text);
+ ok(/1\. Your checks first\. What does your school need to see from us/.test(text)&&!/attached/i.test(text)&&/^Still to get ready: insurance certificate, safeguarding policy, DBS details and first aid certificate\.$/.test(await p.innerText('#attach')),w+' says papers are there when none is');
+ ok(text.indexOf('Your checks first')<text.indexOf('forward the message below')&&text.indexOf('forward the message below')<text.indexOf('--- For parents ---'),w+' parents hear before the school has checked');
+ const paper=async(...a)=>{for(const x of a)await p.locator('#papers .chip',{hasText:x}).click()};
+ await paper('Insurance');ok(/I’ve attached our insurance certificate\. What else does your school need/.test(await p.inputValue('#text'))&&/^Attach your insurance certificate\. Still to get ready: safeguarding policy, DBS details and first aid certificate\.$/.test(await p.innerText('#attach')),w+' one paper '+await p.innerText('#attach'));
+ await paper('Safeguarding','DBS','First aid');ok(/attached our insurance certificate, safeguarding policy, DBS details and first aid certificate\./.test(await p.inputValue('#text'))&&!/Still to get/.test(await p.innerText('#attach')),w+' all papers');await shot(p,`club-papers-${w}`);
+ await paper('Insurance','Safeguarding','DBS','First aid');ok((await p.inputValue('#text'))===text,w+' papers untapped');
  const links=text.match(/https:\S+/g);ok(links.length===2&&links[0]===links[1]&&!/[’'()<>]/.test(links[0].replace(/%[0-9a-f]{2}/gi,'')),w+' links '+links);
  await p.click('#copy');await p.waitForTimeout(100);ok((await p.innerText('#copy'))==='Copied'&&(await p.evaluate(()=>navigator.clipboard.readText())).replace(/\r/g,'')===text,w+' copy');
  await p.locator('#days .chip',{hasText:'Thursday'}).click();const single=await p.inputValue('#text');ok(/run one on Tuesdays after school/.test(single)&&!/suits most/.test(single),w+' one day '+single);
@@ -50,4 +56,6 @@ p=await open(390,base+'?at=A&c=2-270222-270325-270205-400-12','2027-04-01T10:00:
 p=await open(390,base+'?at=A&c=2-270222-270325-270205-400-12',null,null,'Pacific/Auckland');ok(/Friday 5 February/.test(await p.innerText('#if'))&&/Tuesday 23 February/.test(await p.innerText('.facts')),'dates move abroad');
 for(const bad of ['?at=A','?c=2-270222-270325-270205-400-12','?at=A&c=2-270222-270230-270205-400-12','?at=A&c=2-270325-270222-270205-400-12','?at=A&c=9-270222-270325-270205-400-12','?at=A&c=2-270222-270325-270205-000-12','?at=%3Cimg%3E&c=x']){p=await open(390,base+bad);ok(/isn’t complete/.test(await p.innerText('main'))&&await p.locator('#ask').isHidden()&&await p.locator('#make').isHidden(),'broken link '+bad)}
 p=await open(390,base,'2027-02-10T10:00:00Z');ok((await p.inputValue('#from'))===''&&await p.locator('#more').evaluate(d=>d.open),'old dates offered');
+p=await open(390,base,'2027-01-22T10:00:00Z');ok((await p.inputValue('#from'))==='2027-02-22','two weeks to go, and no dates');
+p=await open(390,base,'2027-01-23T10:00:00Z');ok((await p.inputValue('#from'))==='','under two weeks for the school to check us and parents to answer');
 await b.close();console.log(errs.length?errs.join('\n'):'clean')})();

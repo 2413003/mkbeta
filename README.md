@@ -114,6 +114,10 @@ MK Done, MK Appeal, MK Start, MK Someone and MK Natter are there as plans only, 
   company, and at a fourth through the school's payment app (a 2017 page). We found the three on a booking site, so they don't show how many schools work this way. Two
   sell five-week blocks, at £4.80 and £6 a week, and one other school's list for the first half of spring was already out in December. So a new message starts with
   22 February to 25 March 2027 (26 December 2026; the evidence, and what counts against it, is in the "MK Chess for schools" tab of the MK Engine doc).
+  Since 30 December 2026 the school checks MK Chess before it forwards anything. The old message offered insurance and DBS details only after parents had answered, so a school could have said no
+  to a club its parents had already asked for. In the hire conditions of four Milton Keynes schools (2022 to 2026, one undated), all four want public liability insurance, of £2m or £5m, and a first
+  aider. Three want a safeguarding policy and DBS checks, and one trust wants them before a booking (read through a tool's summary; the list is in the "MK Chess for schools" tab). So whoever writes the message taps
+  the papers they have, and it says "attached" only for those. A new message stops filling in dates two weeks before the answer-by date, not one, to leave time for both.
   `club.js` holds those dates, the £4 and the 12: change them there. £4 and 12 are Galen's. Test: `_tests/club.js`.
 - `date/`: MK Date's one question, asked before there is an evening to sell: would anyone bring a single friend? Like `club/` it isn't linked, listed or in the sitemap;
   Galen sends the link. Milton Keynes already has speed dating (£22, three nights from January to March 2027) and a local firm's singles nights, so another night like those is not the
@@ -163,7 +167,7 @@ MK Done, MK Appeal, MK Start, MK Someone and MK Natter are there as plans only, 
 - `_ready/chess/schools.py`, `soon.js` and `test.js`: the same for `mkchess-site`, which is what mkchess.co.uk shows since 24 December 2026 (`python3 schools.py` there). The
   live site says MK Chess runs school clubs, gives no price, and turns an enquiry into an email the school has to send. This says what the school
   gets and does, sends the enquiry itself, and puts the place under each evening on Home. `schools.py terms` also shows the price, once Galen says
-  yes. Its steps match `club/`: the school forwards a message and parents answer us. It also shows whoever has just joined their next three evenings. Fitted to the site again on 26 December; its privacy
+  yes. Its steps match `club/`: the school checks us, forwards a message, and parents answer us. It also shows whoever has just joined their next three evenings. Fitted to the site again on 26 December; its privacy
   page keeps being rewritten. If it stops, the site has changed again. Update that repo's README to match. The reasons are in the "MK Chess for schools" tab.
 - `_ready/ads/close.py` and `test.js`: the same for `mkads` (`python3 close.py` there). The live page takes bookings for ads in cafés, gyms and shops, with no place on record to put
   one. This says it hasn't opened and points to owners' meetings that exist. On one forum page, someone who tried selling

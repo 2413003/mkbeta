@@ -34,7 +34,7 @@ fieldset .hint { margin-top: 10px; }
 #need { margin-top: 24px; }
 #ready { margin-top: 8px; }
 #ready textarea { height: 440px; font: 400 16px/1.5 var(--font); }
-#ready .btns { margin: 16px 0; }
+#ready .btns { margin: 16px 0; } #attach { margin-bottom: 10px; color: var(--ink); }
 .foot { margin-top: 48px; }
 @media (min-width: 640px) {
   #main { padding-top: 48px; }

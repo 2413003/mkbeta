@@ -86,12 +86,15 @@
     var manual = function () { var t = el('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select(); try { if (document.execCommand('copy')) done(); } catch (x) { /* leave the button as it was */ } t.remove(); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, manual); else manual();
   }
-  function letter(p, link) {
+  function list(a) { return a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0] || ''; }
+  /* The school's checks come before parents hear anything. have: the papers ready to attach, so the message never says one is there when it isn't. */
+  function letter(p, link, have) {
     var one = p.days.length === 1, start = 'the week of ' + say(p.from, true);
     return ['Hello,',
-      'Thank you for asking about a chess club. I’d like to make it easy to find out whether enough of your children want one, so there’s one message below for you to forward to parents of Years 3 to 6.',
-      'They answer on our page, so your office has nothing to collect. After ' + say(p.by) + ' I’ll tell you how many children want to come' + (one ? '' : ', and which day suits most') + ', and send our insurance and DBS details. With ' + p.least + ' or more, we’d start in ' + start + ', and all we’d need is a room with tables. With fewer, it has cost you no more than a message home.',
-      'Have a look at the page first, and tell me if you’d like anything changed: ' + link,
+      'Thank you for asking about a chess club. Here’s a way to find out whether enough of your children want one. Your office has nothing to collect.',
+      '1. Your checks first. ' + (have.length ? 'I’ve attached our ' + list(have) + '. What else does your school need to see?' : 'What does your school need to see from us before a club can start?'),
+      '2. Once you’re happy with us, forward the message below to parents of Years 3 to 6. They answer on our page. Have a look, and tell me if you’d like anything changed: ' + link,
+      '3. After ' + say(p.by) + ' I’ll tell you how many children want to come' + (one ? '' : ', and which day suits most') + '. With ' + p.least + ' or more, we’d start in ' + start + ', and all we’d need is a room with tables. With fewer, nothing starts and nobody has paid.',
       'Best wishes,\nGalen Butler\nMK Chess, mkchess.co.uk',
       '--- For parents ---',
       'Would your child like a chess club at ' + p.school + '?',
@@ -99,7 +102,7 @@
       'If your child would like to come, tell MK Chess by ' + say(p.by) + '. It takes a minute:\n' + link].join('\n\n');
   }
   function make() {
-    var fresh = plus(date(today()), 7) <= date(START.by);   // too late for these dates: leave them for whoever is asking to fill in
+    var fresh = plus(date(today()), 14) <= date(START.by);   // the school's checks and parents' answers need two weeks. After that, leave the dates to whoever is asking
     $('make').hidden = false; document.title = 'Offer a school a club | MK Chess';
     [1, 2, 3, 4, 5].forEach(function (d) { $('days').appendChild(chip(d)); });
     if (fresh) ['from', 'to', 'by'].forEach(function (k) { $(k).value = START[k]; }); else $('more').open = true;
@@ -110,7 +113,10 @@
       $('ready').hidden = !p; $('copy').textContent = 'Copy message';
       $('need').textContent = p ? '' : !name($('school').value) ? '' : !days.length ? 'Tap the days we could come.' : 'Check the dates and price. Parents answer before the first week, and every day you tap needs to fall between the first week and the last day.';
       if (!p) return;
-      var link = code(p); $('text').value = letter(p, link); $('see').href = link.replace('https://mkbeta.co.uk/club/', './');
+      var boxes = [].slice.call(document.querySelectorAll('#papers input')), pick = function (on) { return boxes.filter(function (i) { return i.checked === on; }).map(function (i) { return i.value; }); };
+      var have = pick(true), lack = pick(false);
+      $('attach').textContent = (have.length ? 'Attach your ' + list(have) + '. ' : '') + (lack.length ? 'Still to get ready: ' + list(lack) + '.' : '');
+      var link = code(p); $('text').value = letter(p, link, have); $('see').href = link.replace('https://mkbeta.co.uk/club/', './');
     }
     $('maker').addEventListener('input', draw); $('maker').addEventListener('submit', function (e) { e.preventDefault(); }); draw();
     $('copy').addEventListener('click', function () { var b = this; copy($('text').value, function () { b.textContent = 'Copied'; }); });

@@ -63,10 +63,13 @@
 <!-- For whoever at MK Chess is talking to a school. It isn't linked from anywhere. -->
 <section id="make" hidden>
 <h1>Offer a school a club</h1>
-<p class="lede">Send one message. The school forwards it, and parents answer us.</p>
+<p class="lede">Send one message. The school checks us, then forwards it, and parents answer us.</p>
 <form id="maker" novalidate>
 <label class="field"><span>School</span><input type="text" id="school" maxlength="60" autocomplete="off" placeholder="Its full name"></label>
 <fieldset><legend class="legend">Days we could come</legend><div class="chips" id="days"></div></fieldset>
+<fieldset id="papers"><legend class="legend">What can you attach?</legend>
+<div class="chips"><label class="chip"><input type="checkbox" value="insurance certificate"><span>Insurance certificate</span></label><label class="chip"><input type="checkbox" value="safeguarding policy"><span>Safeguarding policy</span></label><label class="chip"><input type="checkbox" value="DBS details"><span>DBS details</span></label><label class="chip"><input type="checkbox" value="first aid certificate"><span>First aid certificate</span></label></div>
+<p class="hint">Schools check these before they agree to a club, so they go first.</p></fieldset>
 <details id="more"><summary>Dates and price</summary>
 <div class="grid">
 <label class="field"><span>First week starts</span><input type="date" id="from"></label>
@@ -80,6 +83,7 @@
 <div id="ready" hidden>
 <label class="field"><span>Your message to the school</span><textarea id="text" readonly></textarea></label>
 <div class="btns"><button class="btn" type="button" id="copy">Copy message</button><a class="btn quiet" id="see" target="_blank" rel="noopener">See what parents see</a></div>
+<p class="hint" id="attach"></p>
 <p class="hint">Each answer is an email to MK with the school’s name in its title. It says how many children. Email every parent once you know.</p>
 </div>
 </section>
