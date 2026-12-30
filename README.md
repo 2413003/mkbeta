@@ -117,6 +117,13 @@ MK Done, MK Appeal, MK Start, MK Someone and MK Natter are there as plans only, 
   American page who were set up by friends, it worked for 9 and went badly for 7, 3 of them because friends watched or asked. The friend answers, not the single person, so we hold nobody's name and nothing that says
   who a named person wants to meet. The email's title gives sex, age and who they'd like to meet, so they can be counted unopened. `BY` in `date.js` is its last day, after which it says it has
   closed. The evening minute by minute, the bar and what would end it are in the MK Date tab of the MK Engine doc. MK Date's own site is in `mkdate`, not live. Test: `_tests/date.js`.
+- `music/`: MK Music, since 30 December 2026. Where to play with other people here, in order of how much of the room hears you on your own: ukulele groups that share a songbook, then
+  sessions where you take a turn or just listen, then a stage. Each shows its next date, and a message to ask a friend. The site it replaces, `mkmusic-site`, promised a jam and teachers nobody
+  has. Why this order: of six people who described playing with others for the first time on three old forum pages (mostly American, about whistles and folk tunes), four couldn't keep up, so the page starts with
+  groups whose songs you can learn first. It doesn't match strangers: four people on one guitar site asked for someone near them to play with (2021 to 2026) and one is known to have met anyone, because
+  nobody else was near. A room that meets on a fixed day has no such problem. MK does nothing in person here, so it isn't on the front page (see "The bar for a service"); it is in the sitemap, so people who search can
+  find it. "Checked" on the page is the oldest check. Three months later the page says at the top that it may be out of date. To check: read each session's own page, then change `data-checked` and the note.
+  The reasons, and what would end it, are in the MK Music tab of the MK Engine doc. Test: `_tests/music.js`.
 - `config.js`: MK Beta's own settings: where joins and feedback are sent.
 - `<short-name>/`: one folder per service site (`index.html` for the words, `config.js` for dates, prices and sign-ups).
 - `assets/`: the shared design, font and scripts every page uses.
@@ -145,9 +152,9 @@ MK Done, MK Appeal, MK Start, MK Someone and MK Natter are there as plans only, 
   In a Worcestershire survey (811 people, summer 2025; 649 answered this) 40% said services weren't there when they needed them and 39% couldn't get an appointment. Only 19% weren't sure which service to use, which was all the
   older change answered. So the first row is what to say when the surgery says ring tomorrow, which it isn't allowed to. The A to Z of 18 conditions, the search, the menu and the list of
   services are gone: nhs.uk has them. So is the idea of leaving cards at a surgery's front desk. No surgery would hand out that first row. The reasons are in the MK Health tab.
-- `_ready/music/together.patch` and `test.js`: the same for `mkmusic-site` (`git apply together.patch` there). The live page asks people to wait for a first
-  jam with no date, and offers teachers when there are none. This sends them to the free sessions already on every week, offers to find someone to go
-  with, and says there are no teachers yet. The reasons are in the MK Music tab.
+- `_ready/music/index.html`: the same for `mkmusic-site`. That site asks people to wait for a first jam with no date, offers teachers when there are none, and
+  lists gigs nobody has checked since 21 December 2026. This sends every page of it to `music/` here: copy it over `index.html` and over the one in `jams/`,
+  `lessons/`, `live/` and `teach/` there, delete the rest and cut that README to match. The older change (a patch, at 0cd281d in this repo's history) kept five pages and a form that matched strangers.
 - `_ready/chess/schools.py`, `soon.js` and `test.js`: the same for `mkchess-site`, which is what mkchess.co.uk shows since 24 December 2026 (`python3 schools.py` there). The
   live site says MK Chess runs school clubs, gives no price, and turns an enquiry into an email the school has to send. This says what the school
   gets and does, sends the enquiry itself, and puts the place under each evening on Home. `schools.py terms` also shows the price, once Galen says
