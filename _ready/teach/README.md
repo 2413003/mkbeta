@@ -20,7 +20,7 @@ How many: 30.9% of 14-year-olds in the UK started a Bronze in 2025/26, and every
 How hard: DofE says "it can be hard to find ideas for your Volunteering section if you're under 16" ([its list](https://www.dofe.org/thelatest/volunteering-ideas/), updated December 2026). We read one page each of three Mumsnet threads
 ([March 2026](https://www.mumsnet.com/talk/extra_curricular_activities/5505344-what-did-your-dc-do-for-dofe-bronze-volunteering), November 2025 above and [October
 2018](https://www.mumsnet.com/talk/extra_curricular_activities/3395654-DofE-Bronze-what-are-your-13-14-year-old-doing-for-volunteering-and-skills)): 60 people, our count through a tool's summary. Six had found it hard, nearly
-always because of age. One was "on the verge of having to quit". On three other pages, 13 of 66 people had (30 December 2026, in the tab).
+always because of age. One was "on the verge of having to quit". An earlier count of ours, on three pages, found 13 of 66. Only one of the three was written down, so some may be the same.
 
 For teaching children: about 15 of the 60 name helping younger children or beginners, and DofE lists helping children and sports leadership among its five most popular kinds of volunteering. "Was great for building
 confidence", one says. Another's daughter "still helps with Rainbows now as she enjoyed it".
@@ -28,7 +28,7 @@ confidence", one says. Another's daughter "still helps with Rainbows now as she 
 Against it, on the same pages:
 
 - About 37 of the 60 name a place that took them. Parkrun, Guides, Scouts, a library and an old primary school all say yes.
-- Nobody paid for a place, and nobody mentions chess.
+- Nobody paid for a place, and nobody mentions helping at a chess club.
 - One was told "it has to be weekly". We have three evenings a month.
 - Nobody was found asking for a teenager to teach their child.
 
