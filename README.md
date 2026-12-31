@@ -46,7 +46,7 @@ MK Done, MK Appeal, MK Start, MK Someone and MK Natter are there as plans only, 
 - `feedback/`: one box, for people who have tried a service. `feedback/?about=Math` asks about MK Math and sends its name
   with the answer, so give people that link after they have tried it. The front page only links to it in the footer.
 - `privacy/`: what happens to an email address, and who can join.
-- `ride/`: MK Ride. Families who already know each other share the driving to school or to a club. For school they pick the days they share, tap the ones they can't drive and get
+- `ride/`: MK Ride. Families who already know each other share the school run, by car or on foot, or lifts to a club. For school they pick the days they share, tap the ones they can't drive and get
   a fair week, the same days every week. For a club they tap its days and get the next dates with whose turn each is, or one takes and one collects. Either
   way there is a backup for illness, and they send it to their chat. The other family opens the link, says yes in the chat, or changes it and sends it back. It isn't
   a taxi and it introduces nobody: no parent we read found a lift share through a service, and the ones that last are between families who know
@@ -62,8 +62,15 @@ MK Done, MK Appeal, MK Start, MK Someone and MK Natter are there as plans only, 
   "Nobody to share with?" (28 December 2026) is for the parent the page used to turn away: one who knows no other family. On four Mumsnet pages, three parents had no way to get a child to
   school. Of about 50 people answering, roughly ten each said ask the school, ask the council or get a taxi, and two or three named an organisation that gives lifts (read through a tool's
   summary). So it gives the help Milton Keynes already has: the £1.20 All in 1 card, MK Connect, free school travel and breakfast clubs. The prices, hours and rules are the council's, and the page
-  gives the date they were checked. Check them again by 1 April 2027 and each September, and change that date. MK Connect's operator said in
-  March 2021 that under 14s must be booked and accompanied by an adult. No newer page we read gives an age, so the page says "may" and to ask first.
+  gives the date they were checked. Check them again by 1 April 2027 and each September, and change that date. MK Connect's terms, dated 25 March 2021 and still up on 31 December 2026, say
+  under 14s need an adult with them, so the page says so. Since that day it also says what a bus costs before the card comes, which can take 10 working days: from 1 January to 31 December 2027
+  a single is capped at £2 on buses in the national scheme (busandcoach.travel, citing the government; we haven't checked which firms here are in it, so the page says "in the national scheme"). Take that line off when the cap ends.
+  "On foot" (31 December 2026) is for the parent who walks. The page only said drive, asked for back seats and listed car seats, though children of 5 to 10 in England walk 47% of their trips to school and go by car for 45% (National
+  Travel Survey 2025). For it: of 14 people answering a mother with children at two schools, 3 said parents there share the walk or swap children (Mumsnet, August 2022). Asked about a neighbour's child walking along with them,
+  12 of 23 were fine with it and 4 weren’t, mostly over who is responsible (Mumsnet, about September 2026, part of the thread). Against it: nobody we read shares the walk on a fixed rota with one other family, and nobody asked for a page to
+  plan it. We don't suggest a walking bus: 12 of 26 in Hertfordshire had stopped by May 2002, and 9 of those 12 were short of volunteers (UCL, 2003). On foot it asks for no children and no seats, and the message lists how they
+  cross roads instead of car seats. It doesn't say how many children one adult can walk with. By car or on foot, the message now lists telling school who collects: 6 of 18 people on one page said a school wants to be told (Mumsnet, 2017).
+  All read through a tool's summary. The bar is in the MK Ride tab.
 - `evening/`: for whoever hosts an MK Chess evening, not for customers: it isn't linked, listed or in the sitemap. It prints a sign-in sheet, what
   to say, and a card for each player with the next two evenings and room for the name of someone to play again. Club members who make a friend, or
   whom staff speak to face to face, are far less likely to cancel (25 December 2026; the evidence is in the MK Chess tab). The ticks on the sign-in
@@ -175,8 +182,8 @@ MK Done, MK Appeal, MK Start, MK Someone and MK Natter are there as plans only, 
   their own firm. Against closing it: an electrician got a lot of work from £1-a-week ads in paper shops and post offices. The reasons are in the MK Ads tab.
 - `_ready/ride/front.py` and `test.js`: the same for `mkride`, which is what mkride.co.uk shows since 27 December 2026 (`python3 front.py` there). The live page is a taxi with a
   form that takes ride requests and says "We'll text you to confirm". It promises vetted, DBS-checked drivers, texts at pick-up and hours for rides, with no driver on record. This opens on the page
-  in `ride/`, says who does the driving, and takes the rest off, the form too: it stays in that repo's history for the day a checked driver is ready. Dropping the DBS promise is a safeguarding
-  decision, so it needs Galen's yes. Fitted to the live site again on 28 December. The reasons are in the MK Ride tab.
+  in `ride/`, says families take the children themselves, and takes the rest off, the form too: it stays in that repo's history for the day a checked driver is ready. Dropping the DBS promise is a safeguarding
+  decision, so it needs Galen's yes. Fitted to the live site again on 31 December. The reasons are in the MK Ride tab.
 - `_ready/maps/index.html` and `test.js`: the same for `mkdiscover` (mkmaps.co.uk). The live page is a list with no pins until you share where you are and
   no date or address on any card, and its "Now" filter goes by a stored tick, not opening hours. Of 14 parents who said how they find clubs, 8 ask each other
   and none named a map. This is the whole site in one page: a box that searches Google Maps, the council's redway map, and what's on from Destination

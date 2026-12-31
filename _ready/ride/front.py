@@ -20,19 +20,19 @@ def between(a, b, new):
 
 one('Book a taxi or school run service, in Milton Keynes', 'Share the school run, or lifts to a club, with families you already know in Milton Keynes. Free.', 2)
 section('home', '''<section id="home-section" class="active">
-  <iframe id="plan" src="https://mkbeta.co.uk/ride/" title="Share the driving" allow="web-share; clipboard-write"></iframe>
+  <iframe id="plan" src="https://mkbeta.co.uk/ride/" title="Share the school run" allow="web-share; clipboard-write"></iframe>
 </section>''')
 # These sell or describe rides with a driver. Nobody is on record to drive one.
 for gone in ('school-run', 'parents', 'pickup', 'pricing-more-info', 'opening-hours', 'book', 'drive', 'what-does-mkride-do'): section(gone, '')
 between('  <div class="cards">\n    <div class="card flip">\n      <svg class="icon"><use href="#i-shield"/></svg>', '  <a class="button" href="#book">Request</a>\n  <details class="drop">\n    <summary>Report a concern', '''  <div class="cards three">
     <div class="card"><svg class="icon"><use href="#i-person"/></svg><h2>You know each other</h2><p>MK Ride is for families who already do.</p></div>
-    <div class="card"><svg class="icon"><use href="#i-car"/></svg><h2>You do the driving</h2><p>MK Ride doesn’t provide or check drivers.</p></div>
+    <div class="card"><svg class="icon"><use href="#i-car"/></svg><h2>You take them yourselves</h2><p>MK Ride doesn’t provide or check drivers, or anyone else.</p></div>
     <div class="card"><svg class="icon"><use href="#i-seat"/></svg><h2>Back seat only</h2><p>Children sit in the back.</p></div>
   </div>
 ''')
 one('MK Ride rides are entirely free.', 'MK Ride is free.')
 one('mkride.co.uk/#book shows book-section', 'mkride.co.uk/#safety shows safety-section')
-between('    <p>It is non-commercial, run by volunteers', '  </div>\n  <a class="button" href="#book">Request</a>\n</section>\n\n<section id="privacy-section"', '    <p>Families who already know each other get a fair plan for sharing the driving, to school or a club. They do the driving.</p>\n')
+between('    <p>It is non-commercial, run by volunteers', '  </div>\n  <a class="button" href="#book">Request</a>\n</section>\n\n<section id="privacy-section"', '    <p>Families who already know each other get a fair plan for sharing the school run, by car or on foot, or lifts to a club. They take the children themselves.</p>\n')
 # With no request form, no details come to us unless somebody emails.
 section('privacy', '''<section id="contact-section" data-title="Contact">
   <h1>Contact</h1>
@@ -46,7 +46,7 @@ section('privacy', '''<section id="contact-section" data-title="Contact">
     <p>If you email us, we only use it to answer you. To see, change or delete it, email MK Chess Ltd at <a href="mailto:bookings@mkride.co.uk">bookings@mkride.co.uk</a>. You can also complain to the <a href="https://ico.org.uk/make-a-complaint/">ICO</a>.</p>
   </div>
 </section>''')
-s = s.replace('<a class="button" href="#book">Request</a>', '<a class="button" href="#home">Share the driving</a>')
+s = s.replace('<a class="button" href="#book">Request</a>', '<a class="button" href="#home">Share the school run</a>')
 one('        <li><a href="#opening-hours">Opening Hours</a></li>\n', '')
 one('<li><a href="#about">About MK Ride</a></li>', '<li><a href="#about">About MK Ride</a></li>\n        <li><a href="#contact">Contact</a></li>')
 for col in ('Get involved', 'Solutions'):

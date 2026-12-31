@@ -159,11 +159,35 @@ for(const [w,h] of [[390,844],[1280,900],[320,640]]){
   for(const s of ['button','.chip','.seg label','input[type=text]','input[type=date]']){const small=await c.$$eval(s,a=>a.filter(e=>e.offsetParent&&(e.getBoundingClientRect().height<43.5||e.getBoundingClientRect().width<30)).map(e=>e.outerHTML.slice(0,90)));ok(!small.length,`too small to tap at ${w}, club: ${small[0]}`)}
   await c.click('.seg label:has(#for-school)');ok((await c.textContent('#week-h')).startsWith('You each drive 3 or 4 runs'),'back to the school run: '+await c.textContent('#week-h'));
   await c.context().close();
+  /* The school run on foot: no seats to count, and nobody "drives". From the first tap to the other family changing it. */
+  await p.goto('about:blank');await p.goto(base);await p.click('.seg label:has(#for-walk)');
+  ok((await p.textContent('#week-h'))==='You each do 5 walks a week, not 10','on foot: '+await p.textContent('#week-h'));
+  ok(!(await p.$('.fam .num'))&&!(await p.isVisible('#big')),'no children or seats to count on foot');
+  if(w!==320)await p.screenshot({path:out+`ride-walk-first-${w}.png`,fullPage:true});
+  await p.click('#add');await p.click('#add');ok((await p.textContent('#week-h'))==='You each do 2 to 4 walks a week, not 10','four families on foot: '+await p.textContent('#week-h'));
+  await p.click('.f3 .gone');await p.click('.f2 .gone');await p.click('#one');
+  await p.fill('#name-0','Priya');await p.fill('#name-1','Tom');
+  ok((await p.textContent('#week-h'))==='You each do 1 day a week, not 2','a day each on foot: '+await p.textContent('#week-h'));
+  await p.click('#send');await p.waitForSelector('#sent:not([hidden])');
+  const foot=await sentText(p,w);if(w===390)console.log(foot+'\n');
+  ok(/^Shall we try sharing the school walk\? We’d each do 1 day a week instead of 2, on the same days every week\.\n\nTue: Priya, both ways\nThu: Tom, both ways\n\nTo agree: who steps in if someone’s ill, how long we wait, club days, telling school who collects, how they cross roads, and a week’s notice to stop\.\n/.test(foot)&&!/driv|car/.test(foot.split('See it')[0]),'on foot, sent: '+foot);
+  await p.reload();ok(await p.isChecked('#for-walk')&&await p.inputValue('#name-0')==='Priya','still on foot after a reload');
+  if(w!==320)await p.screenshot({path:out+`ride-walk-sent-${w}.png`,fullPage:true});
+  const g=await pg(w,h);await g.goto(base+foot.match(/ride\/(#\S+)/)[1]);
+  ok((await g.textContent('h1'))==='Your school walk'&&(await g.$$('#days tr')).length===2&&!(await g.isVisible('#who')),'opens as sent, on foot');
+  if(w===390)await g.screenshot({path:out+'ride-walk-got-390.png',fullPage:true});
+  await g.click('#change');for(const d of ['Tuesday, to school','Thursday, to school'])for(const f of ['.f0','.f1'])await g.click(`${f} button[aria-label="${d}"]`);
+  ok((await g.textContent('#week-h'))==='2 walks have nobody yet','says which walks have nobody: '+await g.textContent('#week-h'));
+  await g.click('label:has(#run-am)');ok((await g.textContent('#week-h'))==='You each do 1 walk a week, not 2','only the walk home: '+await g.textContent('#week-h'));
+  await g.click('#send');await g.waitForSelector('#sent:not([hidden])');ok(/^Shall we try sharing the walk home from school\? We’d each do 1 walk a week instead of 2/.test(await sentText(g,w)),'the walk home: '+await sentText(g,w));
+  ok(await g.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)&&await g.$$eval('.seg label',a=>new Set(a.map(e=>e.getBoundingClientRect().top)).size===1),'one row of choices, no sideways scrolling on foot '+w);
+  await g.click('.seg label:has(#for-school)');ok(/^You each drive/.test(await g.textContent('#week-h'))&&await g.isVisible('.fam .num'),'and back to the car: '+await g.textContent('#week-h'));
+  await g.context().close();
   /* A link sent before 26 December 2026 has no first date. */
   const old=Buffer.from(JSON.stringify([1,2,['Priya',1,3,31,31],['Tom',1,3,31,28]])).toString('base64url');
   await p.goto('about:blank');await p.goto(base+'#'+old);ok((await p.textContent('h1'))==='Your school run'&&/Take turnsPriya, then Tom$/.test(await p.textContent('#days tr:nth-child(5) td')),'an old link still opens: '+await p.textContent('#days tr:nth-child(5) td'));
 
-  await p.goto('about:blank');await p.goto(base+'#not-a-plan-at-all');ok((await p.textContent('h1'))==='Share the driving','a broken link still works');
+  await p.goto('about:blank');await p.goto(base+'#not-a-plan-at-all');ok((await p.textContent('h1'))==='Share the school run','a broken link still works');
   const bad=Buffer.from(JSON.stringify([1,3,['<img src=x onerror=alert(1)>',99,-4,31,31],['B',1,3,31,31]])).toString('base64url');
   await p.goto('about:blank');await p.goto(base+'#'+bad);ok(!(await p.$('#days img')),'names are only ever text');
   await p.context().close();await q.context().close()}
@@ -180,6 +204,7 @@ ok(await fr.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+1),'
 for(const w of [320,390,1280]){const n=await pg(w,844);await n.goto(base);
   ok(!(await n.isVisible('#nobody li')),'the other ways to school start closed');
   await n.click('#nobody summary');ok((await n.$$eval('#nobody a',a=>a.map(e=>e.href))).join()==='https://getaroundmk.org.uk/on-board/bus-tickets/all-in-one,tel:+441908252526,https://www.milton-keynes.gov.uk/schools-and-lifelong-learning/information-parents/school-travel-support','the three places to go');
+  ok(/£2 at most/.test(await n.textContent('#nobody li:first-child'))&&/under 14s need an adult/.test(await n.textContent('#nobody li:nth-child(2)')),'what the bus costs before the card comes, and who can’t use MK Connect alone');
   ok(await n.isVisible('#nobody li:last-child')&&await n.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'the other ways to school fit at '+w);
   if(w!==320)await n.screenshot({path:out+`ride-nobody-${w}.png`,fullPage:true});
   await n.goto('about:blank');await n.goto(base+'#'+Buffer.from(JSON.stringify([1,3,['A',1,3,31,31],['B',1,3,31,31]])).toString('base64url'));
