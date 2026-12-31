@@ -99,6 +99,13 @@ MK Done, MK Appeal, MK Start, MK Someone, MK Natter and MK Quest are there as pl
   named it, and 24% of 2,673 who came once. 9% and 8% didn't want to go alone (UK, Ireland and Australia, autumn 2019, up to three reasons each; the 8% was read through a tool's summary). It's a Saturday morning run, not chess. Of the seven
   people who said why they left MK Chess, four no longer came or had no time (its Stripe, 25 December 2026). Against it: none of our own players has said 6 is too early. 6:45 leaves time for a game, and MK Math needs the host at 6:50. The time comes from the
   evening's own start; the words on the host's sheet don't, so change them if an evening ever starts at another time. To make room, a second date at the same place now says "Same place". The bar is in the MK Chess tab.
+  Since 31 December 2026 a child who is left goes home with the right person. That day MK Chess's Safety page began to say under 16s can be left at every all-ages evening but Bletchley, and this pack had no word on who takes them
+  home, or on staying until someone comes. Now the sign-in sheet starts with the under 16s: their adult, that adult's phone, who is taking them home, and a box to tick as they go. The host rings the phone once, so the adult has a number for us,
+  is back at the door at 7:25, and waits with anyone not yet fetched. Sports bodies ask clubs for these (Pentathlon GB, June 2024; UK Athletics, undated), and one chess club's page says the adult in charge stays until every child is collected (Exeter, 2015).
+  Why it matters: on one Mumsnet page (September 2025) about a child of 7 left alone after a club, 6 of 13 people blamed the staff and 4 the parent or nobody. For leaving at all: asked about football at 10, 6 of 19 leave, 8 stay and 5 say it
+  depends (Mumsnet, 2021, page 1 of 2). None of our own parents has asked. `STAY` in `evening.js` is where nobody can be left. `UNDER14` is off until Galen says yes: the English Chess Federation's model policy for clubs keeps under 14s with a
+  parent, as an age each club should review (March 2025, read through a tool's summary). Change both only when MK Chess's own page changes. The sheet also counts under 16s, because what parents of children who play ask for most
+  is other children to play: 14 of 45 posts on four Mumsnet pages (2017 to 2025), and we can't tell them how many come.
   Once everyone is playing, the host asks the parents there whether they know anyone doing GCSE maths, and gives those who do a card for MK Math's next evening. Parents
   arrange nearly all tutoring (93% of tutored students in one survey). Of about 15 who said how they found theirs, 9 used a tutoring site or firm, 5 people
   they know or a local group, and none a leaflet or an advert (25 December 2026; the evidence is in the MK Math tab). So the cards are handed over, never
@@ -161,6 +168,7 @@ MK Done, MK Appeal, MK Start, MK Someone, MK Natter and MK Quest are there as pl
 - `_ready/math/evening.py` and `test.js`: a tested change for `mkmath-site`, waiting for a session that can reach that repo. Run it there, then `test.js` and that
   repo's tests, push, then delete both from here. Rewritten on 31 December 2026: that site still sells 55 silent minutes and swapping papers. This makes it say what `maths/` says, turns its papers into practice to take home, and leaves
   one host sheet, ours. It sets `helper: true` in that `config.js`, so the page promises someone at the table every evening. `evening.py adults` also says people who have left school can come, once Galen says yes.
+  It also says under 16s can be left at the National Badminton Centre, as MK Chess now does.
   The older change, which kept a 33-minute paper, is in this repo's history at 5291e0d.
 - `_ready/pets/ask.patch` and `test.js`: the same for `mkpets` (`git apply ask.patch` there). The live page takes requests for walks, visits and classes, "every day, even Christmas",
   with nobody on record to do them. This takes the requests off and says who to ask: a message to send a friend, the nurses at the nearest vets, then sitters already here, and for walks the
@@ -178,7 +186,8 @@ MK Done, MK Appeal, MK Start, MK Someone, MK Natter and MK Quest are there as pl
 - `_ready/chess/schools.py`, `soon.js` and `test.js`: the same for `mkchess-site`, which is what mkchess.co.uk shows since 24 December 2026 (`python3 schools.py` there). The
   live site says MK Chess runs school clubs, gives no price, and turns an enquiry into an email the school has to send. This says what the school
   gets and does, sends the enquiry itself, and puts the place under each evening on Home. `schools.py terms` also shows the price, once Galen says
-  yes. Its steps match `club/`: the school checks us, forwards a message, and parents answer us. It also shows whoever has just joined their next three evenings. Fitted to the site again on 26 December; its privacy
+  yes. Its steps match `club/`: the school checks us, forwards a message, and parents answer us. It also shows whoever has just joined their next three evenings. It also has the National Badminton Centre's
+  page say whether a child can be left there. `schools.py under14` (after `terms`, if both) keeps under 14s with an adult on every page, once Galen says yes: then set `UNDER14` in `evening/evening.js` too. Fitted to the site again on 31 December; its privacy
   page keeps being rewritten. If it stops, the site has changed again. Update that repo's README to match. The reasons are in the "MK Chess for schools" tab.
 - `_ready/ads/close.py` and `test.js`: the same for `mkads` (`python3 close.py` there). The live page takes bookings for ads in cafés, gyms and shops, with no place on record to put
   one. This says it hasn't opened and points to owners' meetings that exist. On one forum page, someone who tried selling

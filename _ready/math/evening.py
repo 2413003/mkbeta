@@ -59,6 +59,9 @@ swap(r, '<h1>GCSE maths papers, in person.</h1><p class="p-lead">Yours is writte
 g = 'assets/js/config.js'
 swap(g, "title: 'GCSE maths paper'", "title: 'GCSE maths'", 3)
 swap(g, "  prices: { session: '£10' },", "  prices: { session: '£10' },\n\n  /* true = someone sits at the maths table every evening. mkbeta.co.uk/maths and the cards MK Chess's host gives out then say so. */\n  helper: true,\n")
+# MK Chess's own rule since 31 December 2026: under 16s can be left everywhere but Bletchley.
+swap(g, "how: 'Free parking.', under16: 'Under 16? A parent or guardian stays with you.'", "how: 'Free parking.', under16: 'Under 16? A parent or guardian can sign you in and leave.'")
+swap(i, 'Under 16, a parent or guardian can sign them in and leave at Unity Place. At Bletchley and the National Badminton Centre they need to stay, and are welcome to play chess.', 'Under 16, a parent or guardian can sign them in and leave at the National Badminton Centre and Unity Place. In Bletchley they need to stay, and are welcome to play chess.')
 if 'adults' in sys.argv[1:]:
     swap(i, "<details><summary>Can a parent leave?</summary>", "<details><summary>I’ve left school. Can I come?</summary><p>Yes, if you’re working towards GCSE maths. You book your own exam place, with a college or an exam centre.</p></details>\n<details><summary>Can a parent leave?</summary>")
 

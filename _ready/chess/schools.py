@@ -2,9 +2,11 @@
 # Whoever has just joined sees their next three evenings (soon.js, beside this file).
 # Run in the mkchess-site repo: python3 schools.py          (no price on the page)
 #                           or: python3 schools.py terms    (only after Galen says yes to showing the price, the 12 and the 16)
+# Add under14 to either, only after Galen says yes: under 14s stay with an adult, and nobody under 16 is left when there's only one host.
 # It changes nothing unless every line it looks for is still there. Test: test.js, beside this file.
 import os, re, sys
 TERMS = 'terms' in sys.argv[1:]
+UNDER14 = 'under14' in sys.argv[1:]
 T = {}
 def read(f):
     if f not in T: T[f] = open(f, encoding='utf-8', newline='').read()
@@ -191,5 +193,20 @@ swap(h, m.group(0), m.group(0) + '<script defer src="assets/js/soon.js"></script
 swap(h, '<meta charset="utf-8" />', '<meta charset="utf-8" /><style>.mk-soon{width:min(32rem,calc(100vw - 48px));margin:12px auto 0;text-align:left;font:400 17px/1.4 Sora,sans-serif;color:#000}.mk-soon a{display:block;padding:14px 0;border-bottom:1px solid #ddd;color:inherit;text-decoration:none}.mk-soon b{display:block;font-weight:700}.mk-soon a.all{border:0;text-decoration:underline}</style>')
 T['assets/js/soon.js'] = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'soon.js'), encoding='utf-8').read()
 
+# ---------- 7. Leaving a child: since 31 December 2026 Safety says they can be left everywhere but Bletchley, and the National Badminton Centre's page didn't say either way ----------
+# What a parent is told here is what the host's sheet does (mkbeta.co.uk/evening): their phone number, who takes the child home, and nobody else does.
+SIGN = 'sign them in, with your phone number and who’s taking them home. They leave only with that person.'
+yes = 'From 14, yes: ' + SIGN + ' If there’s only one host, we’ll ask you to stay. Under 14s need an adult with them.' if UNDER14 else 'Yes: ' + SIGN
+ask = '<details><summary>Can I drop off under-16s?</summary><p>'
+n, u = 'national-badminton-centre/index.html', 'unity-place/index.html'
+assert 'Under 16s can be dropped off at all-ages sessions, except Bletchley.' in read(h) and 'drop off' not in read(n), 'the rule for under 16s has changed: read Safety first'
+swap(n, '<details><summary>What ages is it for?</summary><p>All ages.</p></details>', '<details><summary>What ages is it for?</summary><p>All ages.</p></details>' + ask + yes + '</p></details>')
+swap(u, ask + 'Yes, once they are signed in with emergency contact details.', ask + yes)
+if UNDER14:
+    swap(h, 'Under 16s can be dropped off at all-ages sessions, except Bletchley.', 'Under 14s need an adult with them. At 14 and 15 they can be signed in and left, except in Bletchley, or if there’s only one host.')
+    swap(h, 'Yes. Once signed-in with emergency contact details', 'From 14, once signed in with emergency contact details. Under 14s need an adult with them')
+    swap(u, 'Under-16s can be dropped off once signed in with emergency contact details.', 'Under-14s need an adult with them. At 14 and 15 they can be signed in and left.')
+    swap(h, '<li>Drop off juniors</li>', '')   # the plan sold leaving a child, which under 14s then can't have
+
 for f in T: open(f, 'w', encoding='utf-8', newline='').write(T[f])
-print('Changed:', ', '.join(T), '| price shown' if TERMS else '| no price yet')
+print('Changed:', ', '.join(T), '| price shown' if TERMS else '| no price yet', '| under 14s stay with an adult' if UNDER14 else '')

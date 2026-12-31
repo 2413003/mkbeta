@@ -1,4 +1,4 @@
-// MK Chess after schools.py: a head asks for a club, a newcomer reads Home, and someone joins, at 390 and 1280px.
+// MK Chess after schools.py: a head asks for a club, a newcomer reads Home, someone joins, and a parent asks if they can leave a child, at 390 and 1280px.
 // In mkchess-site: python3 -I -m http.server 8801 --bind 127.0.0.1 & then: NO_PROXY=127.0.0.1 node test.js [folder for pictures]
 // Prints "clean", or what is wrong. PORT=8802 tests another copy. Nothing is really sent: formsubmit.co is answered inside the test browser.
 const {chromium}=require('playwright');let n=0;const bad=m=>{n++;console.log(m)},dir=process.argv[2],port=process.env.PORT||8801;
@@ -57,6 +57,11 @@ for(const w of [390,1280]){
   if((await box.locator('a').first().evaluate(a=>a.href))!==U+(/^Friday/.test(S[now][0])?'unity-place/':'bletchley/'))bad(w+' evening opens the wrong page');await p.wide(page);if(now.startsWith('2027-01-02'))await p.shot('joined'+page.slice(9),true);}
  p=await start('2027-01-02T10:00:00Z');await p.goto(U+'#coaching');await p.clock.runFor(1500);await p.getByText('Ongoing',{exact:true}).locator('visible=true').first().click();await p.clock.runFor(500);await p.locator('a:visible',{hasText:'Get Pro'}).first().click();await p.clock.runFor(1500);if(!/£\s*9\.99/.test(await p.innerText('#membership-section')))bad(w+' Pro button does not open the plans');
  p=await start('2027-01-02T10:00:00Z');await p.route('**/sessions.js*',r=>r.abort());await p.goto(U+'#thankyoumembership');await p.clock.runFor(1500);if(await p.locator('.mk-soon:visible').count())bad(w+' empty box without the dates');
+ // ---- a parent who wants to leave a child: every venue's page answers, and all say the same as Safety
+ p=await start('2027-01-02T10:00:00Z');await p.goto(U);const safety=await p.evaluate(()=>/Safeguarding Juniors<\/h2><p>([^<]*)/.exec(document.documentElement.innerHTML)[1]),young=/Under 14s need an adult/.test(safety);
+ if(!young&&safety!=='Under 16s can be dropped off at all-ages sessions, except Bletchley.')bad(w+' Safety: '+safety);if(young===await p.evaluate(()=>/<li>Drop off juniors/.test(document.documentElement.innerHTML)))bad(w+' the plan sells leaving a child');
+ for(const [v,want] of [['bletchley',/^No\. A parent or guardian needs to stay/],['national-badminton-centre',young?/^From 14, yes: sign them in.*only one host.*Under 14s need an adult with them\.$/:/^Yes: sign them in, with your phone number and who’s taking them home\. They leave only with that person\.$/],['unity-place',young?/^From 14, yes: sign/:/^Yes: sign them in/]]){
+  await p.goto(U+v+'/');const q=p.locator('.mkp-faq details',{hasText:'Can I drop off under-16s?'});if(await q.count()!==1){bad(w+' '+v+' does not say if a child can be left');continue}await q.locator('summary').click();const a=(await q.locator('p').innerText()).trim();if(!want.test(a))bad(w+' '+v+' says: '+a);await p.wide(v);await q.scrollIntoViewIfNeeded();await p.shot('leave-'+v)}
  p=await start();await p.goto(U+'privacy/');if(!/companies that run [^.]*forms/.test(await p.innerText('main')))bad(w+' privacy');await p.wide('privacy');
 }
 await b.close();console.log(n?n+' wrong':'clean')})();

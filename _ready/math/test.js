@@ -13,7 +13,7 @@ for(const w of [390,1280]){
  const s=await open();await s.goto(AT);let page=await s.innerText('main');ok((await s.innerText('#hero-cap'))==='One from a mock. See where the mark went.'&&await s.locator('[data-mode-to]').count()===2,w+' starts at the dropped mark');for(const [k,x] of [['pair','someone at the table to help'],['teacher','See where the mark went']]){await s.click(`[data-mode-to=${k}]`);ok((await s.innerText('#hero-cap')).includes(x),w+' caption '+k);await s.locator('.hero').screenshot({path:D+w+'-'+k+'.png'})}
  for(const d of await s.locator('.faq summary').all())await d.click();page+=await s.innerText('main');await wide(s,'home');
  for(const x of ['55 minutes','Swap papers','everyone around you','printed and waiting','Sit your paper','Mark it','mark each other'])ok(!page.includes(x),w+' home still says '+x);
- for(const x of ['Fix the ones you dropped','Bring your mock, or a photo of it if school lets you','It isn’t a test','Nobody reads your marks out','They may not be a teacher'])ok(page.includes(x),w+' home lacks '+x);
+ for(const x of ['Fix the ones you dropped','Bring your mock, or a photo of it if school lets you','It isn’t a test','Nobody reads your marks out','They may not be a teacher','leave at the National Badminton Centre and Unity Place. In Bletchley they need to stay'])ok(page.includes(x),w+' home lacks '+x);
  await s.screenshot({path:D+w+'-home.png',fullPage:true});
  // book
  const f=s.locator('#join');await f.locator('[name=student]').fill('Maya');await f.locator('[name=email]').fill('parent@example.com');

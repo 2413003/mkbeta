@@ -28,17 +28,18 @@ h2 { font-size: 28px; }
   .sheet h1 { font: 700 20pt/1.15 var(--font); letter-spacing: -.02em; }
   .sheet .when { margin-top: 1.5mm; font-size: 11.5pt; }
 
-  .sign { width: calc(100% - .4mm); margin-top: 5mm; border-collapse: collapse; table-layout: fixed; }
+  .who { margin: 4.5mm 0 1.5mm; font: 700 12pt/1.2 var(--font); letter-spacing: 0; }
+  .sign { width: calc(100% - .4mm); border-collapse: collapse; table-layout: fixed; }
   .sign th { padding: 0 1.5mm 1.5mm 0; font: 600 9.5pt/1.25 var(--font); text-align: left; vertical-align: bottom; }
-  .sign td { height: 11.2mm; padding: 0 1mm; border: .3mm solid #777; font-size: 8.5pt; white-space: nowrap; }
+  .sign td { height: 10.4mm; padding: 0 1mm; border: .3mm solid #777; font-size: 8.5pt; white-space: nowrap; }
   .sign .ticks { display: flex; justify-content: space-between; }
   .tick::before { content: ''; display: inline-block; width: 3.6mm; height: 3.6mm; margin-right: 1mm; border: .3mm solid #000; vertical-align: -.6mm; }
-  .count { display: flex; gap: 6mm; white-space: nowrap; margin-top: 5mm; font: 600 12pt/1 var(--font); align-items: end; }
-  .count i { display: inline-block; width: 11mm; margin-left: 2mm; border-bottom: .3mm solid #000; }
-  .heard { gap: 3.5mm; margin-top: 6mm; font-size: 9.5pt; white-space: nowrap; } .heard i { width: 8.5mm; margin-left: 1mm; }
+  .count { display: flex; justify-content: space-between; gap: 3mm; white-space: nowrap; margin-top: 5mm; font: 600 11pt/1 var(--font); align-items: end; }
+  .count i { display: inline-block; width: 9mm; margin-left: 1.5mm; border-bottom: .3mm solid #000; }
+  .heard { justify-content: flex-start; gap: 3.5mm; margin-top: 6mm; font-size: 9.5pt; white-space: nowrap; } .heard i { width: 8.5mm; margin-left: 1mm; }
 
-  .p-say { margin-top: 5mm; }
-  .p-say li { display: grid; grid-template-columns: 38mm 1fr; gap: 4mm; padding: 2.3mm 0; border-top: .3mm solid #777; font-size: 14pt; line-height: 1.32; }
+  .p-say { margin-top: 4mm; }
+  .p-say li { display: grid; grid-template-columns: 34mm 1fr; gap: 4mm; padding: 1.9mm 0; border-top: .3mm solid #777; font-size: 13pt; line-height: 1.32; }
   .p-say b { font-weight: 600; }
 
   .mtable .p-say { margin-top: 4mm; } .mtable .p-say li { grid-template-columns: 29mm 1fr; padding: 2mm 0; font-size: 12.3pt; line-height: 1.33; }

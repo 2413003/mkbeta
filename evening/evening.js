@@ -5,7 +5,10 @@
    If those settings don't load, the evening prints without maths. */
 (function () {
   'use strict';
-  var FEED = 'https://mkchess.co.uk/calendar.ics', ROWS = 18;
+  var FEED = 'https://mkchess.co.uk/calendar.ics', YOUNG = 7, REST = 10;   // rows on the sign-in sheet: under 16s, then everyone else
+  /* MK Chess's own rule, from its Safety page (read 31 December 2026): under 16s can be left at all-ages evenings, except here. Never loosen it here first.
+     UNDER14: true once Galen says yes to "under 14s stay with an adult, and nobody is left when there's only one host". It's a safeguarding rule, so it's his. */
+  var STAY = ['Bletchley'], UNDER14 = false;
   var MATHS = 'https://2413003.github.io/mkmath-site/assets/js/config.js';
   // The code on the maths cards: https://mkbeta.co.uk/maths/, 29 squares a side.
   var CODE = 'M0 0h7v1h-7zM8 0h2v1h-2zM12 0h1v1h-1zM15 0h4v1h-4zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h2v1h-2zM13 1h2v1h-2zM16 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h2v1h-2zM14 2h4v1h-4zM19 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM10 3h3v1h-3zM14 3h1v1h-1zM17 3h3v1h-3zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h1v1h-1zM13 4h3v1h-3zM17 4h1v1h-1zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM12 5h1v1h-1zM15 5h1v1h-1zM18 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM14 7h3v1h-3zM19 7h2v1h-2zM0 8h1v1h-1zM2 8h1v1h-1zM6 8h2v1h-2zM10 8h5v1h-5zM20 8h1v1h-1zM23 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM1 9h4v1h-4zM7 9h1v1h-1zM11 9h1v1h-1zM13 9h2v1h-2zM17 9h1v1h-1zM19 9h1v1h-1zM21 9h3v1h-3zM27 9h2v1h-2zM0 10h4v1h-4zM6 10h5v1h-5zM12 10h1v1h-1zM15 10h1v1h-1zM17 10h3v1h-3zM22 10h1v1h-1zM24 10h3v1h-3zM28 10h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM19 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM0 12h1v1h-1zM2 12h2v1h-2zM6 12h3v1h-3zM10 12h2v1h-2zM13 12h1v1h-1zM15 12h2v1h-2zM20 12h1v1h-1zM22 12h2v1h-2zM28 12h1v1h-1zM1 13h2v1h-2zM4 13h2v1h-2zM8 13h1v1h-1zM10 13h2v1h-2zM16 13h1v1h-1zM18 13h3v1h-3zM22 13h2v1h-2zM27 13h2v1h-2zM3 14h2v1h-2zM6 14h1v1h-1zM8 14h1v1h-1zM12 14h3v1h-3zM16 14h1v1h-1zM18 14h2v1h-2zM21 14h3v1h-3zM28 14h1v1h-1zM0 15h4v1h-4zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h2v1h-2zM14 15h3v1h-3zM18 15h1v1h-1zM20 15h2v1h-2zM1 16h2v1h-2zM4 16h3v1h-3zM9 16h1v1h-1zM11 16h4v1h-4zM18 16h2v1h-2zM21 16h3v1h-3zM28 16h1v1h-1zM4 17h1v1h-1zM12 17h3v1h-3zM17 17h1v1h-1zM19 17h2v1h-2zM22 17h2v1h-2zM26 17h3v1h-3zM0 18h3v1h-3zM4 18h3v1h-3zM9 18h2v1h-2zM15 18h1v1h-1zM19 18h2v1h-2zM25 18h1v1h-1zM28 18h1v1h-1zM3 19h1v1h-1zM9 19h5v1h-5zM18 19h3v1h-3zM22 19h1v1h-1zM24 19h1v1h-1zM0 20h7v1h-7zM11 20h3v1h-3zM15 20h4v1h-4zM20 20h6v1h-6zM27 20h1v1h-1zM8 21h3v1h-3zM16 21h1v1h-1zM20 21h1v1h-1zM24 21h3v1h-3zM28 21h1v1h-1zM0 22h7v1h-7zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h3v1h-3zM16 22h3v1h-3zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM28 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h2v1h-2zM12 23h1v1h-1zM14 23h3v1h-3zM20 23h1v1h-1zM24 23h1v1h-1zM27 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM9 24h1v1h-1zM11 24h4v1h-4zM17 24h9v1h-9zM27 24h1v1h-1zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM9 25h2v1h-2zM14 25h1v1h-1zM17 25h1v1h-1zM19 25h3v1h-3zM24 25h4v1h-4zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h4v1h-4zM14 26h2v1h-2zM21 26h1v1h-1zM24 26h1v1h-1zM27 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h2v1h-2zM12 27h2v1h-2zM17 27h1v1h-1zM20 27h1v1h-1zM23 27h1v1h-1zM25 27h1v1h-1zM0 28h7v1h-7zM8 28h5v1h-5zM15 28h3v1h-3zM20 28h1v1h-1zM25 28h1v1h-1zM28 28h1v1h-1z';
@@ -59,22 +62,37 @@
   /* The next evening after tonight that MK Math takes bookings for, or nothing. */
   function maths() { return evenings.slice(chosen + 1).map(mathsAt).filter(function (x) { return x && x.price; })[0] || null; }
 
-  /* A newcomer's first minute is a game, not a form: under 16s are signed in as they arrive, everyone else once they're playing. */
+  /* Whether an under 16 can be left tonight. Without the dates nobody knows where it is, so the sheet has room for it and the host is told the rule. */
+  function canLeave(e) { return !e || STAY.indexOf(e.place) < 0; }
+
+  /* A newcomer's first minute is a game, not a form: under 16s are signed in as they arrive, everyone else once they're playing.
+     Where a child can be left, the sheet says who they go home with, and the host ticks them out. */
   function signIn(e, m, money) {
-    var s = el('article', 'sheet'), t = el('table', 'sign'), head = el('tr'), count = el('p', 'count');
-    s.appendChild(el('h1', '', 'Sign-in'));
-    s.appendChild(el('p', 'when', e ? e.place + ', ' + day(e.from) + ', ' + times(e) + '.' : 'Date and place: ______________________________'));
-    s.appendChild(el('p', 'when', 'Under 16s as they arrive. Everyone else once they’re playing. The host fills this in and keeps it.'));
-    [['Name', 58], ['Emergency phone', 42], ['Under 16: their adult', 48], ['Visit', 40]].forEach(function (c) { var h = el('th', '', c[0]); h.style.width = c[1] + 'mm'; head.appendChild(h); });
-    t.appendChild(head);
-    for (var i = 0; i < ROWS; i++) {
-      var r = el('tr');
-      for (var j = 0; j < 3; j++) r.appendChild(el('td'));
-      var d = el('td'), w = el('div', 'ticks'); ['1st', '2nd', '3+'].forEach(function (x) { w.appendChild(el('span', 'tick', x)); }); d.appendChild(w); r.appendChild(d);
-      t.appendChild(r);
+    var s = el('article', 'sheet'), count = el('p', 'count'), left = canLeave(e);
+    function table(title, rows, cols) {
+      var t = el('table', 'sign'), head = el('tr');
+      s.appendChild(el('h2', 'who', title));
+      cols.forEach(function (c) { var h = el('th', '', c[0]); h.style.width = c[1] + 'mm'; head.appendChild(h); });
+      t.appendChild(head);
+      for (var i = 0; i < rows; i++) {
+        var r = el('tr');
+        cols.forEach(function (c) {
+          var d = el('td');
+          if (c[2]) { var w = el('div', 'ticks'); c[2].forEach(function (x) { w.appendChild(el('span', 'tick', x)); }); d.appendChild(w); }
+          r.appendChild(d);
+        });
+        t.appendChild(r);
+      }
+      s.appendChild(t);
     }
-    s.appendChild(t);
-    ['Came', 'After 6:15', '1st visit', '2nd visit'].concat(m ? 'Maths cards' : []).forEach(function (x) { var n = el('span', '', x); n.appendChild(el('i')); count.appendChild(n); });
+    var VISIT = ['1st', '2nd', '3+'];
+    s.appendChild(el('h1', '', 'Sign-in'));
+    s.appendChild(el('p', 'when', (e ? e.place + ', ' + day(e.from) + ', ' + times(e) + '.' : 'Date and place: ______________________________.') + ' The host keeps this.'));
+    table('Under 16s, as they arrive' + (left ? '' : '. Their adult stays.'), YOUNG, left ?
+      [['Name', 38], ['Their adult', 34], ['Adult’s phone', 32], ['Staying, or who’s taking them home', 38], ['Visit', 34, VISIT], ['Home', 12, [' ']]] :
+      [['Name', 54], ['Their adult', 50], ['Adult’s phone', 44], ['Visit', 40, VISIT]]);
+    table('Everyone else, once they’re playing', REST, [['Name', 86], ['Emergency phone', 62], ['Visit', 40, VISIT]]);
+    ['Came', 'Under 16', 'After 6:15', '1st visit', '2nd visit'].concat(m ? 'Maths cards' : []).forEach(function (x) { var n = el('span', '', x); n.appendChild(el('i')); count.appendChild(n); });
     s.appendChild(count);
     var heard = el('p', 'count heard');   // a tally, not a name: it says what brings people, and whether the poster does
     heard.appendChild(document.createTextNode('First-timers heard from'));
@@ -177,13 +195,15 @@
     s.appendChild(el('p', '', 'One evening a month is free.')); s.appendChild(el('p', '', 'New to chess? We’ll show you how.'));
     var board = ''; for (var i = 0; i < 8; i++) board += 'M' + i + ' ' + (i % 2) + 'h1v1h-1z';   // two rows of a chessboard, to be seen across a room
     s.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 8 2" aria-hidden="true"><path d="' + board + '"/></svg>');
-    end.appendChild(document.createTextNode(e.where + '. All ages, under 16s with an adult. Check it’s on before you set out:'));
+    end.appendChild(document.createTextNode(e.where + '. All ages. ' + (!canLeave(e) ? 'Under 16s with an adult.' : UNDER14 ? 'Under 14s with an adult, and under 16s signed in by one.' : 'Under 16s signed in by an adult.') + ' Check it’s on before you set out:'));
     end.appendChild(el('b', '', 'mkchess.co.uk')); s.appendChild(end);
     return s;
   }
   function build() {
     var e = evenings[chosen], next = evenings.slice(chosen + 1, chosen + 3), pack = $('pack'), m = maths(), now = mathsAt(e), sheet = !!now, lists = now && window.MKFIX ? 3 : 0, money = !!e && date(e.from) <= MONEY_TO;
     var here = e && evenings.slice(chosen + 1).filter(function (x) { return x.place === e.place; })[0];
+    var left = canLeave(e);
+    $('stays').hidden = left; $('left').hidden = $('home').hidden = $('door').hidden = !left; $('tally').hidden = left; $('where').hidden = !!e; $('u14').hidden = !UNDER14;
     $('bye').textContent = next[0] ? 'See you on ' + day(next[0].from) + ' ' + spot(next[0].place) + '?' : 'See you next time?';
     $('cost').textContent = 'Your first evening each month is free. Come to them all for ' + PRICE + ' a month' + (next[0] ? ': the code on your card is how you join.' : '.');
     $('maths').hidden = !m; $('money').hidden = $('done').hidden = !money; $('parents').hidden = !m && !money; $('wall').hidden = !here; $('folder').hidden = $('papers').hidden = $('spares').hidden = $('tonight').hidden = !now;
