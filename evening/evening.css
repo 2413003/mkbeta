@@ -41,9 +41,10 @@ h2 { font-size: 28px; }
   .p-say li { display: grid; grid-template-columns: 38mm 1fr; gap: 4mm; padding: 2.3mm 0; border-top: .3mm solid #777; font-size: 14pt; line-height: 1.32; }
   .p-say b { font-weight: 600; }
 
-  .mtable .p-say { margin-top: 4mm; } .mtable .p-say li { grid-template-columns: 29mm 1fr; padding: 2.2mm 0; font-size: 12.5pt; line-height: 1.35; }
+  .mtable .p-say { margin-top: 4mm; } .mtable .p-say li { grid-template-columns: 29mm 1fr; padding: 2mm 0; font-size: 12.3pt; line-height: 1.33; }
   .mtable .steps { display: grid; gap: 1mm; margin: 2mm 0; } .mtable .steps b { display: inline-block; width: 6mm; font-weight: 700; }
-  .mtable .line { display: block; height: 8mm; border-bottom: .3mm solid #000; }
+  .mtable .count { gap: 4mm; } .mtable .count i { width: 9mm; margin-left: 1.5mm; }
+  .mtable .line { display: block; height: 6.5mm; border-bottom: .3mm solid #000; }
 
   .poster { display: flex; flex-direction: column; height: 250mm; padding: 8mm 4mm 0; }
   .poster h1 { font-size: 76pt; line-height: .98; letter-spacing: -.045em; }

@@ -1,0 +1,17 @@
+/* The maths list and the folder, printed. maths/ prints both, and evening/ prints the list. Maths is set in a serif, as in the exam. */
+.m, .fx { font-family: Georgia, 'Times New Roman', serif; } .m { white-space: nowrap; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; margin: 0 .15em; font-family: Georgia, 'Times New Roman', serif; font-size: .9em; line-height: 1.15; text-align: center; }
+.fr > span { padding: 0 .2em .08em; } .fr > span + span { padding: .1em .2em 0; border-top: .08em solid currentColor; }
+.fig { max-width: 100%; height: auto; margin-top: 8px; } .fig text { font: 14px Georgia, 'Times New Roman', serif; }
+.fx table { margin-top: 10px; border-collapse: collapse; } .fx th, .fx td { min-width: 34px; padding: 3px 9px; border: 1px solid #1d1d1f; font-weight: 400; text-align: center; }
+
+@media print {
+  .fixlist .how { margin: 3mm 0 0; padding: 0; list-style: none; counter-reset: h; font-size: 11.5pt; line-height: 1.35; } .fixlist .how li { counter-increment: h; padding-left: 6mm; text-indent: -6mm; margin-top: .8mm; } .fixlist .how li::before { content: counter(h); display: inline-block; width: 6mm; text-indent: 0; font-weight: 700; }
+  .fixlist .cols { columns: 2; column-gap: 8mm; margin-top: 3mm; }
+  .fixlist section { margin: 0; }
+  .fixlist h2 { margin: 0; padding: 0 0 .8mm; font: 600 9pt/1.2 var(--font); letter-spacing: 0; color: #444; break-after: avoid; } .fixlist section + section h2 { padding-top: 1.6mm; }
+  .fixlist section p { display: grid; grid-template-columns: 8.4mm 1fr; align-items: center; min-height: 7.3mm; padding: .3mm 0; border-top: .2mm solid #999; font-size: 8.5pt; line-height: 1.22; break-inside: avoid; }
+  .fixlist section p > b { font-size: 10pt; text-align: center; padding-right: 2.4mm; } .fixlist strong { display: block; font-weight: 600; font-size: 9pt; }
+  .fixlist .m, .fixlist .fr { font-size: 9.5pt; line-height: 1.1; } .fixlist .m .fr { font-size: 7.5pt; } .fixlist .fr { font-size: 7.5pt; line-height: 1; }
+  .fixlist .after { margin-top: 3mm; font-size: 11.5pt; }
+}

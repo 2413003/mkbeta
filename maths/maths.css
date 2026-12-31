@@ -1,0 +1,42 @@
+/* MK Math's page on MK Beta: what happens at an evening, and the 48 questions to fix at home. Colours and type come from mk.css. */
+#main { max-width: 752px; padding-top: 28px; padding-bottom: 24px; }
+.lede { margin-top: 14px; font-size: clamp(18px, 2.4vw, 21px); line-height: 1.45; color: var(--mute); text-wrap: pretty; }
+.next { margin-top: 28px; padding: 22px 20px; border-radius: 24px; background: var(--blue); color: #fff; }
+.next h2 { font-size: clamp(24px, 5.4vw, 30px); } .next p { margin-top: 8px; text-wrap: pretty; } .next .btn { margin-top: 18px; } .next .small { margin-top: 12px; font-size: 16px; }
+.next :focus-visible { outline-color: #fff; }
+.do { margin-top: 28px; counter-reset: d; }
+.do li { position: relative; min-height: 32px; padding: 3px 0 3px 46px; counter-increment: d; text-wrap: pretty; } .do li + li { margin-top: 12px; }
+.do li::before { content: counter(d); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--wash); color: var(--blue); font: 700 16px/1 var(--font); }
+.plain { margin-top: 20px; color: var(--mute); text-wrap: pretty; }
+.home { margin-top: 64px; } .home > h2 { font-size: clamp(26px, 5vw, 34px); } .home > p { margin-top: 10px; color: var(--mute); }
+.home h3 { margin: 36px 0 8px; }
+.item { border-top: 1px solid var(--line); } .item:last-child { border-bottom: 1px solid var(--line); }
+.item > summary { display: grid; grid-template-columns: 34px minmax(0, 1fr) 20px; align-items: center; min-height: 64px; padding: 10px 0; cursor: pointer; list-style: none; } .item > summary::-webkit-details-marker { display: none; }
+.item > summary > b { color: var(--blue); } .item > summary strong { display: block; font-weight: 600; line-height: 1.35; } .item > summary span span { font-size: 16px; }
+.item > summary > span { color: var(--mute); font-size: 16px; line-height: 1.4; } .item > summary strong { color: var(--ink); font-size: 17px; }
+.item > summary::after { content: ''; width: 9px; height: 9px; margin: 0 4px; border: solid var(--mute); border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-2px, -2px); } .item[open] > summary::after { transform: rotate(225deg) translate(-2px, -2px); }
+.half { padding: 16px 18px 18px; border-radius: 18px; background: var(--panel); } .half + .half { margin-top: 10px; background: var(--wash); } .item .half:last-child { margin-bottom: 20px; }
+.half h4 { margin: 0; font: 600 16px/1.35 var(--font); color: var(--mute); } .half .fx { margin-top: 6px; font-size: 19px; line-height: 1.5; }
+.half ol { margin-top: 12px; padding-top: 4px; border-top: 1px solid #d2d2d7; } .half li { margin-top: 8px; line-height: 1.5; } .half .m { font-size: 1.06em; }
+.half .ans { margin-top: 10px; font-weight: 700; } .half .calc { color: var(--mute); font: 400 16px/1.4 var(--font); }
+.half .btn { margin-top: 14px; } .half .out { margin-top: 12px; font-weight: 700; }
+.host { margin-top: 24px; padding: 18px 20px; border-radius: 18px; background: var(--panel); } .host .btn { margin-top: 12px; }
+#folder { display: none; }
+@media (min-width: 700px) { .next { padding: 30px 32px; } .halves { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .half + .half { margin-top: 0; } .halves { margin-bottom: 20px; } .item .half:last-child { margin-bottom: 0; } }
+
+/* The folder: the list, then four questions to a page, done on the left and one to try on the right, then the answers. */
+@page { size: A4 portrait; margin: 10mm; }
+@media print {
+  .skip, .mkh-host, #main, .foot { display: none !important; }
+  body { font: 10.5pt/1.4 var(--font); color: #000; }
+  #folder { display: block; }
+  .sheet { max-width: 190mm; margin: 0 auto; break-after: page; } .sheet:last-child { break-after: auto; }
+  .sheet h1 { font: 700 20pt/1.15 var(--font); letter-spacing: -.02em; }
+  .fours { display: grid; grid-template-rows: repeat(4, 64mm); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 9mm; align-content: start; padding: 3.2mm 0 2mm; border-top: .3mm solid #000; overflow: hidden; }
+  .row h2 { grid-column: 1 / -1; display: flex; gap: 3mm; margin: 0 0 1.6mm; font: 700 12pt/1.2 var(--font); letter-spacing: 0; } .row h2 small { margin-left: auto; font: 400 9pt/1.4 var(--font); }
+  .row .fx { font-size: 11pt; line-height: 1.36; } .row .fx:has(.fig) { display: flex; justify-content: space-between; gap: 3mm; } .row .fig { flex: none; margin-top: 0; height: 20mm; width: auto; } .row table { margin-top: 1.5mm; font-size: 10pt; } .row th, .row td { padding: .4mm 2.4mm; }
+  .row ol { margin-top: 1.8mm; padding-top: 1mm; border-top: .2mm dashed #777; } .row li { margin-top: 1mm; font-size: 9.8pt; line-height: 1.32; } .row li .m { font-size: 10.6pt; }
+  .row .ans { margin-top: 1.4mm; font-weight: 700; font-size: 10.5pt; } .row .you { padding-left: 6mm; border-left: .2mm solid #999; } .row h3 { font: 600 9pt/1.2 var(--font); margin: 0 0 1mm; letter-spacing: 0; color: #444; }
+  .answers .cols { columns: 2; column-gap: 9mm; margin-top: 5mm; } .answers p { display: grid; grid-template-columns: 9mm 1fr; align-items: center; min-height: 8.6mm; border-top: .2mm solid #999; font-size: 10.5pt; line-height: 1.25; break-inside: avoid; }
+}
