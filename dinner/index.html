@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dinner, hot at your door | MK Food</title>
+<meta name="description" content="One dish, one evening, brought to your door in Milton Keynes.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MK Food">
+<meta property="og:title" content="Dinner, hot at your door">
+<meta property="og:description" content="One dish, one evening, brought to your door in Milton Keynes.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23d63e16'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='16' cy='16' r='5'/%3E%3Ccircle cx='32' cy='16' r='5'/%3E%3Ccircle cx='48' cy='16' r='5'/%3E%3Ccircle cx='16' cy='32' r='5'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3Ccircle cx='48' cy='32' r='5'/%3E%3Ccircle cx='16' cy='48' r='5'/%3E%3Ccircle cx='32' cy='48' r='5'/%3E%3Ccircle cx='48' cy='48' r='5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/sora.woff2" crossorigin>
+<link rel="preconnect" href="https://mkfood.co.uk">
+<link rel="stylesheet" href="../assets/css/mk.css">
+<link rel="stylesheet" href="dinner.css">
+<script src="dinner.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mkh-host"><div class="mkh"><div class="mkh-bar">
+<a class="mkh-brand" href="https://mkfood.co.uk/"><svg viewBox="0 0 13 13" aria-hidden="true" focusable="false"><rect width="13" height="13" rx="3.4"/></svg><span>MK Food</span></a>
+</div></div></header>
+
+<main id="main" class="wrap">
+<p id="wait" role="status" hidden>One moment…</p>
+
+<!-- What someone sees from the link they were sent. The dish, its photo, price, ingredients, allergens and checkouts are read from mkfood.co.uk
+     each time, so the two can't disagree. If any of them can't be read, nothing is sold here and the page sends them there. -->
+<section id="eat" hidden>
+<figure><div class="pic"><img id="photo" alt="" width="1080" height="1080"></div><figcaption>Serving suggestion</figcaption></figure>
+<div class="say">
+<p class="at" id="day"></p>
+<h1 id="dish"></h1>
+<p class="lede" id="when"></p>
+<p class="has" id="contains"></p>
+<div class="buy">
+<div class="step" role="group" aria-label="How many?"><button type="button" id="less" aria-label="One fewer">−</button><output id="n">1</output><button type="button" id="more" aria-label="One more">+</button></div>
+<a class="btn" id="order"></a>
+</div>
+<p class="hint" id="by"></p>
+<ul class="facts">
+<li><b>Cooked by</b><span id="cook"></span></li>
+<li><b>Kitchen</b><span><a href="https://ratings.food.gov.uk/business/1881737">Food hygiene rating 4 out of 5</a></span></li>
+<li><b>In it</b><span id="what"></span></li>
+</ul>
+<details><summary>All the ingredients, and serious allergies</summary><p id="ingredients"></p><p id="allergy"></p></details>
+<div class="btns"><button type="button" class="btn quiet" id="share">Send it to a friend</button></div>
+<p class="hint"><a id="shop">Another dish or day</a></p>
+</div>
+</section>
+
+<section id="off" hidden><h1 id="off-h"></h1><p class="lede" id="off-p"></p><p class="btns"><a class="btn" id="off-a">Go to MK Food</a></p></section>
+
+<!-- For whoever is cooking. It isn't linked from anywhere. -->
+<section id="make" hidden>
+<h1>What’s for dinner?</h1>
+<p class="lede">One dish, one evening, one message. They tap once to order.</p>
+<form id="maker" novalidate>
+<fieldset><legend class="legend">What are you making?</legend><div class="chips" id="dishes"></div></fieldset>
+<label class="field"><span>Which day?</span><select id="days"></select></label>
+<fieldset><legend class="legend">When will you bring it?</legend><div class="chips" id="hours"></div></fieldset>
+<label class="field"><span>Your first name</span><input type="text" id="name" maxlength="20" autocomplete="given-name"><small>They’ll see “Cooked by” and your name. So only send it if you’re cooking.</small></label>
+</form>
+<div id="ready" hidden>
+<label class="field"><span>Your message</span><textarea id="text" readonly></textarea></label>
+<div class="btns"><button class="btn" type="button" id="copy">Copy message</button><a class="btn quiet" id="see" target="_blank" rel="noopener">See what they’ll see</a></div>
+<p class="hint">Send it two days before, to people who live near each other. We think you can reach about five doors while it’s hot.</p>
+</div>
+</section>
+<noscript><p class="lede">This page needs JavaScript. You can order at <a href="https://mkfood.co.uk/">mkfood.co.uk</a>.</p></noscript>
+</main>
+
+<footer class="foot"><div class="wrap">
+<nav aria-label="Footer"><a href="https://mkfood.co.uk/#faq">Help</a><a href="mailto:hello@mkfood.co.uk">Contact us</a><a href="https://mkfood.co.uk/terms">Terms</a><a href="https://mkfood.co.uk/privacy">Privacy</a></nav>
+<p>MK Food, Milton Keynes</p>
+</div></footer>
+</body>
+</html>

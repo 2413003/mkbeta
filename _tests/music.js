@@ -9,7 +9,7 @@ const whens=p=>p.$$eval('.when',e=>e.map(x=>x.childNodes[0].textContent));
 const same=async(p,want,why)=>{const got=await whens(p);ok(JSON.stringify(got)===JSON.stringify(want),why+': '+JSON.stringify(got))};
 for(const w of [320,390,1280]){const p=await open(w,'2026-12-30T14:00:00Z');await p.screenshot({path:`${out}music-${w}.png`,fullPage:true});
  await same(p,['Thursday 7 January, 1:30pm','Wednesday 13 January','Sunday 3 January, 12:30pm','Thursday 14 January, 8:30pm','Today, 8pm','Friday 1 January, 8pm'],w+' 30 Dec');
- ok((await p.locator('.unsure').count())===1&&/3 January[\s\S]*couldn’t confirm/.test(await p.locator('li:has-text("Vaults Bar session")').innerText()),w+' 3 January not flagged');
+ ok((await p.locator('.unsure').count())===2&&/1 January[\s\S]*couldn’t confirm/.test(await p.locator('li:has-text("Band-e-oke")').innerText())&&/3 January[\s\S]*couldn’t confirm/.test(await p.locator('li:has-text("Vaults Bar session")').innerText()),w+' 1 or 3 January not flagged');
  ok(/Sunday 17 January at 10am, £40/.test(await p.innerText('.tips'))&&!/runs workshops/.test(await p.innerText('.tips')),w+' workshop');ok(await p.locator('#old').isHidden(),w+' old already');
  for(const a of await p.$$eval('#list a',e=>e.map(x=>[x.textContent,x.getAttribute('href'),x.getBoundingClientRect().height])))ok(/^(https:\/\/|\.\.\/feedback)/.test(a[1])&&(a[2]>=44||/Book|See/.test(a[0])),w+' link '+a);
  // ---- ask a friend, with a share sheet and without one
