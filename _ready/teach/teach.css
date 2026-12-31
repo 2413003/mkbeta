@@ -1,0 +1,45 @@
+/* MK Teach, on screen and on A4. Colours and type come from mk.css. */
+:root { --blue: #1d1d1f; --blue-deep: #000; }
+main { max-width: 816px; padding-top: 40px; padding-bottom: 72px; }
+.lede { margin: 14px 0 24px; font-size: clamp(18px, 2.4vw, 21px); line-height: 1.45; color: var(--mute); text-wrap: pretty; }
+.sheet { margin-top: 40px; padding: 24px 20px; border: 1px solid var(--line); border-radius: 20px; }
+.sheet h2 { font-size: 34px; }
+.card header { display: flex; align-items: center; gap: 14px; }
+.n { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 22px; }
+.step { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.time { margin-bottom: 8px; color: var(--mute); font-size: 16px; line-height: 1.35; } .time b { margin-right: 8px; color: var(--ink); }
+.big { font-size: 20px; font-weight: 600; line-height: 1.4; text-wrap: pretty; } .big + .big { margin-top: 10px; }
+.help { margin-top: 10px; }
+q { quotes: '“' '”'; }
+.board { width: 100%; height: auto; }
+.board text { font: 600 17px var(--font); text-anchor: middle; fill: var(--mute); }
+.dk { fill: #d4d4da; } .edge { fill: none; stroke: #1d1d1f; stroke-width: 2.5; }
+.w { fill: #fff; stroke: #1d1d1f; stroke-width: 2; stroke-linejoin: round; } .k { fill: #1d1d1f; stroke: #1d1d1f; stroke-width: 2; stroke-linejoin: round; }
+.cut { fill: none; stroke-width: 2; stroke-linecap: round; } .k .cut { stroke: #fff; }
+figcaption { margin-top: 6px; font-size: 16px; line-height: 1.4; }
+.show { display: grid; gap: 18px; } .show figcaption { text-align: center; color: var(--mute); }
+.tries { display: grid; gap: 24px; } .tries span { display: block; color: var(--mute); }
+.can li, .rules li { padding: 7px 0 7px 34px; position: relative; font-weight: 600; } .rules li { padding: 9px 0; font-weight: 400; }
+.can li::before { content: ''; position: absolute; left: 0; top: 9px; width: 20px; height: 20px; border: 2px solid var(--ink); border-radius: 5px; }
+.can + p { margin-top: 8px; } .start .big { margin: 14px 0; } .log p { margin-top: 12px; }
+.log table { width: 100%; margin-top: 16px; border-collapse: collapse; table-layout: fixed; } .log th { padding: 0 4px 6px 0; font-size: 14px; line-height: 1.25; text-align: left; vertical-align: bottom; }
+.log td { height: 40px; border: 1px solid #8a8a8f; } .log .wide { width: 40%; }
+.sum i { display: inline-block; width: 90px; margin-left: 10px; border-bottom: 1px solid var(--ink); }
+@media (max-width: 599px) { #print { width: 100%; } }
+@media (min-width: 600px) {
+  .sheet { padding: 36px; } .step { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 18px; } .time { margin: 0; } .time b { display: block; }
+  .show { grid-template-columns: minmax(0, 1fr) 210px; } .tries { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+}
+/* Each sheet is 190mm wide and under 262mm tall, so it still fits on one page when a phone adds its own margins. */
+@page { size: A4 portrait; margin: 10mm; }
+@media print {
+  #top { display: none; } main { max-width: none; padding: 0; } body { font: 11.5pt/1.4 var(--font); color: #000; }
+  .sheet { width: 190mm; height: 260mm; margin: 0 auto; padding: 0; border: 0; border-radius: 0; break-after: page; overflow: hidden; } .sheet:last-child { break-after: auto; }
+  .sheet h2 { font-size: 30pt; } .n { width: 14mm; height: 14mm; font-size: 20pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; } .dk, .k { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .step { display: grid; grid-template-columns: 27mm minmax(0, 1fr); gap: 4mm; margin-top: 4mm; padding-top: 3.6mm; border-color: #777; } .time { margin: 0; font-size: 11pt; color: #000; } .time b { display: block; font-size: 14pt; }
+  .big { font-size: 14.5pt; line-height: 1.36; } .big + .big { margin-top: 3mm; } .help { margin-top: 2.5mm; }
+  .show { grid-template-columns: minmax(0, 1fr) 50mm; gap: 6mm; } .tries { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5mm; } figcaption { font-size: 11pt; } .tries span, .show figcaption { color: #333; }
+  .can li { padding: 1mm 0 1mm 8mm; } .can li::before { top: 1.6mm; width: 4.4mm; height: 4.4mm; border: .4mm solid #000; border-radius: 1mm; }
+  .rules li { padding: 4mm 0; border-top: .3mm solid #777; font-size: 14pt; } .start .big { margin: 5mm 0 7mm; font-size: 17pt; } .rules b { display: block; }
+  .log table { width: calc(100% - .4mm); } .log td { height: 13mm; border: .3mm solid #777; } .log th { font-size: 10.5pt; } .log p { margin-top: 4mm; }
+}

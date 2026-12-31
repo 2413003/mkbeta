@@ -1,6 +1,13 @@
 # MK Quest (working name)
 
-Being worked up, not open. Nothing is built, on purpose: three questions at the end could still end it. The seven answers and every detail's Yes, No or Unknown are in the "Demand
+Dropped on 31 December 2026, as a plan. Nothing was built. It set its own test the day before: find one young person who'd stopped going to things, went to a table like this in person, and went back. If
+nobody has, drop it. The best sign for it was a 23-year-old for whom a local game was "the first event he is willingly leaving the house to go to". On pages 2 and 3 of [that
+thread](https://www.mumsnet.com/talk/_chat/5170890-dungeons-and-dragons-players-can-anyone-help?page=2) (22 September 2024) he never went: his parent pulled him out before the first session, because players there didn't want a
+beginner. Nobody else on those pages knew of anyone. And the closest study found no less loneliness, even weekly and with trained leaders. [Young Dragons](https://pmc.ncbi.nlm.nih.gov/articles/PMC13531801/) ran the same small groups for 6 to 8
+weeks in ten London schools (2026). Among the 22 pupils matched before and after, loneliness and friends' support didn't change by more than chance. Its good sign is fewer suspensions (30 pupils, no comparison
+group). We could offer only once a month, with nobody leading. Read through a tool's summary. What follows is as it stood.
+
+The seven answers and every detail's Yes, No or Unknown are in the "Demand
 gaps" tab of the MK Engine doc. This is the one-page plan: the evening as the customer lives it, what we'd never do, and why it could fail.
 
 Who it is for: someone of 11 to 15 in Milton Keynes who likes games and has nobody nearby to play with. Some have stopped going to clubs, or to school.

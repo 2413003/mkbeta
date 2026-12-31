@@ -34,7 +34,7 @@ sit a GCSE paper written for them at MK Chess's hosted evenings, mark it, fix it
 
 `_retired/` holds the three closed services, complete with their tests, and isn't published. Each one's old address says
 it has closed. MK Duo is there too: built, tested and dropped before it opened (25 December 2026), so it has no old address.
-MK Done, MK Appeal, MK Start, MK Someone and MK Natter are there as plans only, dropped on 26, 27, 28, 29 and 30 December 2026.
+MK Done, MK Appeal, MK Start, MK Someone, MK Natter and MK Quest are there as plans only, dropped on 26, 27, 28, 29, 30 and 31 December 2026.
 
 ## What is here
 
@@ -150,8 +150,8 @@ MK Done, MK Appeal, MK Start, MK Someone and MK Natter are there as plans only, 
 - `_tests/`: checks to run before every push. Not published either.
 - `_retired/`: closed services, kept whole. Not published.
 - `_ready/<short-name>/`: a service being worked up. Not published. It moves out, and gets its tile, only once Galen has said yes.
-- `_ready/quest/`: MK Quest, the service being worked up now: for someone of 11 to 15 with nobody nearby to play games with, the same table of four and one story that carries on each time.
-  One page, nothing built: the evening minute by minute, who could run the table, how many it needs, and ten reasons it would fail.
+- `_ready/teach/`: MK Teach, the service being worked up now: someone of 14 to 16 who needs somewhere to volunteer for a Duke of Edinburgh's Award teaches a child chess at MK Chess's evenings, and the host signs it off.
+  Its hardest part is built: eleven sheets to print, one card an evening, each adding one kind of piece. `test.js` works out every puzzle's answer and plays each new game 1,000 times with `sim.js`. Four questions in its README could still end it.
 - `_ready/math/evening.py` and `test.js`: a tested change for `mkmath-site`, waiting for a session that can reach that repo. Run it there, then `test.js` and that
   repo's tests, push, then delete both from here. Since 27 December 2026 the paper opens with a sort, not a race: students tick what they can do, ring what
   they don't like the look of, start with one they ticked, and pick which one to fix first. At one college, 48% of the ratings 65 resit students gave a past paper
