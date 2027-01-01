@@ -1,4 +1,4 @@
-/* MK Teach, on screen and on A4. Colours and type come from mk.css. */
+/* Teach someone chess, on screen and on A4. Colours and type come from mk.css. */
 :root { --blue: #1d1d1f; --blue-deep: #000; }
 main { max-width: 816px; padding-top: 40px; padding-bottom: 72px; }
 .lede { margin: 14px 0 24px; font-size: clamp(18px, 2.4vw, 21px); line-height: 1.45; color: var(--mute); text-wrap: pretty; }
@@ -21,10 +21,7 @@ figcaption { margin-top: 6px; font-size: 16px; line-height: 1.4; }
 .tries { display: grid; gap: 24px; } .tries span { display: block; color: var(--mute); }
 .can li, .rules li { padding: 7px 0 7px 34px; position: relative; font-weight: 600; } .rules li { padding: 9px 0; font-weight: 400; }
 .can li::before { content: ''; position: absolute; left: 0; top: 9px; width: 20px; height: 20px; border: 2px solid var(--ink); border-radius: 5px; }
-.can + p { margin-top: 8px; } .start .big { margin: 14px 0; } .log p { margin-top: 12px; }
-.log table { width: 100%; margin-top: 16px; border-collapse: collapse; table-layout: fixed; } .log th { padding: 0 4px 6px 0; font-size: 14px; line-height: 1.25; text-align: left; vertical-align: bottom; }
-.log td { height: 40px; border: 1px solid #8a8a8f; } .log .wide { width: 40%; }
-.sum i { display: inline-block; width: 90px; margin-left: 10px; border-bottom: 1px solid var(--ink); }
+.can + p { margin-top: 8px; } .start .big { margin: 14px 0; }
 @media (max-width: 599px) { #print { width: 100%; } }
 @media (min-width: 600px) {
   .sheet { padding: 36px; } .step { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 18px; } .time { margin: 0; } .time b { display: block; }
@@ -41,5 +38,4 @@ figcaption { margin-top: 6px; font-size: 16px; line-height: 1.4; }
   .show { grid-template-columns: minmax(0, 1fr) 50mm; gap: 6mm; } .tries { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5mm; } figcaption { font-size: 11pt; } .tries span, .show figcaption { color: #333; }
   .can li { padding: 1mm 0 1mm 8mm; } .can li::before { top: 1.6mm; width: 4.4mm; height: 4.4mm; border: .4mm solid #000; border-radius: 1mm; }
   .rules li { padding: 4mm 0; border-top: .3mm solid #777; font-size: 14pt; } .start .big { margin: 5mm 0 7mm; font-size: 17pt; } .rules b { display: block; }
-  .log table { width: calc(100% - .4mm); } .log td { height: 13mm; border: .3mm solid #777; } .log th { font-size: 10.5pt; } .log p { margin-top: 4mm; }
 }

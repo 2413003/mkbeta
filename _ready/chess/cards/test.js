@@ -1,5 +1,5 @@
-/* MK Teach's cards: every puzzle has one right answer and it's the one printed, every new game ends in time and is fair, and the pack prints on 11 sheets.
-   From the top of the repo, with the server in _tests/README.md running: node _ready/teach/test.js */
+/* Teach someone chess: every puzzle has one right answer and it's the one printed, every new game ends in time and is fair, and the pack prints on 10 sheets.
+   From the top of the repo, with the server in _tests/README.md running: node _ready/chess/cards/test.js */
 const {chromium}=require('playwright-core');const fs=require('fs');const {execFileSync}=require('child_process');const S=require('./sim.js');
 const errs=[];const ok=(v,m)=>{if(!v)errs.push(m)};
 const mv=([i,j])=>S.name(i)+S.name(j),same=(got,want,m)=>ok(got.length===1&&got[0]===want,m+': says '+want+', the board says '+(got.join(' or ')||'nothing'));
@@ -15,12 +15,12 @@ const CHECK={ // each kind of question, worked out from the rules
  mate:(b)=>S.legal(b,true).filter(m=>{const n=S.play(b,m);return S.attacked(n,'k',true)&&!S.legal(n,false).length}).map(mv)};
 const castle=b=>{const [e,f,g,h]=['e1','f1','g1','h1'].map(S.at);if(b[e]!=='K'||b[h]!=='R'||b[f]!=='.'||b[g]!=='.')return'no: something’s in the way';if(S.hits(b,e,false))return'no: he’s in check';if(S.hits(b,f,false))return'no: f1';return S.hits(b,g,false)?'no: the bishop sees g1':'yes'};
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});const out='/tmp/mkbeta-shots/';fs.mkdirSync(out,{recursive:true});let C;
-for(const w of [320,390,1280]){const p=await b.newPage({viewport:{width:w,height:844}});p.on('pageerror',e=>errs.push(e.message));await p.addInitScript(()=>{window.print=()=>{window.printed=1}});await p.goto('http://127.0.0.1:8765/_ready/teach/');await p.waitForFunction(()=>window.TEACH);
- ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),w+' sideways');await p.click('#print');ok(await p.evaluate(()=>window.printed),w+' print');ok(await p.locator('.sheet').count()===11,w+' sheets');await p.screenshot({path:out+`teach-${w}.png`,fullPage:true});
+for(const w of [320,390,1280]){const p=await b.newPage({viewport:{width:w,height:844}});p.on('pageerror',e=>errs.push(e.message));await p.addInitScript(()=>{window.print=()=>{window.printed=1}});await p.goto('http://127.0.0.1:8765/_ready/chess/cards/');await p.waitForFunction(()=>window.TEACH);
+ ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),w+' sideways');await p.click('#print');ok(await p.evaluate(()=>window.printed),w+' print');ok(await p.locator('.sheet').count()===10,w+' sheets');await p.screenshot({path:out+`cards-${w}.png`,fullPage:true});
  C=await p.evaluate(()=>window.TEACH.CARDS);
- if(w===390){for(const [n,o] of [['css',{preferCSSPageSize:true}],['phone',{format:'A4',margin:{top:'16mm',bottom:'16mm',left:'10mm',right:'10mm'}}]]){const f=out+`teach-${n}.pdf`;await p.pdf({path:f,...o});ok(/Pages:\s+11\b/.test(execFileSync('pdfinfo',[f]).toString()),n+' is not 11 pages')}
+ if(w===390){for(const [n,o] of [['css',{preferCSSPageSize:true}],['phone',{format:'A4',margin:{top:'16mm',bottom:'16mm',left:'10mm',right:'10mm'}}]]){const f=out+`cards-${n}.pdf`;await p.pdf({path:f,...o});ok(/Pages:\s+10\b/.test(execFileSync('pdfinfo',[f]).toString()),n+' is not 10 pages')}
   await p.setViewportSize({width:718,height:900});await p.emulateMedia({media:'print'});const full=await p.evaluate(()=>[...document.querySelectorAll('.sheet')].filter(s=>s.scrollHeight>s.clientHeight+1||s.lastElementChild.getBoundingClientRect().bottom>s.getBoundingClientRect().bottom).map(s=>s.querySelector('h2').textContent));ok(!full.length,'too full: '+full);
-  const text=execFileSync('pdftotext',['-layout',out+'teach-css.pdf','-']).toString().replace(/\s+/g,' ');for(const x of ['Their grown-up stays in the room, and the host can always see you.','No numbers, no social media.','Tell the host tonight','All ticked? Card 9 next time.','They play chess.','Only what you saw.'])ok(text.includes(x),'not printed: '+x)}
+  const text=execFileSync('pdftotext',['-layout',out+'cards-css.pdf','-']).toString().replace(/\s+/g,' ');for(const x of ['Stay at the table, where the host can see you both.','No numbers, no social media.','Tell the host tonight','All ticked? Card 9, now or next time.','They play chess.'])ok(text.includes(x),'not printed: '+x)}
  await p.close()}
 await b.close();
 // Puzzles

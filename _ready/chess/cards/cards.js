@@ -1,4 +1,5 @@
-/* MK Teach: nine evenings, one more piece each time. Every answer below is checked by test.js, so change a board and run it. */
+/* Teach someone chess: nine cards, one more piece each time, for whoever at an MK Chess evening or a school club meets someone who has never played.
+   Every answer below is checked by test.js, so change a board and run it. */
 (function () {
   'use strict';
   const PP = 'pppppppp/8/8/8/8/PPPPPPPP';
@@ -41,12 +42,12 @@
     { t: 'A whole game', set: `rnbqkbnr/${PP}/RNBQKBNR`,
       show: ['Castling: the king goes two squares towards a rook, and the rook hops over him.', 'Only if neither has moved, nothing’s between them, and he isn’t in check, crossing one or landing in one.'],
       tries: [['4k3/8/8/8/8/8/5PPP/4K2R', 'White', 'castle', 'yes'], ['4k3/4r3/8/8/8/8/5PPP/4K2R', 'White', 'castle', 'no: he’s in check'], ['4k3/8/8/2b5/8/8/6PP/4K2R', 'White', 'castle', 'no: the bishop sees g1']],
-      play: 'Chess, with all the rules. Not over at 7:15? Count: pawn 1, knight 3, bishop 3, rook 5, queen 9. Most points wins.',
+      play: 'Chess, with all the rules. Out of time? Count: pawn 1, knight 3, bishop 3, rook 5, queen 9. Most points wins.',
       stuck: 'They’re stuck for a move? Ask what the other side wants to do.', can: ['Castles', 'Plays a whole game', 'Shakes hands, win or lose'] },
     { t: 'They teach', set: `8/${PP}/8`, first: 'Whichever game they like best.',
-      show: ['Tonight they’re the teacher. Their grown-up sits opposite.', 'They set out the pawns and teach the pawn race. You say nothing.'],
+      show: ['Now they’re the teacher. Somebody who can’t play sits opposite: a parent, or the next beginner.', 'They set out the pawns and teach the pawn race. You say nothing.'],
       tries: [], play: 'Chess, against somebody they’ve never played. The host finds them.',
-      stuck: 'They miss a rule out? Let the grown-up ask.', can: ['Taught somebody else', 'Played someone new', 'Wants to come again'] }
+      stuck: 'They miss a rule out? Let the other one ask.', can: ['Taught somebody else', 'Played someone new', 'Wants to come again'] }
   ];
   const ASK = { take: (p) => p === 'pawn' ? 'Which pawn can take?' : `What can the ${p} take?`, win: () => 'One move wins. Which?', lost: () => 'One move loses a pawn. Which?',
     free: (p) => `The ${p} can take two things. Which one’s safe?`, two: (p) => `Where does the ${p} attack both pawns?`, who: () => 'Black’s in check. What from?',
@@ -73,23 +74,20 @@
     for (let i = 0; i < 8; i++) s += `<text x="${i * 40 + 20}" y="342">${'abcdefgh'[i]}</text><text x="-12" y="${i * 40 + 27}">${8 - i}</text>`;
     return `<svg class="board" viewBox="-24 -3 347 352" role="img" aria-label="${label}">${s}<path class="edge" d="M0 0h320v320H0z"/></svg>`;
   };
-  const row = (time, what, html) => `<div class="step"><p class="time"><b>${time}</b>${what}</p><div>${html}</div></div>`;
+  const row = (what, html) => `<div class="step"><p class="time"><b>${what}</b></p><div>${html}</div></div>`;
   const card = (c, i) => `<section class="sheet card" aria-labelledby="c${i + 1}"><header><b class="n">${i + 1}</b><h2 id="c${i + 1}">${c.t}</h2></header>
-    ${row('6:00', 'Warm up', `<p>${c.first || 'Last time’s game, once more. They set it out.'}</p>`)}
-    ${row('6:15', 'Show', `<div class="show"><div>${c.show.map((x) => `<p class="big">${x}</p>`).join('')}</div><figure>${board(c.set, 'How to set out tonight’s game')}<figcaption>Tonight’s game</figcaption></figure></div>`)}
-    ${c.tries.length ? row('6:25', 'Set these up', `<div class="tries">${c.tries.map(([f, p, k, a], j) => `<figure>${board(f, 'Puzzle ' + (j + 1))}<figcaption>${ASK[k](p)} <span>${say(k, a)}</span></figcaption></figure>`).join('')}</div>`) : ''}
-    ${row('6:40', 'Play', `<p class="big">${c.play}</p><p class="help">${c.stuck}</p>`)}
-    ${row('7:15', 'They can', `<ul class="can">${c.can.map((x) => `<li>${x}</li>`).join('')}</ul><p>${i === 8 ? 'All ticked? They play chess.' : `All ticked? Card ${i + 2} next time. If not, this one again.`}</p>`)}
+    ${row('Start', `<p>${c.first || 'Last card’s game, once more, if that was another day. They set it out.'}</p>`)}
+    ${row('Show', `<div class="show"><div>${c.show.map((x) => `<p class="big">${x}</p>`).join('')}</div><figure>${board(c.set, 'How to set out this game')}<figcaption>The game</figcaption></figure></div>`)}
+    ${c.tries.length ? row('Set these up', `<div class="tries">${c.tries.map(([f, p, k, a], j) => `<figure>${board(f, 'Puzzle ' + (j + 1))}<figcaption>${ASK[k](p)} <span>${say(k, a)}</span></figcaption></figure>`).join('')}</div>`) : ''}
+    ${row('Play', `<p class="big">${c.play}</p><p class="help">${c.stuck}</p>`)}
+    ${row('They can', `<ul class="can">${c.can.map((x) => `<li>${x}</li>`).join('')}</ul><p>${i === 8 ? 'All ticked? They play chess.' : `All ticked? Card ${i + 2}, now or next time. If not, this one again.`}</p>`)}
     </section>`;
   const start = `<section class="sheet start" aria-labelledby="s"><h2 id="s">Before you start</h2>
     <p class="big">If you can play a whole game of chess, you can do this.</p><ul class="rules">
-    <li><b>Two of you, two of them, one table.</b> At 6:40 they play each other.</li><li><b>They move the pieces.</b> You keep your hands off.</li><li><b>Show it once.</b> Then let them try.</li>
-    <li><b>Never say it’s easy.</b> If it isn’t for them, they’ll stop asking.</li><li><b>Ask before you tell.</b> <q>What could take that?</q> beats <q>Don’t go there.</q></li><li><b>Stay at the table.</b> Their grown-up stays in the room, and the host can always see you.</li>
+    <li><b>Two beginners are easier than one.</b> They play each other, and you help both.</li><li><b>They move the pieces.</b> You keep your hands off.</li><li><b>Show it once.</b> Then let them try.</li>
+    <li><b>Never say it’s easy.</b> If it isn’t for them, they’ll stop asking.</li><li><b>Ask before you tell.</b> <q>What could take that?</q> beats <q>Don’t go there.</q></li><li><b>Is it a child?</b> Stay at the table, where the host can see you both.</li>
     <li><b>First names only.</b> No numbers, no social media.</li><li><b>Worried about something?</b> Tell the host tonight, however small.</li></ul></section>`;
-  const log = `<section class="sheet log" aria-labelledby="l"><h2 id="l">What you did</h2><p>One line an evening. The host signs it before you go.</p>
-    <table><thead><tr><th>Date</th><th>Hours</th><th>Card</th><th class="wide">One thing they can do now</th><th>Host</th></tr></thead><tbody>${'<tr><td></td><td></td><td></td><td></td><td></td></tr>'.repeat(12)}</tbody></table>
-    <p class="sum"><b>Hours in all</b><i></i></p><p>Host: write the report from this page, tonight if it’s their last evening. Only what you saw.</p></section>`;
-  document.getElementById('pack').innerHTML = start + CARDS.map(card).join('') + log;
+  document.getElementById('pack').innerHTML = start + CARDS.map(card).join('');
   document.getElementById('print').addEventListener('click', () => window.print());
   window.TEACH = { CARDS };
 }());

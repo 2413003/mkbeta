@@ -1,7 +1,13 @@
 # MK Teach (working name)
 
-Being worked up, not open. The hardest part is built and tested: eleven sheets that let a teenager who can play chess teach a child who can't. Four questions at the end could still end it. The seven answers and
-every detail's Yes, No or Unknown are in the "Demand gaps" tab of the MK Engine doc.
+Dropped on 1 January 2027, as a service. It had to pass two tests it set itself the day before. It half passed the first and failed the second. DofE asks for "an average of 1 hour a week", so three evenings a month can add up. But "at Bronze level, activities are
+usually weekly" ([its page on time](https://dofe.org/do/timescales/), updated August 2026), and a leader would decide each time. Then nobody was found who had sent a child of primary age to be taught anything by a teenager. On one page
+where somebody asks exactly that ([Mumsnet](https://www.mumsnet.com/talk/am_i_being_unreasonable/5596451-would-you-pay-a-young-person-to-tutor-your-primary-child-if-they-had-no-professional-teaching-experience-or-even-teaching-assistant-experience),
+November 2026, page 1 of 4, 21 people), about nine would or might, five wouldn't, and nobody had. Three had used a sixth former or a student to help with GCSEs, and two of them say it went well. On an [old page about cheap piano
+lessons](https://www.mumsnet.com/talk/extra_curricular_activities/896942-Is-there-an-affordable-way-for-children-to-learn-piano) (January 2010, 9 people) nobody had either. Read through a tool's summary. So the teenager would have sat there with
+nobody to teach. Two pages are thin, and if a parent at MK Chess ever asks for a teenager to teach their child, open this again.
+
+The cards were the good part, and they stay: they're for anyone at an MK Chess evening or a school club who meets someone who has never played, in `_ready/chess/cards/`. The times, the page of hours and the report came off. What follows is as it stood.
 
 Who it is for: someone of 14 to 16 doing a Duke of Edinburgh's Award (DofE), who can play a game of chess and needs somewhere to volunteer.
 Their parent's problem: "Charity shops have said no because of her age" ([Mumsnet](https://www.mumsnet.com/talk/am_i_being_unreasonable/5445051-to-be-frustrated-by-dofe-requirements?page=2), November 2025).
