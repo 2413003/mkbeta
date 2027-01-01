@@ -43,12 +43,13 @@
 </div>
 <p class="hint" id="by"></p>
 <ul class="facts">
-<li><b>Cooked by</b><span id="cook"></span></li>
+<li><b>Cooked</b><span id="cook"></span></li>
 <li><b>Kitchen</b><span><a href="https://ratings.food.gov.uk/business/1881737">Food hygiene rating 4 out of 5</a></span></li>
 <li><b>In it</b><span id="what"></span></li>
 </ul>
 <details><summary>All the ingredients, and serious allergies</summary><p id="ingredients"></p><p id="allergy"></p></details>
 <div class="btns"><button type="button" class="btn quiet" id="share">Send it to a friend</button></div>
+<p class="hint" id="next"></p>
 <p class="hint"><a id="shop">Another dish or day</a></p>
 </div>
 </section>
@@ -62,13 +63,17 @@
 <form id="maker" novalidate>
 <fieldset><legend class="legend">What are you making?</legend><div class="chips" id="dishes"></div></fieldset>
 <label class="field"><span>Which day?</span><select id="days"></select></label>
+<fieldset><legend class="legend">When will you cook it?</legend><div class="chips">
+<label class="chip"><input type="radio" name="cook" value="day" checked><span>That day</span></label>
+<label class="chip"><input type="radio" name="cook" value="before"><span>Before, then heat it</span></label>
+</div></fieldset>
 <fieldset><legend class="legend">When will you bring it?</legend><div class="chips" id="hours"></div></fieldset>
-<label class="field"><span>Your first name</span><input type="text" id="name" maxlength="20" autocomplete="given-name"><small>They’ll see “Cooked by” and your name. So only send it if you’re cooking.</small></label>
+<label class="field"><span>Your first name</span><input type="text" id="name" maxlength="20" autocomplete="given-name"><small>They’ll see who cooked it, and when. So only send it if that’s true.</small></label>
 </form>
 <div id="ready" hidden>
 <label class="field"><span>Your message</span><textarea id="text" readonly></textarea></label>
 <div class="btns"><button class="btn" type="button" id="copy">Copy message</button><a class="btn quiet" id="see" target="_blank" rel="noopener">See what they’ll see</a></div>
-<p class="hint">Send it two days before, to people who live near each other. We think you can reach about five doors while it’s hot.</p>
+<p class="hint">Send it once, two days before, to people who live near each other. We think you can reach about five doors while it’s hot. Next week, only send it to people who bought one or asked.</p>
 </div>
 </section>
 <noscript><p class="lede">This page needs JavaScript. You can order at <a href="https://mkfood.co.uk/">mkfood.co.uk</a>.</p></noscript>
