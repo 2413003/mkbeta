@@ -98,12 +98,12 @@
     heard.appendChild(document.createTextNode('First-timers heard from'));
     ['Friend', 'Meetup', 'Search', 'Social', 'Poster', 'Other'].forEach(function (x) { var n = el('span', '', x); n.appendChild(el('i')); heard.appendChild(n); });
     s.appendChild(heard);
-    if (money) {
-      var did = el('p', 'count heard');
-      did.appendChild(document.createTextNode('Money cards'));
-      ['Taken', 'Finished'].forEach(function (x) { var n = el('span', '', x); n.appendChild(el('i')); did.appendChild(n); });
-      s.appendChild(did);
-    }
+    var did = el('p', 'count heard');   // whether regulars want to be asked at all
+    [['Regulars', 'Asked', 'Said yes']].concat(money ? [['Money cards', 'Taken', 'Finished']] : []).forEach(function (g) {
+      did.appendChild(document.createTextNode(g[0]));
+      g.slice(1).forEach(function (x) { var n = el('span', '', x); n.appendChild(el('i')); did.appendChild(n); });
+    });
+    s.appendChild(did);
     return s;
   }
   function sayIt() {
@@ -138,9 +138,21 @@
     s.appendChild(count);
     return s;
   }
-  function cards(next, gratis) {
+  /* For a regular the host has just asked, so nobody new is on their own while the host is at the door or the maths table. It asks for one evening, and a new person can read it too. */
+  function regular() {
+    var c = el('div', 'card'), h = el('h2', '', 'Tonight: you and'), end = el('p', 'end'), w = el('span');
+    h.appendChild(el('i')); c.appendChild(h);
+    [['Play them first', 'At their speed. Never played? Just kings and pawns.'], ['Then find them their next game', 'Someone near their level. Say both names.'], ['7:15: swap names', 'Put yours on their card, for next time.']].forEach(function (x) {
+      var p = el('p'); p.appendChild(el('b', '', x[0])); p.appendChild(document.createTextNode(x[1])); c.appendChild(p);
+    });
+    w.appendChild(el('b', '', 'Just for tonight, and thank you')); w.appendChild(el('span', '', 'Enjoyed it? Tell the host: volunteers come free.'));
+    end.appendChild(w); c.appendChild(end);
+    return c;
+  }
+  /* Eight to a sheet. The last sheet ends with two for regulars, so they cost no paper. */
+  function cards(next, gratis, last) {
     var s = el('article', 'sheet cards');
-    for (var i = 0; i < 8; i++) {   // eight to a sheet
+    for (var i = 0; i < (last ? 6 : 8); i++) {
       var c = el('div', 'card'), h = el('h2', '', 'Next game: you and'), end = el('div', 'end'), w = el('div');
       h.appendChild(el('i')); c.appendChild(h);
       next.forEach(function (e, n) { var p = el('p'); p.appendChild(el('b', '', day(e.from) + ', ' + times(e))); p.appendChild(document.createTextNode(n && place(e) === place(next[0]) ? 'Same place' : place(e))); c.appendChild(p); });
@@ -150,6 +162,7 @@
       w.appendChild(el('b', '', 'Every evening, ' + PRICE + ' a month')); w.appendChild(el('span', '', 'Scan, or mkchess.co.uk'));
       end.appendChild(w); c.appendChild(end); s.appendChild(c);
     }
+    if (last) { s.appendChild(regular()); s.appendChild(regular()); }
     return s;
   }
   /* For a parent the host has just spoken to. Nobody we read found help through a leaflet, so these are handed over, never left out. */
@@ -206,14 +219,14 @@
     $('stays').hidden = left; $('left').hidden = $('home').hidden = $('door').hidden = !left; $('tally').hidden = left; $('where').hidden = !!e; $('u14').hidden = !UNDER14;
     $('bye').textContent = next[0] ? 'See you on ' + day(next[0].from) + ' ' + spot(next[0].place) + '?' : 'See you next time?';
     $('cost').textContent = 'Your first evening each month is free. Come to them all for ' + PRICE + ' a month' + (next[0] ? ': the code on your card is how you join.' : '.');
-    $('maths').hidden = !m; $('money').hidden = $('done').hidden = !money; $('parents').hidden = !m && !money; $('wall').hidden = !here; $('folder').hidden = $('papers').hidden = $('spares').hidden = $('tonight').hidden = !now;
-    $('sheets').textContent = ['Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven'][(m ? 1 : 0) + (sheet ? 1 : 0) + lists + (here ? 1 : 0) + (money ? 1 : 0)] + ' sheets of A4: sign-in, what to say, ' + (sheet ? 'the maths table, ' : '') + (lists ? 'three maths lists, ' : '') + (here ? 'a poster, ' : '') + 'and cards to cut out: 16 chess' + (m ? ', 8 maths' : '') + (money ? ', 4 money' : '') + '.';
+    $('maths').hidden = !m; $('money').hidden = $('done').hidden = !money; $('parents').hidden = !m && !money; $('wall').hidden = !here; $('folder').hidden = $('papers').hidden = $('spares').hidden = $('tonight').hidden = $('away').hidden = !now; $('given').hidden = !next.length;
+    $('sheets').textContent = ['Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven'][(m ? 1 : 0) + (sheet ? 1 : 0) + lists + (here ? 1 : 0) + (money ? 1 : 0)] + ' sheets of A4: sign-in, what to say, ' + (sheet ? 'the maths table, ' : '') + (lists ? 'three maths lists, ' : '') + (here ? 'a poster, ' : '') + 'and cards to cut out: 14 chess, 2 for regulars' + (m ? ', 8 maths' : '') + (money ? ', 4 money' : '') + '.';
     pack.textContent = '';
     pack.appendChild(signIn(e, m, money)); pack.appendChild(sayIt());
     if (sheet) pack.appendChild(mathsTable(e, money));
     for (var l = 0; l < lists; l++) pack.appendChild(window.MKFIX.list());
     if (here) pack.appendChild(poster(here));
-    if (next.length) for (var i = 0; i < 2; i++) pack.appendChild(cards(next, free()));
+    if (next.length) for (var i = 0; i < 2; i++) pack.appendChild(cards(next, free(), i));
     if (m) pack.appendChild(mathsCards(m));
     if (money) pack.appendChild(moneyCards());
   }
