@@ -31,8 +31,10 @@
 <p class="lede" id="lede">With families you already know. Clubs too.</p>
 <details class="alone" id="nobody"><summary>Nobody to share with?</summary>
 <ul>
-<li><h2>A bus for £1.20</h2><p>On most buses here, with the council’s All in 1 card for ages 5 to 18. The card costs £3 and can take 10 working days to come. From 1 January a single is £2 at most without it, on buses in the national scheme.</p>
+<li><h2>A bus for £1.20</h2><p>On most buses here, with the council’s All in 1 card for ages 5 to 18. The card costs £3 and can take 10 working days to come. Until then a single is £2 at most on most Arriva journeys, and on other buses in the national scheme.</p>
 <a href="https://getaroundmk.org.uk/on-board/bus-tickets/all-in-one">Get the card</a></li>
+<li><h2>New bus times</h2><p>Arriva’s routes and times here change on Sunday 3 January 2027. Check yours before you set out.</p>
+<a href="https://www.milton-keynes.gov.uk/highways/bus-rail-and-taxis/bus-timetables-and-maps">Bus times and maps</a></li>
 <li><h2>No bus stop near?</h2><p>MK Connect is a shared minibus, £1.20 with the same card. Monday to Saturday, 6am to 8pm. The wait can be half an hour or more. Its terms say under 14s need an adult with them.</p>
 <a href="tel:+441908252526">Ring 01908 252526</a></li>
 <li><h2>Far from school?</h2><p>The bus may be free if your nearest school with a place is over 3 miles away, or 2 if your child is under 8. A low income, an unsafe walk or a disability can count too.</p>
@@ -49,12 +51,15 @@
 <fieldset class="runs" id="school"><legend class="sr">Which runs do you share?</legend>
 <div class="chips"><label class="chip"><input type="checkbox" id="run-am" checked><span>To school</span></label><label class="chip"><input type="checkbox" id="run-pm" checked><span>Home</span></label></div>
 <div class="when five on" id="mine" role="group" aria-label="Which days do you share?"></div>
+<p class="hint" id="start">A day each to start. Tap to add more.</p>
 <button class="btn quiet small" type="button" id="one" hidden>Start with one day each</button></fieldset>
 <fieldset class="runs" id="club" hidden><legend class="sr">The club</legend>
 <input type="text" id="what" maxlength="20" autocomplete="off" autocapitalize="none" placeholder="Football, swimming…" aria-label="Which club, if you like">
 <p class="hint">Tap its days.</p>
 <div class="when seven on" id="on"></div></fieldset>
-<p class="hint" id="off">Tap off the days each family can’t do.</p>
+<div class="say" id="say" hidden><h2>Ask first, in person if you can</h2><p><q id="words"></q></p>
+<p class="who-to">Not sure who to ask? Your child knows who lives near.</p></div>
+<p class="hint" id="off"></p>
 <div id="families"></div>
 <button class="btn quiet small" type="button" id="add">Add a family</button>
 </form>
@@ -76,7 +81,6 @@
 </div>
 
 <div class="small">
-<p id="ask">Not sure who to ask? Your child knows who lives near.</p>
 <p>You take the children yourselves. MK Ride doesn’t provide or check drivers, or anyone else. Names stay in the link you send, so we never see them.</p>
 </div>
 </main>

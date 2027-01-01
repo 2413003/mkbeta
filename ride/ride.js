@@ -8,8 +8,10 @@
   var $ = function (id) { return document.getElementById(id); };
   var all = function (n) { return new Array(n).fill(true); };
   var fam = function () { return { name: '', kids: 1, seats: 3, can: { am: all(5), pm: all(5) }, club: { am: all(7), pm: all(7) } }; };
-  /* club: lifts to a club, not the school run. walk: the school run on foot, so no seats to fill. days: the school days they share. on: the club's days. split: one takes, one collects. from: the first date, or null for the next one. */
-  var state = { club: false, walk: false, am: true, pm: true, days: all(5), on: all(7).map(function () { return false; }), split: false, what: '', from: null, undated: false, fams: [fam(), fam()] }, week = null;
+  /* A day for each family, spread over the week: the smallest fair ask, so it's where the page starts. */
+  var spread = function (n) { var on = { 2: [1, 3], 3: [0, 2, 4], 4: [0, 1, 3, 4] }[n] || SCHOOL; return all(5).map(function (v, d) { return on.indexOf(d) >= 0; }); };
+  /* club: lifts to a club, not the school run. walk: the school run on foot, so no seats to fill. days: the school days they share. each: still a day each, so another family gets a day too. on: the club's days. split: one takes, one collects. from: the first date, or null for the next one. */
+  var state = { club: false, walk: false, am: true, pm: true, days: spread(2), each: true, on: all(7).map(function () { return false; }), split: false, what: '', from: null, undated: false, fams: [fam(), fam()] }, week = null;
 
   /* ---------- Dates: whole days since 1 January 1970, so clocks changing never moves one ---------- */
   function today() { var d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; }
@@ -41,7 +43,8 @@
       var kind = data[0], skip = [0, 2, 3, 5, 4, 4][kind], rows = data.slice(skip, skip + MOST), club = kind === 3;
       if (!skip || rows.length < 2) return null;
       var runs = club ? 3 : num(data[1], 1, 3, 3), on = club ? num(data[2], 0, 127, 0) : 0;
-      return { club: club, walk: kind === 5, am: !!(runs & 1), pm: !!(runs & 2), days: unbits(kind > 3 ? num(data[3], 0, 31, 31) : 31, 5), on: unbits(on, 7), split: club && data[1] === 1, what: club ? String(data[4] || '').slice(0, 20) : '',
+      var days = club ? spread(rows.length) : unbits(kind > 3 ? num(data[3], 0, 31, 31) : 31, 5);
+      return { club: club, walk: kind === 5, am: !!(runs & 1), pm: !!(runs & 2), days: days, each: club || rows.length < MOST && bits(days) === bits(spread(rows.length)), on: unbits(on, 7), split: club && data[1] === 1, what: club ? String(data[4] || '').slice(0, 20) : '',
         from: day(data[club ? 3 : 2]), undated: kind === 1, fams: rows.map(function (r) {
           var f = fam(), most = club ? 127 : 31;
           f.name = String(r[0] || '').slice(0, 20); f.kids = num(r[1], 1, 5, 1); f.seats = num(r[2], 1, 6, 3);
@@ -83,7 +86,7 @@
         card.classList.add('can-go');
         var x = el('button', 'gone'); x.type = 'button'; x.setAttribute('aria-label', 'Remove ' + label(i));
         x.innerHTML = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg>';
-        x.onclick = function () { state.fams.splice(i, 1); families(); changed(); $('add').focus(); };
+        x.onclick = function () { state.fams.splice(i, 1); dayEach(); families(); changed(); $('add').focus(); };
         card.append(x);
       }
       if (!state.walk) {
@@ -106,7 +109,8 @@
       host.append(card);
     });
     $('add').hidden = state.fams.length >= MOST;
-    $('off').hidden = !rows().length;
+    $('off').hidden = !shared().length;
+    $('off').textContent = ($('cols').classList.contains('back') ? '' : 'They said yes? ') + (rows().length ? 'Tap off the days anyone can’t do.' : 'Add your names.');
   }
   function dayButton(n, words, on, tap) {
     var b = el('button', '', DAYS[n].slice(0, n === 0 || n === 2 || n === 4 ? 1 : 2));
@@ -129,11 +133,13 @@
     $('run-am').checked = state.am; $('run-pm').checked = state.pm;
     $('split-yes').checked = state.split; $('split-no').checked = !state.split;
     $('what').value = state.what;
-    var pick = function (id, n, on) { $(id).append(dayButton(n, LONG[n], function () { return on[n]; }, function () { on[n] = !on[n]; families(); changed(); })); };
+    var pick = function (id, n, on) { $(id).append(dayButton(n, LONG[n], function () { return on[n]; }, function () { on[n] = !on[n]; if (on === state.days) state.each = false; families(); changed(); })); };
     $('on').textContent = $('mine').textContent = '';
     DAYS.forEach(function (d, n) { pick('on', n, state.on); });
     SCHOOL.forEach(function (n) { pick('mine', n, state.days); });
   }
+
+  function dayEach() { if (state.each && !state.club) { state.days = spread(state.fams.length); controls(); } }
 
   var between = function (lo, hi) { return lo === hi ? String(lo) : lo + (hi - lo > 1 ? ' to ' : ' or ') + hi; };
   function headline(w) {
@@ -202,6 +208,8 @@
   function draw() {
     $('table').classList.toggle('dated', state.club);
     if (state.club) drawClub(); else drawSchool();
+    var words = $('table').hidden ? '' : saying();
+    $('say').hidden = !words; $('words').textContent = words;
     $('from').value = new Date(starts() * 864e5).toISOString().slice(0, 10);
     tell();
   }
@@ -237,9 +245,34 @@
     $('tally').hidden = !w.drivers.length || headline(w) !== 'Your week';
     $('table').hidden = !w.drivers.length;
     $('same').hidden = $('split').hidden = true;
-    $('one').hidden = shared().length <= state.fams.length;
+    $('one').hidden = shared().length <= state.fams.length; $('start').hidden = !state.each;
     $('from-row').hidden = !w.slots.some(function (s) { return s.who && s.who.length > 1; });
     fitting(w, w.fits.some(Boolean));
+  }
+
+  /* ---------- What to say at the school gate ---------- */
+  /* Asking is the hard part, and friends say yes far more often face to face. So it starts with what you'd do for them, and lets them say no. */
+  function saying() {
+    var two = state.fams.length === 2, free = ' It’s fine to say no.', w = week, what = state.club ? state.what.trim() || 'the club' : school(), ask;
+    if (state.club) {
+      if (w.empty.length) return '';
+      var all1 = function (a, b) { return two && w.dates.every(function (x) { return x.who[0] === a && x.who[1] === b; }); };
+      if (state.split) ask = all1(0, 1) ? 'Shall I take them to ' + what + ', and you bring them back?' : all1(1, 0) ? 'Could you take them to ' + what + ', if I bring them back?' : 'Shall we share lifts to ' + what + '?';
+      else ask = 'Shall we take turns driving to ' + what + '?' + (w.dates[0].who[0] === 0 ? ' I’ll go first.' : '');
+      return ask + free;
+    }
+    if (w.empty) return '';
+    var days = function (f, r) { return shared().filter(function (n) { return w.slots.every(function (s) { return s.day !== n || (r && s.run !== r) || (s.who.length === 1 && s.who[0] === f); }); }); };
+    var on = function (a) { a = a.map(function (n) { return LONG[n] + 's'; }); return ' on ' + (a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' : '') + a[a.length - 1]; };
+    var mine = days(0), theirs = days(1), n = shared().length, both = runs().length === 2, go = state.am ? 'take' : 'bring', to = both ? '' : state.am ? ' to school' : ' home';
+    if (two && mine.length + theirs.length === n) {
+      if (!theirs.length) ask = 'Shall I ' + go + ' yours' + to + on(mine) + '?';
+      else if (!mine.length) return 'Could you ' + go + ' mine' + to + on(theirs) + ', just to try? What could I do for you in return?' + free;
+      else ask = 'Shall I ' + go + ' yours' + to + on(mine) + ', and you ' + go + ' mine' + on(theirs) + '?';
+    } else if (two && both && days(0, 'am').length === n && days(1, 'pm').length === n) ask = 'Shall I take them to school' + on(shared()) + ', and you bring them home?';
+    else if (two && both && days(1, 'am').length === n && days(0, 'pm').length === n) ask = 'Shall I bring them home' + on(shared()) + ', and you take them to school?';
+    else return 'Shall we try sharing ' + what + (whole(w) && w.low.concat(w.high).every(function (x) { return x === 2; }) ? ', a day each' : '') + '?' + free;
+    return ask + ' Just to try.' + free;
   }
 
   /* ---------- What gets sent ---------- */
@@ -255,10 +288,11 @@
       var on = DAYS[MKWeek.weekday(x.date)] + ' ' + dated(x.date) + ': ', name = function (d) { return d === undefined ? 'nobody yet' : label(d); };
       return on + (state.split ? name(x.who[0]) + ' takes, ' + name(x.who[1]) + ' collects' : name(x.who[0]));
     });
-    return ['Shall we try sharing lifts to ' + what + '? ' + fair, lines.join('\n') + '\nand so on.',
+    return ['Shall we try sharing lifts to ' + what + '? ' + fair + ' It’s fine to say no.', lines.join('\n') + '\nand so on.',
       agree('who steps in if someone’s ill, how long we wait, car seats', w.share),
       'See it or change it: ' + HOME + '#' + pack()].join('\n\n');
   }
+  function school() { var by = state.walk ? 'walk' : 'run'; return runs().length === 2 ? 'the school ' + by : state.am ? 'the ' + by + ' to school' : 'the ' + by + ' home from school'; }
   function message() {
     if (state.club) return clubMessage();
     var w = week, two = runs().length === 2, lines = [];
@@ -274,9 +308,8 @@
       else if (two) lines.push(d + ': to school ' + say(am) + '. Home ' + say(pm));
       else lines.push(d + ': ' + say(am || pm));
     });
-    var by = state.walk ? 'walk' : 'run', what = two ? 'the school ' + by : state.am ? 'the ' + by + ' to school' : 'the ' + by + ' home from school';
     var fair = same ? 'We’d each ' + verb() + ' ' + (whole(w) || state.walk ? each(w) : between(w.low[0], w.high[0])) + ' a week instead of ' + (whole(w) ? w.runs / 2 : w.runs) + ', on the same days every week.' : 'It’s the same days every week.';
-    return ['Shall we try sharing ' + what + '? ' + fair, lines.join('\n'),
+    return ['Shall we try sharing ' + school() + '? ' + fair + ' It’s fine to say no.', lines.join('\n'),
       agree('who steps in if someone’s ill, how long we wait, club days, ' + (state.pm ? 'telling school who collects, ' : '') + (state.walk ? 'how they cross roads' : 'car seats'), w.high),
       'See it or change it: ' + HOME + '#' + pack()].join('\n\n');
   }
@@ -317,15 +350,16 @@
     if (got) state = got;
     if (got && history.state && history.state.mine) got = null;                // their own plan, after a reload
     if (got) {
+      state.each = state.club;                                                  // these days were chosen: adding a family moves none of them
       $('title').textContent = !state.club ? 'Your school ' + (state.walk ? 'walk' : 'run') : state.what.trim() ? 'Your lifts to ' + state.what.trim() : 'Your lifts';
-      $('lede').textContent = 'Happy? Say yes in your chat. If not, change it and send it back.';
+      $('lede').textContent = 'Happy? Say yes in your chat. Or change it and send it back. It’s fine to say no.';
       $('send').textContent = 'Send it back';
     }
-    $('cols').classList.toggle('got', !!got);
-    $('send').hidden = $('ask').hidden = $('nobody').hidden = !!got; $('change').hidden = !got;
+    $('cols').classList.toggle('got', !!got); $('cols').classList.toggle('back', !!got);
+    $('send').hidden = $('nobody').hidden = !!got; $('change').hidden = !got;
     controls(); families(); draw();
   }
-  ['school', 'walk', 'club'].forEach(function (k) { $('for-' + k).onchange = function () { state.club = k === 'club'; state.walk = k === 'walk'; state.from = null; controls(); families(); changed(); }; });
+  ['school', 'walk', 'club'].forEach(function (k) { $('for-' + k).onchange = function () { state.club = k === 'club'; state.walk = k === 'walk'; state.from = null; controls(); dayEach(); families(); changed(); }; });
   ['no', 'yes'].forEach(function (k) { $('split-' + k).onchange = function () { state.split = k === 'yes'; families(); changed(); }; });
   $('what').oninput = function () { state.what = this.value; changed(); };
   $('what').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); this.blur(); } };
@@ -342,12 +376,10 @@
       families(); changed();
     };
   });
-  $('one').onclick = function () {               // a day for each family, spread over the week
-    var on = { 2: [1, 3], 3: [0, 2, 4], 4: [0, 1, 3, 4] }[state.fams.length] || SCHOOL;
-    state.days = all(5).map(function (v, n) { return on.indexOf(n) >= 0; });
-    controls(); families(); changed(); $('mine').querySelector('[aria-pressed="true"]').focus();
+  $('one').onclick = function () {
+    state.each = true; dayEach(); families(); changed(); $('mine').querySelector('[aria-pressed="true"]').focus();
   };
-  $('add').onclick = function () { state.fams.push(fam()); families(); changed(); $('name-' + (state.fams.length - 1)).focus(); };
+  $('add').onclick = function () { state.fams.push(fam()); dayEach(); families(); changed(); $('name-' + (state.fams.length - 1)).focus(); };
   $('who').onsubmit = function (e) { e.preventDefault(); };
   $('send').onclick = send;
   $('change').onclick = function () { $('cols').classList.remove('got'); $('send').hidden = false; $('change').hidden = true; tell(); $('who').scrollIntoView(); $(state.club ? 'for-club' : state.walk ? 'for-walk' : 'for-school').focus({ preventScroll: true }); };

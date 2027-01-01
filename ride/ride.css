@@ -17,7 +17,7 @@ h1 { font-size: clamp(36px, 10vw, 72px); letter-spacing: -.04em; }
 .alone li h2 { font-size: 19px; line-height: 1.3; letter-spacing: -.01em; }
 .alone li p { margin: 6px 0 8px; font-size: 16px; line-height: 1.5; text-wrap: pretty; }
 .alone li a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 16px; text-underline-offset: 4px; }
-.hint { margin: 16px 0 12px; font-size: 16px; color: var(--mute); }
+.hint { margin: 16px 0 12px; font-size: 16px; color: var(--mute); text-wrap: pretty; }
 
 .runs { margin-top: 12px; }
 
@@ -30,6 +30,12 @@ h1 { font-size: clamp(36px, 10vw, 72px); letter-spacing: -.04em; }
 .seg input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
 #what { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 48px; padding: 0 14px; border: 1px solid #c7c7cc; border-radius: 12px; background: #fff; font: 600 17px/1.3 var(--font); }
 #what::placeholder { font-weight: 400; color: var(--mute); opacity: 1; }
+
+/* What to say to them, before anything is filled in or sent. */
+.say { margin-top: 20px; padding: 16px; border-radius: 22px; background: var(--wash); }
+.say h2 { font: 600 16px/1.3 var(--font); letter-spacing: 0; }
+.say p { margin-top: 8px; font: 700 21px/1.35 var(--font); letter-spacing: -.01em; text-wrap: pretty; }
+.say .who-to { font: 400 16px/1.45 var(--font); letter-spacing: 0; }
 
 /* One card for each family, in its own colour. */
 .fam { --c: #fde3a0; position: relative; margin-bottom: 12px; padding: 14px; border-radius: 22px; background: var(--panel); }
@@ -58,7 +64,7 @@ h1 { font-size: clamp(36px, 10vw, 72px); letter-spacing: -.04em; }
 .when.on button { text-decoration: none; color: var(--ink); }
 .when.on button[aria-pressed="true"] { color: #fff; }
 #mine { margin: 12px 0; }
-#one { margin: 0; }
+#one, #start { margin: 0; }
 .full { margin-top: 10px; color: var(--red); font-weight: 600; font-size: 15px; }
 
 /* The week. */
@@ -76,6 +82,7 @@ td.turns { background: var(--panel); }
 .dated th:first-child { width: 92px; }
 #same { color: var(--mute); }
 #split { margin-top: 14px; }
+
 .from { display: flex; align-items: center; gap: 12px; margin-top: 14px; font: 600 16px/1.2 var(--font); }
 .from input { min-height: 44px; padding: 0 12px; border: 1px solid #c7c7cc; border-radius: 12px; background: #fff; color: var(--ink); font: 500 16px/1.2 var(--font); }
 .week .err { margin: 14px 0 0; }
@@ -83,11 +90,10 @@ td.turns { background: var(--panel); }
 .sent { margin-top: 12px; font-weight: 600; font-size: 16px; }
 textarea { width: 100%; height: 220px; margin-top: 12px; padding: 12px; border: 1px solid #c7c7cc; border-radius: 12px; font: 400 15px/1.45 var(--font); }
 .small { display: grid; gap: 10px; max-width: 40em; margin-top: 32px; color: var(--mute); font-size: 16px; }
-#ask { color: var(--ink); font-weight: 600; }
 .foot { margin-top: 56px; }
 
 /* Opened from a link someone sent: only the week, until they want to change it. */
-.got .who, .got #split, .got .from { display: none; }
+.got .who, .got #split, .got .from, .back .say { display: none; }
 .got .week { max-width: 620px; width: 100%; }
 
 @media (min-width: 900px) {

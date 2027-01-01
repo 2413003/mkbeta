@@ -17,7 +17,7 @@ for(const w of [390,1280]){const phone=w===390,c=await b.newContext({viewport:{w
  if(dir)await p.screenshot({path:`${dir}/front-${w}.png`,fullPage:true});
  await f.locator('#nobody summary').click();await p.waitForTimeout(400);if(!await f.locator('#nobody li').last().isVisible())bad(w+' "Nobody to share with?" does not open');
  [out,inn]=await high();if(out<inn||out>inn+40)bad(`${w} with that open, the frame is ${out} high for ${inn}`);if(dir)await p.screenshot({path:`${dir}/front-nobody-${w}.png`,fullPage:true});await f.locator('#nobody summary').click();
- await f.locator('#one').click();await f.locator('#name-0').fill('Priya');await f.locator('#name-1').fill('Tom');await f.locator('#send').click();await f.locator('#sent').waitFor();
+ if(!/Shall I take yours on Tuesdays/.test(await f.locator('#words').textContent()))bad(w+' no words to ask with');await f.locator('#name-0').fill('Priya');await f.locator('#name-1').fill('Tom');await f.locator('#send').click();await f.locator('#sent').waitFor();
  const text=await f.locator('body').evaluate(()=>window.got[0]||'');if(!/^Shall we try sharing the school run\?/.test(text)||!/https:\/\/mkbeta\.co\.uk\/ride\/#/.test(text))bad(w+' sent: '+text);
  await p.waitForTimeout(300);[out,inn]=await high();if(out<inn||out>inn+40)bad(`${w} after sending, the frame is ${out} high for ${inn}`);
  for(const [h,t] of [['safety','Safety Policies'],['environment','Environmental impact'],['pricing','Pricing'],['about','About'],['contact','Contact'],['privacy','Privacy']]){await p.goto(U+'#'+h);await p.waitForTimeout(200);
