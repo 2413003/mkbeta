@@ -46,8 +46,9 @@
   function late(s) { var t = s.start.split(':'), m = t[0] * 60 + +t[1] + LATE; return 'Can’t make ' + (t[0] % 12 || 12) + (t[1] === '00' ? '' : ':' + t[1]) + '? Come by ' + (Math.floor(m / 60) % 12 || 12) + ':' + ('0' + m % 60).slice(-2) + '.'; }
   function gone(o) { var t = o.session.start.split(':'), n = new Date(); return +n > +new Date(o.date.getFullYear(), o.date.getMonth(), o.date.getDate(), t[0], +t[1] + LATE); }
   function price(o) { return M().freeTo && M().dateKey(o.date) <= M().freeTo ? 'Free' : M().prices.session; }
+  function at(s) { return (s.address.indexOf(s.place) < 0 ? s.place + ', ' : '') + s.venue + ', ' + s.address; }   // the building's own name, then the room
   function where(o) {
-    var s = o.session, p = line(s.venue + ', ' + s.address + '. ' + (s.how || '') + ' '), a = el('a', 'map', 'Map');
+    var s = o.session, p = line(at(s) + '. ' + (s.how || '') + ' '), a = el('a', 'map', 'Map');
     a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((s.address.indexOf(s.place) < 0 ? s.place : s.venue) + ', ' + s.address); p.appendChild(a); return p;
   }
   function utc(o, t) {   // the same moment, as calendars want it: an hour earlier once the clocks go forward
@@ -57,7 +58,7 @@
   function calendar(o) {
     var s = o.session, safe = function (x) { return x.replace(/([,;\\])/g, '\\$1'); };
     return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MK Math//EN', 'BEGIN:VEVENT', 'UID:' + M().dateKey(o.date) + '@mkbeta.co.uk', 'DTSTAMP:' + utc(o, s.start), 'DTSTART:' + utc(o, s.start), 'DTEND:' + utc(o, s.end),
-      'SUMMARY:MK Math: fix your mock', 'LOCATION:' + safe(s.venue + ', ' + s.address), 'DESCRIPTION:' + safe('Say you’re here for maths. ' + late(s) + ' mkbeta.co.uk/maths'), 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
+      'SUMMARY:MK Math: fix your mock', 'LOCATION:' + safe(at(s)), 'DESCRIPTION:' + safe('Say you’re here for maths. ' + late(s) + ' mkbeta.co.uk/maths'), 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
   }
   function show() {
     var o = picked(); $('going').hidden = !o; $('not').hidden = !!o; form.querySelector('.err').hidden = true;
