@@ -126,11 +126,11 @@
       ['Not in there?', 'Look it up together at corbettmaths.com, and write what it was: <i class="line"></i>'],
       ['Their adult', 'Staying? <q>Come and play a game. They’ll be fine here.</q> ' + (money ? 'Or a money card. ' : '') + 'Only at this table if the student asks.'],
       ['6:20', 'Look in. Stuck? <q>Try another ring. We’ll do that one together.</q>'],
-      ['6:50 to 7:15', 'Sit with them. <q>Which ring shall we do now?</q> They pick it, and they hold the pen. You don’t need to know the maths.' +
+      ['6:50 to 7:15', 'Sit with them. Just come in? Ring one together first. <q>Which ring shall we do now?</q> They pick it, and they hold the pen. You don’t need to know the maths.' +
         '<span class="steps"><span><b>1</b><q>Read it to me.</q></span><span><b>2</b><q>What do they want?</q></span><span><b>3</b><q>Show me your first line.</q> Nothing? Uncover one line of the page.</span><span><b>4</b><q>Cover it up. Now do the one beside it.</q></span></span>' +
         'Count to ten before you speak. Not sure either? Say so, and read it together.'],
       ['7:20', 'Quietly: <q>What can you do now that you couldn’t at six? Tick its ring.</q> Then: <q>What nearly put you off coming?</q> <i class="line"></i>'],
-      ['Going home', '<q>Keep your list. One a day, at mkbeta.co.uk/maths. Still stuck? Bring it back.</q> Booked? Give them their paper too. The folder stays here.'],
+      ['Going home', '<q>Keep your list. One a day, at mkbeta.co.uk/maths. Still stuck? Bring it back.</q> Printed them a paper? Give them that too. The folder stays here.'],
       ['Their adult', '<q>No need to explain any of it. Just ask which one they’re doing today.</q>']
     ].forEach(function (x) { var r = el('li'), p = el('p'); r.appendChild(el('b', '', x[0])); p.innerHTML = x[1]; r.appendChild(p); list.appendChild(r); });
     s.appendChild(list);

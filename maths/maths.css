@@ -1,9 +1,19 @@
 /* MK Math's page on MK Beta: what happens at an evening, and the 48 questions to fix at home. Colours and type come from mk.css. */
 #main { max-width: 752px; padding-top: 28px; padding-bottom: 24px; }
 .lede { margin-top: 14px; font-size: clamp(18px, 2.4vw, 21px); line-height: 1.45; color: var(--mute); text-wrap: pretty; }
-.next { margin-top: 28px; padding: 22px 20px; border-radius: 24px; background: var(--blue); color: #fff; }
-.next h2 { font-size: clamp(24px, 5.4vw, 30px); } .next p { margin-top: 8px; text-wrap: pretty; } .next .btn { margin-top: 18px; } .next .small { margin-top: 12px; font-size: 16px; }
-.next :focus-visible { outline-color: #fff; }
+.when { display: flex; width: fit-content; max-width: 100%; align-items: center; min-height: 44px; margin-top: 18px; padding: 8px 18px; border-radius: 22px; background: var(--wash); color: var(--blue); font-weight: 600; line-height: 1.35; text-decoration: none; }
+.when:hover { background: var(--square); }
+.next { margin-top: 28px; padding: 22px 18px; border-radius: 24px; background: var(--blue); color: #fff; }
+.next h2 { font-size: clamp(24px, 5.4vw, 30px); } .next legend { padding: 0; } .next a:not(.btn) { font-weight: 600; } .next .small { font-size: 16px; line-height: 1.45; text-wrap: pretty; }
+.one-box, #going { display: grid; gap: 18px; } .dates { display: grid; gap: 8px; margin-top: 16px; }
+.date { position: relative; display: block; } .date input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.date span { display: grid; gap: 1px; height: 100%; min-height: 52px; padding: 9px 16px; align-content: center; border: 2px solid rgba(255, 255, 255, .45); border-radius: 16px; line-height: 1.35; } .date strong { font-weight: 700; }
+.date:hover span { border-color: #fff; } .date input:checked + span { border-color: #fff; background: #fff; color: var(--ink); } .date input:focus-visible + span { outline: 3px solid #fff; outline-offset: 3px; }
+#spot span { display: block; text-wrap: pretty; } #spot span + span { margin-top: 8px; }
+.next .field > span { font-size: 17px; } .next input, .next textarea { color: var(--ink); } .next .field textarea { min-height: 76px; }
+.next .err { margin: 0; padding: 10px 14px; border-radius: 12px; background: #fff; } .next .btn { width: 100%; }
+.two { display: grid; gap: 14px; } .done { outline: 0; } .done p { margin-top: 10px; text-wrap: pretty; } .done .btns { margin-top: 20px; }
+.after { margin-top: 18px; } .after p { margin-bottom: 12px; overflow-wrap: anywhere; }
 .do { margin-top: 28px; counter-reset: d; }
 .do li { position: relative; min-height: 32px; padding: 3px 0 3px 46px; counter-increment: d; text-wrap: pretty; } .do li + li { margin-top: 12px; }
 .do li::before { content: counter(d); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--wash); color: var(--blue); font: 700 16px/1 var(--font); }
@@ -22,7 +32,7 @@
 .half .btn { margin-top: 14px; } .half .out { margin-top: 12px; font-weight: 700; }
 .host { margin-top: 24px; padding: 18px 20px; border-radius: 18px; background: var(--panel); } .host .btn { margin-top: 12px; }
 #folder { display: none; }
-@media (min-width: 700px) { .next { padding: 30px 32px; } .halves { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .half + .half { margin-top: 0; } .halves { margin-bottom: 20px; } .item .half:last-child { margin-bottom: 0; } }
+@media (min-width: 700px) { .next { padding: 30px 32px; } .next .btn { width: auto; min-width: 200px; justify-self: start; } .two { grid-template-columns: 1fr 1fr; } .dates { grid-template-columns: 1fr 1fr; } .halves { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .half + .half { margin-top: 0; } .halves { margin-bottom: 20px; } .item .half:last-child { margin-bottom: 0; } }
 
 /* The folder: the list, then four questions to a page, done on the left and one to try on the right, then the answers. */
 @page { size: A4 portrait; margin: 10mm; }

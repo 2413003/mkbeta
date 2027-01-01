@@ -30,7 +30,7 @@ MK Languages). A service belongs here only if all of these are true:
 - It beats every online and local option its customer has, and the README can say on what: price, results, ease or enjoyment.
 
 So MK goes deep on one service at a time. That is now MK Math: at MK Chess's hosted evenings, students bring the GCSE mock they've already sat and fix
-the questions they dropped. Its page is `maths/` here. Booking, dates and prices are in its own repo, `2413003/mkmath-site`.
+the questions they dropped. Its page and its booking are `maths/` here. Dates, prices and rules are in `assets/js/config.js` in its own repo, `2413003/mkmath-site`.
 
 `_retired/` holds the three closed services, complete with their tests, and isn't published. Each one's old address says
 it has closed. MK Duo is there too: built, tested and dropped before it opened (25 December 2026), so it has no old address.
@@ -71,13 +71,18 @@ MK Done, MK Appeal, MK Start, MK Someone, MK Natter and MK Quest are there as pl
   plan it. We don't suggest a walking bus: 12 of 26 in Hertfordshire had stopped by May 2002, and 9 of those 12 were short of volunteers (UCL, 2003). On foot it asks for no children and no seats, and the message lists how they
   cross roads instead of car seats. It doesn't say how many children one adult can walk with. By car or on foot, the message now lists telling school who collects: 6 of 18 people on one page said a school wants to be told (Mumsnet, 2017).
   All read through a tool's summary. The bar is in the MK Ride tab.
-- `maths/`: MK Math, since 31 December 2026, and where the MK Beta tile and the maths cards lead. It says what happens at an evening, gives the next one people can book (from mkmath-site's settings), and has 48 kinds of question to
+- `maths/`: MK Math, since 31 December 2026, and where the MK Beta tile and the maths cards lead. It says what happens at an evening, takes the booking for any evening that's open (from mkmath-site's settings), and has 48 kinds of question to
   fix at home: one done line by line, one like it to try. `maths/#folder` prints the same 48 as a folder for the maths table, 14 sheets, once. `fix.js` holds the questions, all our own; `_tests/maths.js` works every answer
   out again. Why: MK Math opened with a silent paper, which is free at home and is what anxious students fear. On four Mumsnet pages about a bad mock or a child struggling with maths (January 2024 to July 2026, first pages, 34 people answering, a few on more
   than one page), 8 say go through the paper and fix what was dropped, 10 say do more past papers, 8 say a little every day, and 7 a tutor. Nobody asked for another marked test in a room. So the student's own mock is the starting point, and three
   rings is the evening's work, so nobody is asked to list all they can't do. Against it: on another page (December 2025) 6 of 13 people say schools keep mock papers, for the exam boards' sake or under Ofqual's guidance on keeping evidence, though some allow a photo or
   a copy. So it says "if school lets you", and works without one. One mother says her daughter won't talk about her mock. No student has told us they want this. Read through a tool's summary. The list, the three rings and the folder are our own
   idea, not tested. The host counts who brought a mock and how many rings were fixed, and writes down what wasn't in the folder: add those questions next.
+  Booking moved here on 1 January 2027. It was on the older site, which asked for a tier and a grade, promised a printed paper and described 55 silent minutes, so somebody afraid of a test read "it isn't a test" here and met one a tap later. It asks for an
+  evening, a first name and an email. Nobody needs the grade on the night. "I can't make these" asks what would suit, and sends no name and no email. Why all the evenings show, the place, a map, who to speak to and "come by 6:45": of 1,024 first-year students
+  in Ireland who didn't use their college's free maths help, 49% said they didn't need it, 29% that the times didn't suit, 18% that they didn't know where it was and 12% that they were embarrassed or afraid (survey February 2011, published 2013; people could
+  give more than one reason). They're older, at college, and answering in a lecture, so it's a guide, not proof. Reminders were left out: in a trial of 3,779 students resitting GCSEs, weekly texts made no difference to who came or passed (EEF, 2020).
+  Sent by `site.js`, like every form here, so FormSubmit's one activation covers it. An evening can be booked until 45 minutes after it starts, when the chess host leaves the door.
 - `evening/`: for whoever hosts an MK Chess evening, not for customers: it isn't linked, listed or in the sitemap. It prints a sign-in sheet, what
   to say, and a card for each player with the next two evenings and room for the name of someone to play again. Club members who make a friend, or
   whom staff speak to face to face, are far less likely to cancel (25 December 2026; the evidence is in the MK Chess tab). The ticks on the sign-in
@@ -174,11 +179,9 @@ MK Done, MK Appeal, MK Start, MK Someone, MK Natter and MK Quest are there as pl
 - `_ready/<short-name>/`: a service being worked up. Not published. It moves out, and gets its tile, only once Galen has said yes.
 - `_ready/teach/`: MK Teach, the service being worked up now: someone of 14 to 16 who needs somewhere to volunteer for a Duke of Edinburgh's Award teaches a child chess at MK Chess's evenings, and the host signs it off.
   Its hardest part is built: eleven sheets to print, one card an evening, each adding one kind of piece. `test.js` works out every puzzle's answer and plays each new game 1,000 times with `sim.js`. Four questions in its README could still end it.
-- `_ready/math/evening.py` and `test.js`: a tested change for `mkmath-site`, waiting for a session that can reach that repo. Run it there, then `test.js` and that
-  repo's tests, push, then delete both from here. Rewritten on 31 December 2026: that site still sells 55 silent minutes and swapping papers. This makes it say what `maths/` says, turns its papers into practice to take home, and leaves
-  one host sheet, ours. It sets `helper: true` in that `config.js`, so the page promises someone at the table every evening. `evening.py adults` also says people who have left school can come, once Galen says yes.
-  It also says under 16s can be left at the National Badminton Centre, as MK Chess now does.
-  The older change, which kept a 33-minute paper, is in this repo's history at 5291e0d.
+- `_ready/math/front.py` and `test.js`: a tested change for `mkmath-site`, waiting for a session that can reach that repo. Run it there, then `test.js` and that
+  repo's own tests (delete the ones about its front page), and update its README. Its front page becomes a link to `maths/`, so there is one description of an evening, not two. The host's page, the papers and `config.js` stay. It sets `helper: true` in that
+  `config.js`, so `maths/` and the cards promise someone at the table every evening. It replaced `evening.py`, which rewrote the whole front page to match `maths/` (1 January 2027).
 - `_ready/pets/ask.patch` and `test.js`: the same for `mkpets` (`git apply ask.patch` there). The live page takes requests for walks, visits and classes, "every day, even Christmas",
   with nobody on record to do them. This takes the requests off and says who to ask: a message to send a friend, the nurses at the nearest vets, then sitters already here, and for walks the
   Parks Trust's own list of licensed walkers. Until 29 December 2026 the plan was two paid people on each estate. Against it: Rover's Milton Keynes page shows sitters at about £12 a visit, one

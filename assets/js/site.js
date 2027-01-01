@@ -130,7 +130,7 @@
         post(form.dataset.kind || kind, email, text).then(function () { form.reset(); send.textContent = form.dataset.done || 'You’re on the list'; if (done) { q('.one-box').hidden = true; done.hidden = false; done.focus({ preventScroll: true }); } question(); },
           function () {
             var mail = ''; try { mail = mailto(); } catch (x) { /* no link then: the copy button still carries the message */ }
-            send.disabled = false; send.textContent = sendWords;
+            send.disabled = false; send.textContent = form.dataset.send || sendWords;
             fallback(text, mail ? 'That didn’t send. Send it from your email app instead, or copy your message and email it to ' : 'That didn’t send. Copy your message and email it to ', mail, true);
           });
         return;

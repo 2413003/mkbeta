@@ -18,8 +18,11 @@
 <link rel="stylesheet" href="../assets/css/mk.css">
 <link rel="stylesheet" href="sheets.css">
 <link rel="stylesheet" href="maths.css">
+<script src="../config.js" defer></script>
+<script src="../assets/js/mk.js" defer></script>
 <script src="fix.js" defer></script>
 <script src="maths.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -33,19 +36,37 @@
 
 <div class="host" id="host" hidden><p><b>For the host.</b> Print the folder once and keep it. It’s 14 sheets of A4, one side: the list, 12 pages of questions, and the answers.</p><button class="btn" type="button" id="print">Print the folder</button></div>
 
-<section class="next" id="next" aria-labelledby="next-h" hidden>
-<h2 id="next-h"></h2>
-<p id="next-p"></p>
-<a class="btn light" href="https://2413003.github.io/mkmath-site/#join">Book a place</a>
-<p class="small">Booking asks for a grade, so there’s a practice paper for you to take home. “Not sure” is fine.</p>
-</section>
+<a class="when" id="when" href="#book" hidden></a>
 
 <ol class="do">
+<li>Say you’re here for maths. The host shows you to the table.</li>
 <li>Tick some questions you can do. Ring three you’d like to fix.</li>
 <li>See how one’s done. Cover it up. Do one like it.</li>
 <li>Fixed it? Tick its ring. Keep your list, and start there next time.</li>
 </ol>
-<p class="plain">It isn’t a test, and nobody reads your marks out. <span id="help" hidden>Someone sits with you for the hard ones. </span>Bring a friend if you like. Your parent can play chess.</p>
+<p class="plain">It isn’t a test, and nobody reads your marks out. <span id="help" hidden>Someone sits with you for the hard ones. </span>It’s new, so there may only be a few of you. Bring a friend if you like. Your parent can play chess.</p>
+
+<section class="next on-blue" id="book" aria-labelledby="book-h" hidden>
+<form class="join" id="form" novalidate aria-labelledby="book-h" data-send="Book" data-question="off" data-email="optional">
+<div class="one-box">
+<fieldset id="dates" data-label="Evening"><legend><h2 id="book-h">Which evening?</h2></legend></fieldset>
+<div id="going">
+<p id="spot" aria-live="polite"></p>
+<div class="two">
+<label class="field"><span>Student’s first name</span><input name="name" data-label="Student" autocomplete="off" autocapitalize="words" enterkeyhint="next"></label>
+<label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" enterkeyhint="send"></label>
+</div>
+<p class="small">Under 16? Ask a parent or guardian to book. We’ll only email if something changes.</p>
+</div>
+<label class="field" id="not" hidden><span>What would suit you?</span><textarea name="suit" rows="2" data-label="Would suit" placeholder="A day, a time or a place"></textarea></label>
+<p class="err" role="alert" hidden></p>
+<button class="btn light">Book</button>
+</div>
+<div class="done" id="done" tabindex="-1" hidden></div>
+<div class="after" hidden><p></p><button type="button" class="btn quiet small">Copy message</button></div>
+</form>
+</section>
+<p class="plain" id="who" hidden>It’s run by MK Chess. <a class="link" href="https://mkchess.co.uk/#safety">How it keeps under 16s safe</a>. We use what you send only for MK Math, and it reaches us through FormSubmit. <a class="link" href="../privacy/">Privacy</a></p>
 
 <section class="home" aria-labelledby="home-h">
 <h2 id="home-h">Fix one now</h2>
@@ -58,7 +79,7 @@
 <div id="folder" aria-hidden="true"></div>
 
 <footer class="foot"><div class="wrap">
-<nav aria-label="Footer"><a href="https://2413003.github.io/mkmath-site/">All dates</a><a href="../feedback/?about=Math">Feedback</a><a href="../">MK Beta</a></nav>
+<nav aria-label="Footer"><a href="../feedback/?about=Math">Feedback</a><a href="../">MK Beta</a></nav>
 <p>MK, Milton Keynes. The questions are our own.</p>
 </div></footer>
 </body>
