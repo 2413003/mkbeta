@@ -1,7 +1,12 @@
 # MK Kind (working name)
 
-Being worked up, not open. This is the one-page plan: the evening as the customer lives it, what we'd never do, and why it could fail. Nothing is built yet, on purpose: two facts at the end could end it, and both are
-cheap to look for. The seven answers and every detail's Yes, No or Unknown are in the "Demand gaps" tab of the MK Engine doc.
+Dropped on 2 January 2027, as a plan. Nothing was built. It set its own two tests the day before, and had to pass both. It passed the first: [Oakgrove Primary's pupils](https://www.oakgrove.school/pupils-take-action-to-fill-festive-shoeboxes-for-homeless/)
+collected and filled over 100 shoeboxes, and Milton Keynes's Winter Night Shelter took them (December 2020; the page doesn't say the shelter had asked). It failed the second: nobody was found who went back. The [charity's own
+report](https://www.thefundingnetwork.org.uk/sites/default/files/Family%20Volunteering%20Club%20impact%20report.pdf) to a funder (undated, after December 2024) counts 150 people reached and doesn't say whether any came twice. [NCVO](https://www.ncvo.org.uk/news-and-insights/news-index/volunteering-family-affair/5-what-effect-outcomes-family-volunteering-families-and-organisations/)
+(September 2020) met families who kept up a regular job together, which isn't an evening like this, and says that if a child loses interest "whole families may decide not to continue participating". One more search found nobody.
+Against dropping it: the charity went from 4 programmes to 9, so somebody wants it. If a charity here ever asks MK for families, open this again. Read through a tool's summary. What follows is as it stood.
+
+The seven answers and every detail's Yes, No or Unknown were in the "Demand gaps" tab of the MK Engine doc.
 
 Who it is for: a parent in Milton Keynes who wants to volunteer with their child, aged about 5 to 11.
 Their problem: most places "only accept teenagers" ([Mumsnet](https://www.mumsnet.com/talk/primary/3687148-volunteering-for-8-year-old?page=1), September 2019, page 1 of 2).

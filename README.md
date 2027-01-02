@@ -34,7 +34,7 @@ the questions they dropped. Its page and its booking are `maths/` here. Dates, p
 
 `_retired/` holds the three closed services, complete with their tests, and isn't published. Each one's old address says
 it has closed. MK Duo is there too: built, tested and dropped before it opened (25 December 2026), so it has no old address.
-MK Done, MK Appeal, MK Start, MK Someone, MK Natter, MK Quest and MK Teach are there as plans only, dropped on 26, 27, 28, 29, 30 and 31 December 2026 and 1 January 2027.
+MK Done, MK Appeal, MK Start, MK Someone, MK Natter, MK Quest, MK Teach and MK Kind are there as plans only, dropped one a day from 26 December 2026 to 2 January 2027.
 
 ## What is here
 
@@ -202,8 +202,8 @@ MK Done, MK Appeal, MK Start, MK Someone, MK Natter, MK Quest and MK Teach are t
 - `_tests/`: checks to run before every push. Not published either.
 - `_retired/`: closed services, kept whole. Not published.
 - `_ready/<short-name>/`: a service being worked up. Not published. It moves out, and gets its tile, only once Galen has said yes.
-- `_ready/kind/`: MK Kind, the service being worked up now, a plan only: parents and their children finish something a Milton Keynes charity has asked for, side by side, at one of MK Chess's evenings, and somebody from the charity takes
-  it away that night. Sessions like it elsewhere, 90 minutes long and free, are "often fully booked", says the charity that runs them (April 2025). Three of the reasons in its README could still end it.
+- `_ready/witness/`: MK Witness, the service being worked up now, a plan only: somebody with a will or a deed poll ready to sign, and nobody who can watch them sign it, brings it to an MK Chess evening, where two adults who aren't in it do. A will needs
+  both people in the room, so nothing online can do it, and friends, a GP and a notary had all said no to people who asked (four pages, April 2023 to August 2026). If it needs insurance MK hasn't got, it's dropped. Nothing is built until that's known.
 - `_ready/chess/cards/`: nine cards and a page to read first, for whoever at an MK Chess evening or a school club meets someone who has never played. The newcomer plays a real game on the first card, with only pawns, and each card adds one kind of piece.
   Made for MK Teach, which was dropped on 1 January 2027. `test.js` works out every puzzle's answer and plays each new game 1,000 times with `sim.js`. Nobody has taught from them yet. To use them, open the folder in a browser and print; to put them online, move the folder out of `_ready/` and mend its three links.
 - `_ready/math/front.py` and `test.js`: a tested change for `mkmath-site`, waiting for a session that can reach that repo. Run it there, then `test.js` and that
