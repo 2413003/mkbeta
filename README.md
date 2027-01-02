@@ -100,6 +100,13 @@ MK Done, MK Appeal, MK Start, MK Someone, MK Natter, MK Quest, MK Teach and MK K
   Since 26 December 2026 the host also asks first-timers how they heard, as a tally with no names, and leaves a poster at the venue for the next evening there. MK Chess
   doesn't know what brings people. The poster is also the trial of MK Ads' whole idea, an ad on a local wall. The bar for it is in the MK Ads tab of the MK
   Engine doc. No poster prints if no evening in that place is on the calendar.
+  Since 2 January 2027 there's something to take from that poster. It's for an evening about four weeks away, and it gave a date to remember and an address, mkchess.co.uk, whose front page names no place. Now it has eight strips to tear off, each with
+  the day, time, place and that place's own page, and a code for the same page, which has the map, adds the date to a phone and says if it's cancelled. In the one first-hand account we found, a woman new to Shrewsbury photographed a
+  poster in a window, emailed later and joined (Age UK, August 2024, its own story). After seeing an advert outdoors, 21% of adults in Britain have looked something up on their phone, 13% have taken a photo of one, 10% have scanned or tapped one
+  and 5% have texted, rung or emailed (YouGov, July 2025 to July 2026, which doesn't say how many it asked or of whom the shares are). So the big part still has to work as a photo, and nobody has to get in touch first. Nobody we found has measured strips: they're our idea.
+  Against posters at all: of 585 people who joined one health study, 47 came from a flyer and 79 by word of mouth (2020), and the British Go Association tells its clubs that notices in most shop windows are unlikely to achieve anything.
+  From February the host counts the strips gone from the last one, out of eight. That tells us whether anyone took an interest, which the "Poster" tally can't if nobody new comes. A strip gone isn't a person through the door. Each place's page and code are in `PAGES` in
+  `evening.js`: a new place prints mkchess.co.uk and no code until it's added there.
   Since 29 December 2026 a game comes before the form. The old sheet had one host write a name, a phone number and three answers before anyone sat down. Now under 16s are still signed in
   as they arrive, and everyone else at their board once they're playing. In all three accounts of a first visit we read (2010, 2014 and 2018, none from the UK), a member played the newcomer,
   and none describes waiting. One club gives a committee member that job each week (2021), and a London night's host greets you, asks your level and matches you (September 2026). So with two people, one

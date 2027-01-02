@@ -14,6 +14,15 @@
   var CODE = 'M0 0h7v1h-7zM8 0h2v1h-2zM12 0h1v1h-1zM15 0h4v1h-4zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h2v1h-2zM13 1h2v1h-2zM16 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h2v1h-2zM14 2h4v1h-4zM19 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM10 3h3v1h-3zM14 3h1v1h-1zM17 3h3v1h-3zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h1v1h-1zM13 4h3v1h-3zM17 4h1v1h-1zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM12 5h1v1h-1zM15 5h1v1h-1zM18 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM14 7h3v1h-3zM19 7h2v1h-2zM0 8h1v1h-1zM2 8h1v1h-1zM6 8h2v1h-2zM10 8h5v1h-5zM20 8h1v1h-1zM23 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM1 9h4v1h-4zM7 9h1v1h-1zM11 9h1v1h-1zM13 9h2v1h-2zM17 9h1v1h-1zM19 9h1v1h-1zM21 9h3v1h-3zM27 9h2v1h-2zM0 10h4v1h-4zM6 10h5v1h-5zM12 10h1v1h-1zM15 10h1v1h-1zM17 10h3v1h-3zM22 10h1v1h-1zM24 10h3v1h-3zM28 10h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM19 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM0 12h1v1h-1zM2 12h2v1h-2zM6 12h3v1h-3zM10 12h2v1h-2zM13 12h1v1h-1zM15 12h2v1h-2zM20 12h1v1h-1zM22 12h2v1h-2zM28 12h1v1h-1zM1 13h2v1h-2zM4 13h2v1h-2zM8 13h1v1h-1zM10 13h2v1h-2zM16 13h1v1h-1zM18 13h3v1h-3zM22 13h2v1h-2zM27 13h2v1h-2zM3 14h2v1h-2zM6 14h1v1h-1zM8 14h1v1h-1zM12 14h3v1h-3zM16 14h1v1h-1zM18 14h2v1h-2zM21 14h3v1h-3zM28 14h1v1h-1zM0 15h4v1h-4zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h2v1h-2zM14 15h3v1h-3zM18 15h1v1h-1zM20 15h2v1h-2zM1 16h2v1h-2zM4 16h3v1h-3zM9 16h1v1h-1zM11 16h4v1h-4zM18 16h2v1h-2zM21 16h3v1h-3zM28 16h1v1h-1zM4 17h1v1h-1zM12 17h3v1h-3zM17 17h1v1h-1zM19 17h2v1h-2zM22 17h2v1h-2zM26 17h3v1h-3zM0 18h3v1h-3zM4 18h3v1h-3zM9 18h2v1h-2zM15 18h1v1h-1zM19 18h2v1h-2zM25 18h1v1h-1zM28 18h1v1h-1zM3 19h1v1h-1zM9 19h5v1h-5zM18 19h3v1h-3zM22 19h1v1h-1zM24 19h1v1h-1zM0 20h7v1h-7zM11 20h3v1h-3zM15 20h4v1h-4zM20 20h6v1h-6zM27 20h1v1h-1zM8 21h3v1h-3zM16 21h1v1h-1zM20 21h1v1h-1zM24 21h3v1h-3zM28 21h1v1h-1zM0 22h7v1h-7zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h3v1h-3zM16 22h3v1h-3zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM28 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h2v1h-2zM12 23h1v1h-1zM14 23h3v1h-3zM20 23h1v1h-1zM24 23h1v1h-1zM27 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM9 24h1v1h-1zM11 24h4v1h-4zM17 24h9v1h-9zM27 24h1v1h-1zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM9 25h2v1h-2zM14 25h1v1h-1zM17 25h1v1h-1zM19 25h3v1h-3zM24 25h4v1h-4zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h4v1h-4zM14 26h2v1h-2zM21 26h1v1h-1zM24 26h1v1h-1zM27 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h2v1h-2zM12 27h2v1h-2zM17 27h1v1h-1zM20 27h1v1h-1zM23 27h1v1h-1zM25 27h1v1h-1zM0 28h7v1h-7zM8 28h5v1h-5zM15 28h3v1h-3zM20 28h1v1h-1zM25 28h1v1h-1zM28 28h1v1h-1z';
   // The code on the chess cards: https://mkchess.co.uk/#membership, 29 squares a side. PRICE is MK Chess's own, as that page shows it.
   var PRICE = '£2.99', PLANS = 'M0 0h7v1h-7zM9 0h2v1h-2zM15 0h2v1h-2zM18 0h2v1h-2zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h2v1h-2zM17 1h2v1h-2zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h5v1h-5zM14 2h1v1h-1zM16 2h1v1h-1zM19 2h2v1h-2zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h3v1h-3zM12 3h1v1h-1zM16 3h2v1h-2zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM12 4h4v1h-4zM17 4h3v1h-3zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h7v1h-7zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h1v1h-1zM11 7h3v1h-3zM15 7h1v1h-1zM19 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM14 8h2v1h-2zM17 8h1v1h-1zM19 8h1v1h-1zM22 8h5v1h-5zM1 9h3v1h-3zM7 9h4v1h-4zM12 9h1v1h-1zM15 9h2v1h-2zM18 9h7v1h-7zM28 9h1v1h-1zM0 10h2v1h-2zM4 10h1v1h-1zM6 10h4v1h-4zM20 10h1v1h-1zM24 10h1v1h-1zM2 11h1v1h-1zM4 11h2v1h-2zM7 11h3v1h-3zM12 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM20 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM0 12h2v1h-2zM3 12h1v1h-1zM6 12h2v1h-2zM10 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM25 12h2v1h-2zM1 13h3v1h-3zM5 13h1v1h-1zM8 13h1v1h-1zM11 13h5v1h-5zM17 13h4v1h-4zM22 13h3v1h-3zM28 13h1v1h-1zM3 14h1v1h-1zM5 14h2v1h-2zM9 14h2v1h-2zM12 14h4v1h-4zM21 14h1v1h-1zM23 14h1v1h-1zM25 14h2v1h-2zM2 15h1v1h-1zM8 15h1v1h-1zM12 15h2v1h-2zM15 15h1v1h-1zM19 15h2v1h-2zM22 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM2 16h2v1h-2zM5 16h2v1h-2zM9 16h1v1h-1zM12 16h1v1h-1zM14 16h4v1h-4zM19 16h1v1h-1zM25 16h2v1h-2zM0 17h2v1h-2zM3 17h1v1h-1zM5 17h1v1h-1zM7 17h2v1h-2zM10 17h1v1h-1zM16 17h1v1h-1zM18 17h2v1h-2zM22 17h3v1h-3zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM4 18h1v1h-1zM6 18h2v1h-2zM10 18h1v1h-1zM12 18h1v1h-1zM15 18h4v1h-4zM20 18h2v1h-2zM23 18h1v1h-1zM26 18h1v1h-1zM0 19h1v1h-1zM3 19h2v1h-2zM9 19h1v1h-1zM12 19h1v1h-1zM14 19h2v1h-2zM18 19h3v1h-3zM22 19h1v1h-1zM27 19h1v1h-1zM0 20h1v1h-1zM4 20h3v1h-3zM9 20h4v1h-4zM17 20h1v1h-1zM19 20h6v1h-6zM26 20h3v1h-3zM8 21h1v1h-1zM13 21h2v1h-2zM16 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h5v1h-5zM0 22h7v1h-7zM10 22h1v1h-1zM12 22h4v1h-4zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h3v1h-3zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM11 23h3v1h-3zM15 23h1v1h-1zM19 23h2v1h-2zM24 23h1v1h-1zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM14 24h1v1h-1zM17 24h1v1h-1zM20 24h5v1h-5zM26 24h2v1h-2zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h4v1h-4zM13 25h1v1h-1zM16 25h1v1h-1zM19 25h3v1h-3zM25 25h4v1h-4zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h1v1h-1zM11 26h1v1h-1zM14 26h5v1h-5zM21 26h7v1h-7zM0 27h1v1h-1zM6 27h1v1h-1zM10 27h1v1h-1zM13 27h2v1h-2zM18 27h1v1h-1zM20 27h1v1h-1zM22 27h4v1h-4zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h1v1h-1zM10 28h3v1h-3zM15 28h3v1h-3zM19 28h1v1h-1zM21 28h3v1h-3zM26 28h1v1h-1z';
+  /* Each place's own page on mkchess.co.uk, for its poster: it says the next date, the way there, and if it's cancelled, and adds it to a calendar. Home gives no place.
+     Then the code for that page: how many squares a side, and its rows in base 36. A place that isn't here gets mkchess.co.uk and no code. */
+  var PAGES = {
+    'Bletchley': ['bletchley', 29, '8tyxrz 4jaon5 6hdl5p 6gpkd9 6hgrbx 4ihc1t 8tz2pr f1fk 5jpthz 14ybee 5cmfjo 6u190p 4z771d 23c5bz 2zshk5 4pupp1 30skko 6j1ifq 89mzm1 8o0b7w 80m39a 117h4 8uby3c 4jjgup 6hbk6z 6gwrnl 6gai7r 4imny5 8u78ao'],
+    'National Badminton Centre': ['national-badminton-centre', 33, '3xfani7 20ohg75 2vmb7fh 2vfxcgt 2vqgw2l 20a80n5 3xbl6yn 97sow 2grwpef 1cvigbg 30jq5y7 1k386w6 32wabmr zm1xnw ps89ys 2jgb9h9 iycyk8 3l3nryt aufdwt 3h3cdr2 2mwxci2 2sjejp4 2easn93 21l976s 3tjvl6j ioyza 3xbmrf8 20ndesf 2vl3x82 2vk00x7 2vf1n7b 20czy9r 3xai434'],
+    'Unity Place': ['unity-place', 29, '8u6vlr 4j9yyp 6gscbh 6hfa71 6glnq5 4if9dt 8tz2pr 10uf4 6cwsi3 3db0fl 67wsrq 3x4vyp 17fsi4 7ydfpj 2ullkn c6wr6 3ok1bu f1e3y 5nvb8k 10eghg 3yq1vg qujj 8u1xsq 4j0g7s 6gsgdy 6h0zsp 6h0eg5 4iunp6 8tytle']
+  };
+  // The first evening with a poster from last time to count: they went up with strips from 6 January 2027.
+  var STRIPS_FROM = '2027-02-01';
   // The money card is a trial: MK Money's whole idea, tried on parents who wait. It stops printing by itself after this date (see the README).
   var MONEY_TO = '2027-01-31';
   var $ = function (id) { return document.getElementById(id); };
@@ -41,8 +50,8 @@
     return evenings.slice(chosen + 1).filter(function (e) { return month(e.from) > month(evenings[chosen].from); })[0];
   }
   /* The building, the floor and the postcode, which is what a phone's map and a newcomer need. */
-  function place(e) {
-    var a = e.where.replace(/ \([^)]*\b(upstairs|downstairs)\)/, ' $1').split(/, (?![^(]*\))/), code = /^MK\d+ \d\w\w$/.test(a[a.length - 1]) ? a.pop() : '';
+  function place(e, room) {   // room: keep the name of the room too, for someone already in the building
+    var a = (room ? e.where : e.where.replace(/ \([^)]*\b(upstairs|downstairs)\)/, ' $1')).split(/, (?![^(]*\))/), code = /^MK\d+ \d\w\w$/.test(a[a.length - 1]) ? a.pop() : '';
     return [a[0].replace(/ (upstairs|downstairs)$/, ', $1')].concat(a[0].indexOf(e.place) < 0 ? e.place : [], code || []).join(', ');
   }
 
@@ -61,6 +70,9 @@
   }
   /* The next evening after tonight that MK Math takes bookings for, or nothing. */
   function maths() { return evenings.slice(chosen + 1).map(mathsAt).filter(function (x) { return x && x.price; })[0] || null; }
+
+  /* Whether there's a poster from last time here, with strips to count. */
+  function old(e) { return !!e && date(e.from) >= STRIPS_FROM; }
 
   /* Whether an under 16 can be left tonight. Without the dates nobody knows where it is, so the sheet has room for it and the host is told the rule. */
   function canLeave(e) { return !e || STAY.indexOf(e.place) < 0; }
@@ -99,7 +111,7 @@
     ['Friend', 'Meetup', 'Search', 'Social', 'Poster', 'Other'].forEach(function (x) { var n = el('span', '', x); n.appendChild(el('i')); heard.appendChild(n); });
     s.appendChild(heard);
     var did = el('p', 'count heard');   // whether regulars want to be asked at all
-    [['Regulars', 'Asked', 'Said yes']].concat(money ? [['Money cards', 'Taken', 'Finished']] : []).forEach(function (g) {
+    [['Regulars', 'Asked', 'Said yes']].concat(money ? [['Money cards', 'Taken', 'Finished']] : []).concat(old(e) ? [['Last poster', 'Still up', 'Strips gone']] : []).forEach(function (g) {
       did.appendChild(document.createTextNode(g[0]));
       g.slice(1).forEach(function (x) { var n = el('span', '', x); n.appendChild(el('i')); did.appendChild(n); });
     });
@@ -199,17 +211,32 @@
     }
     return s;
   }
-  /* For the wall of the place we've just played in, until the next evening there. */
+  /* For the wall of the place we've just played in, until the next evening there, which is weeks away. So there's something to take: a strip for the fridge, or the code,
+     which adds the date to a phone. The strips gone, out of eight, are also how anyone with something on a wall can tell if it was read. */
   function poster(e) {
-    var s = el('article', 'sheet poster'), end = el('p', 'end');
+    var s = el('article', 'sheet poster'), end = el('p', 'end'), top = el('div', 'top'), on = el('div'), strips = el('div', 'strips');
+    var page = PAGES[e.place], site = 'mkchess.co.uk' + (page ? '/\u200b' + page[0] : '');   // the address may break after its slash
     s.appendChild(el('h1', '', 'Play chess here'));
-    s.appendChild(el('p', 'on', day(e.from))); s.appendChild(el('p', 'on', times(e)));
-    s.appendChild(el('p', '', 'Just turn up, any time before ' + late(e) + '.'));
-    s.appendChild(el('p', '', 'One evening a month is free.')); s.appendChild(el('p', '', 'New to chess? We’ll show you how.'));
-    var board = ''; for (var i = 0; i < 8; i++) board += 'M' + i + ' ' + (i % 2) + 'h1v1h-1z';   // two rows of a chessboard, to be seen across a room
-    s.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 8 2" aria-hidden="true"><path d="' + board + '"/></svg>');
-    end.appendChild(document.createTextNode(e.where + '. All ages. ' + (!canLeave(e) ? 'Under 16s with an adult.' : UNDER14 ? 'Under 14s with an adult, and under 16s signed in by one.' : 'Under 16s signed in by an adult.') + ' Check it’s on before you set out:'));
-    end.appendChild(el('b', '', 'mkchess.co.uk')); s.appendChild(end);
+    on.appendChild(el('p', 'on', day(e.from))); on.appendChild(el('p', 'on', times(e))); top.appendChild(on);
+    if (page) {
+      var n = page[1], path = '', qr = el('div', 'qr');
+      page[2].split(' ').forEach(function (r, y) { var b = parseInt(r, 36).toString(2); while (b.length < n) b = '0' + b; b.replace(/1+/g, function (run, x) { path += 'M' + x + ' ' + y + 'h' + run.length + 'v1h-' + run.length + 'z'; }); });
+      qr.innerHTML = '<svg viewBox="0 0 ' + n + ' ' + n + '" role="img" aria-label="Scan for the map and your calendar"><path d="' + path + '"/></svg>';
+      qr.appendChild(el('span', '', 'Map and calendar')); top.appendChild(qr);
+    }
+    s.appendChild(top);
+    ['Come on your own. We’ll find you a game.', 'Just turn up, any time before ' + late(e) + '.', 'One evening a month is free.', 'New to chess? We’ll show you how.'].forEach(function (x) { s.appendChild(el('p', '', x)); });
+    end.appendChild(document.createTextNode(place(e, true) + '. All ages. ' + (!canLeave(e) ? 'Under 16s with an adult.' : UNDER14 ? 'Under 14s with an adult, and under 16s signed in by one.' : 'Under 16s signed in by an adult.') + ' Check it’s on before you set out:'));
+    end.appendChild(el('b', '', site)); s.appendChild(end);
+    var board = ''; for (var i = 0; i < 16; i++) board += 'M' + i + ' ' + (i % 2) + 'h1v1h-1z';   // two rows of a chessboard, to be seen across a room
+    s.insertAdjacentHTML('beforeend', '<svg class="board" viewBox="0 0 16 2" aria-hidden="true"><path d="' + board + '"/></svg>');
+    for (i = 0; i < 8; i++) {
+      var t = el('div', 'strip'), p = el('p');
+      p.appendChild(el('b', '', 'Play chess, ' + day(e.from, true)));
+      [times(e) + '. First visit free', place(e), site.replace('\u200b', '')].forEach(function (x) { p.appendChild(el('span', '', x)); });
+      t.appendChild(p); strips.appendChild(t);
+    }
+    s.appendChild(strips);
     return s;
   }
   function build() {
@@ -219,8 +246,8 @@
     $('stays').hidden = left; $('left').hidden = $('home').hidden = $('door').hidden = !left; $('tally').hidden = left; $('where').hidden = !!e; $('u14').hidden = !UNDER14;
     $('bye').textContent = next[0] ? 'See you on ' + day(next[0].from) + ' ' + spot(next[0].place) + '?' : 'See you next time?';
     $('cost').textContent = 'Your first evening each month is free. Come to them all for ' + PRICE + ' a month' + (next[0] ? ': the code on your card is how you join.' : '.');
-    $('maths').hidden = !m; $('money').hidden = $('done').hidden = !money; $('parents').hidden = !m && !money; $('wall').hidden = !here; $('folder').hidden = $('papers').hidden = $('spares').hidden = $('tonight').hidden = $('away').hidden = !now; $('given').hidden = !next.length;
-    $('sheets').textContent = ['Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven'][(m ? 1 : 0) + (sheet ? 1 : 0) + lists + (here ? 1 : 0) + (money ? 1 : 0)] + ' sheets of A4: sign-in, what to say, ' + (sheet ? 'the maths table, ' : '') + (lists ? 'three maths lists, ' : '') + (here ? 'a poster, ' : '') + 'and cards to cut out: 14 chess, 2 for regulars' + (m ? ', 8 maths' : '') + (money ? ', 4 money' : '') + '.';
+    $('maths').hidden = !m; $('money').hidden = $('done').hidden = !money; $('parents').hidden = !m && !money; $('wall').hidden = !here && !old(e); $('up').hidden = !here; $('last').hidden = !old(e); $('folder').hidden = $('papers').hidden = $('spares').hidden = $('tonight').hidden = $('away').hidden = !now; $('given').hidden = !next.length;
+    $('sheets').textContent = ['Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven'][(m ? 1 : 0) + (sheet ? 1 : 0) + lists + (here ? 1 : 0) + (money ? 1 : 0)] + ' sheets of A4: sign-in, what to say, ' + (sheet ? 'the maths table, ' : '') + (lists ? 'three maths lists, ' : '') + (here ? 'a poster with strips to cut, ' : '') + 'and cards to cut out: 14 chess, 2 for regulars' + (m ? ', 8 maths' : '') + (money ? ', 4 money' : '') + '.';
     pack.textContent = '';
     pack.appendChild(signIn(e, m, money)); pack.appendChild(sayIt());
     if (sheet) pack.appendChild(mathsTable(e, money));
