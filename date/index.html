@@ -32,12 +32,16 @@
 <h1>Know someone great who’s single?</h1>
 <p class="lede">Bring them to an evening in Milton Keynes where everyone single comes with a friend.</p>
 <ul class="facts">
-<li><b>You</b><span>Introduce them in a minute, then leave them to talk.</span></li>
-<li><b>Them</b><span>They never walk in alone, or have to go first.</span></li>
-<li><b>When</b><span>We’ll only pick an evening once the numbers are even and the ages close.</span></li>
+<li><b>You</b><span>Say three things about them, one a fib. The person they meet guesses which, then you leave them to talk.</span></li>
+<li><b>Them</b><span>They never walk in alone. There’s no stage.</span></li>
+<li><b>When</b><span>We’ll only pick an evening once the numbers are even and the ages close. Men are often what’s missing.</span></li>
 </ul>
+<div class="say"><h2>1. Ask them, with nobody listening</h2>
+<p><q id="words">There might be an evening in Milton Keynes where everyone single is brought by a friend. I’d go with you and do the introducing. No stage. Shall I put us down? It’s fine to say no.</q></p>
+<button type="button" class="btn quiet" id="askthem">Send it to them</button></div>
 <form class="join" id="form" novalidate aria-label="Bring a single friend" data-send="I’d bring them" data-question="off">
 <div class="one-box">
+<h2>2. If it’s a yes, tell us</h2>
 <fieldset id="is" data-label="Friend"><legend class="legend">Your friend is</legend>
 <div class="chips"><label class="chip"><input type="radio" name="is" value="man"><span>A man</span></label><label class="chip"><input type="radio" name="is" value="woman"><span>A woman</span></label><label class="chip"><input type="radio" name="is" value="non-binary"><span>Non-binary</span></label></div></fieldset>
 <fieldset id="age" data-label="Age"><legend class="legend">Aged</legend>
@@ -47,7 +51,7 @@
 <label class="field"><span>Your email</span><input type="email" name="email" autocomplete="email" enterkeyhint="send"></label>
 <p class="err" role="alert" hidden></p>
 <button class="btn">I’d bring them</button>
-<p class="hint">Ask them first, and don’t tell us their name. Nothing to pay yet. If enough people say yes, you’ll hear from us by <span data-by></span>.</p>
+<p class="hint">Don’t tell us their name. Nothing to pay yet. If enough people say yes, you’ll hear from us by <span data-by></span>.</p>
 </div>
 <div class="done" tabindex="-1" hidden><h2>Thank you</h2><p>If enough people say yes, you’ll hear from us by <span data-by></span>. Heard nothing by then? It isn’t happening.</p></div>
 <div class="after" hidden><p></p><button type="button" class="btn quiet small">Copy message</button></div>

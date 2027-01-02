@@ -1,4 +1,4 @@
-/* MK Date, would anyone bring a single friend: a friend from the link to sent, the single person passing it on, and the day it closes, at 320, 390 and 1280px. */
+/* MK Date, would anyone bring a single friend: a friend from the link to asking them to sent, the single person passing it on, and the day it closes, at 320, 390 and 1280px. */
 const {chromium}=require('playwright-core');const fs=require('fs');
 const errs=[],ok=(v,m)=>{if(!v)errs.push(m)};const url='http://127.0.0.1:8765/date/',out='/tmp/mkbeta-shots/';
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});fs.mkdirSync(out,{recursive:true});
@@ -11,8 +11,13 @@ const tap=(p,set,t)=>p.locator('#'+set+' .chip',{has:p.locator(`text="${t}"`)}).
 const send=async p=>{await p.click('#form .one-box .btn');await p.waitForTimeout(150)};
 for(const w of [320,390,1280]){
  let p=await open(w);await shot(p,`date-${w}`);const t=await p.innerText('main');
- for(const x of ['where everyone single comes with a friend','only pick an evening once the numbers are even','Nothing to pay yet','you’ll hear from us by 31 March','don’t tell us their name'])ok(t.includes(x),w+' missing: '+x);
+ for(const x of ['where everyone single comes with a friend','only pick an evening once the numbers are even','Nothing to pay yet','you’ll hear from us by 31 March','Don’t tell us their name','There’s no stage','Men are often what’s missing','It’s fine to say no'])ok(t.includes(x),w+' missing: '+x);
  ok(!/This has closed|Thank you/.test(t),w+' wrong page');ok(!/\b(his|her|him|she|he)\b/i.test(t),w+' guesses who the friend is');
+ // ---- asking the friend comes before the form: the words go to their chat, or are copied, and nothing reaches us
+ const words=/^There might be an evening in Milton Keynes where everyone single is brought by a friend\. I’d go with you and do the introducing\. No stage\. Shall I put us down\? It’s fine to say no\.$/;
+ ok(await p.evaluate(()=>document.querySelector('#askthem').getBoundingClientRect().bottom<document.querySelector('#form').getBoundingClientRect().top),w+' form before asking');
+ await p.evaluate(()=>{navigator.share=d=>{window.shared=d;return Promise.resolve()}});await p.click('#askthem');const sh=await p.evaluate(()=>window.shared);ok(words.test(sh.text)&&!('url'in sh),w+' ask '+JSON.stringify(sh));
+ await p.evaluate(()=>{navigator.share=undefined});await p.click('#askthem');await p.waitForTimeout(100);ok((await p.innerText('#askthem'))==='Copied. Paste it to them'&&words.test(await p.evaluate(()=>navigator.clipboard.readText())),w+' ask copied');ok(!p.sent.length,w+' asking sent something');
  const err=p.locator('#form .err'),wrong=async(want,why)=>{await send(p);ok(want.test(await err.innerText()),w+' '+why+': '+await err.innerText())};
  await wrong(/who your friend is/,'nobody');await tap(p,'is','A woman');ok(await err.isHidden(),w+' mistake stays');
  await wrong(/their age/,'no age');await tap(p,'age','30–44');await tap(p,'age','45–59');

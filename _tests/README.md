@@ -10,7 +10,7 @@ From the top of the repo:
     node _tests/ride.js     # MK Ride: 4,000 made-up weeks and 2,000 clubs checked for fairness, then two families from the first tap to the changed plan sent back, by car, on foot and for a club
     node _tests/evening.js  # MK Chess host page: the right evenings, and the printed sheets on one page each
     node _tests/club.js     # a school chess club: the message to the school, then a parent from its link to sent, and every date rule
-    node _tests/date.js     # MK Date: a friend from the link to sent, passing it on, and the day it closes
+    node _tests/date.js     # MK Date: a friend from the link to asking them to sent, passing it on, and the day it closes
     node _tests/dinner.js   # MK Food: whoever cooks writes one message, then someone opens its link and orders. Reads today's mkfood.co.uk, so it also says when that site has changed shape
     node _tests/maths.js    # MK Math: every answer worked out again, every sum in the worked lines, the printed folder, and booking an evening from start to finish
     node _tests/music.js    # MK Music: the next date of every group on awkward days, what suits what you play, asking a friend, and what shows once the page is old

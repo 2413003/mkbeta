@@ -24,10 +24,15 @@
   });
   form.addEventListener('input', function () { form.querySelector('.err').hidden = true; });
 
-  $('share').addEventListener('click', function () {
-    var b = this, said = function () { b.textContent = 'Link copied'; };
-    if (navigator.share) { navigator.share({ text: 'Would you bring me?', url: LINK }).catch(function () { /* they changed their mind */ }); return; }
-    var manual = function () { var t = document.createElement('textarea'); t.value = LINK; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select(); try { if (document.execCommand('copy')) said(); } catch (x) { /* leave the button as it was */ } t.remove(); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(LINK).then(said, manual); else manual();
-  });
+  // Two things to pass on: the words for asking the friend, and for someone single, this page. The phone's own sharing if it has it, or a copy.
+  function pass(id, what, done) {
+    $(id).addEventListener('click', function () {
+      var b = this, text = what.url || what.text, said = function () { b.textContent = done; };
+      if (navigator.share) { navigator.share(what).catch(function () { /* they changed their mind */ }); return; }
+      var manual = function () { var t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select(); try { if (document.execCommand('copy')) said(); } catch (x) { /* leave the button as it was */ } t.remove(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(said, manual); else manual();
+    });
+  }
+  pass('askthem', { text: $('words').textContent }, 'Copied. Paste it to them');
+  pass('share', { text: 'Would you bring me?', url: LINK }, 'Link copied');
 })(window.MK);
