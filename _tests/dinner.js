@@ -1,8 +1,8 @@
 /* MK Food, one dish on one evening: whoever cooks writes the message, then someone opens its link and orders, at 320, 390 and 1280px. Uses today's mkfood.co.uk,
-   so it also says when that site has changed shape. Stripe is answered inside the test browser, so nothing is ever ordered. */
+   so it also says when that site has changed shape. To try a change to the shop before it's live: SHOP=/path/to/mkfood/index.html node _tests/dinner.js. Stripe is answered inside the test browser, so nothing is ever ordered. */
 const {chromium}=require('playwright-core');const fs=require('fs');const {execFileSync}=require('child_process');
 const errs=[],ok=(v,m)=>{if(!v)errs.push(m)};const url='http://127.0.0.1:8765/dinner/',out='/tmp/mkbeta-shots/';
-const get=u=>execFileSync('curl',['-sSL','--fail',u],{maxBuffer:3e7}),SHOP=get('https://mkfood.co.uk/').toString(),kept={};
+const get=u=>execFileSync('curl',['-sSL','--fail',u],{maxBuffer:3e7}),SHOP=process.env.SHOP?fs.readFileSync(process.env.SHOP,'utf8'):get('https://mkfood.co.uk/').toString(),kept={};
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});fs.mkdirSync(out,{recursive:true});
 async function open(w,path,now,shop,zone){const c=await b.newContext({viewport:{width:w,height:w>600?900:844},isMobile:w<600,hasTouch:w<600,timezoneId:zone||'Europe/London',permissions:['clipboard-read','clipboard-write']});const p=await c.newPage();p.setDefaultTimeout(5000);p.paid=[];
  p.on('pageerror',e=>errs.push(w+' '+path+' '+e.message));await p.clock.install({time:new Date(now||'2027-01-07T18:00:00Z')});
@@ -33,7 +33,7 @@ for(const w of [320,390,1280]){
  await p.route('https://buy.stripe.com/**',r=>{paid=r.request().url();r.fulfill({status:200,contentType:'text/html',body:'checkout'})});
  await p.route('https://mkfood.co.uk/**',r=>r.request().url()==='https://mkfood.co.uk/?utm_source=ask'?r.fulfill({status:200,contentType:'text/html',body:SHOP}):r.fulfill({status:200,contentType:'text/plain',body:''}));
  await p.goto('https://mkfood.co.uk/?utm_source=ask');const tap=async q=>{await p.locator(q).first().click();taps++;await p.waitForTimeout(50);await p.clock.runFor(400)};
- await tap('#start');await tap('[data-dish=tikka] .add');await tap('#meals-next');await tap('[data-temp=Warm]');if(!await p.locator('[data-day="2027-01-09"]').count())await tap('#days .more');await tap('[data-day="2027-01-09"]');if(await p.locator('[data-step=time].is-on').count())await tap('[data-time="6 to 7pm"]');await tap('#buy');await p.waitForURL('https://buy.stripe.com/**');
+ await tap('#menu [data-dish=tikka] .more');await p.selectOption('#slot','2027-01-09 18');taps+=2;await p.clock.runFor(400);await tap('#buy');await p.waitForURL('https://buy.stripe.com/**');   // the phone's own list: one tap opens it, one picks
  const f=await open(390,LINK);await f.click('#order');await f.waitForURL('https://buy.stripe.com/**');ok(f.paid[0]===paid,'the shop sends '+paid+' and this page '+f.paid[0]);console.log('taps to the checkout: '+taps+' in the shop, 1 here')}
 // ---- what the page says about when it was cooked is what the cook said, and a link that doesn't say claims nothing
 for(const [l,says,shares] of [[AHEAD,'Cooked Ahead of time, by Galen, then heated',/^Galen’s bringing chicken tikka and rice on Saturday 9 January\. Cooked ahead, then heated\. £4.*Want one\?$/],[OLD,'Cooked By Galen Kitchen',/^Galen’s making chicken/],[OLD+'&cook=toString','Cooked By Galen Kitchen',/^Galen’s making chicken/],[LINK+'&from=friend','Cooked That day, by Galen',/^Galen’s cooking chicken/]]){
@@ -52,8 +52,8 @@ for(const x of ['?d=','?d=tikka-20270109-18','?d=pizza-20270109-18-Galen','?d=ti
 p=await open(390,'?d=tikka-20270109-18-%3Cimg%20src%3Dx%3EAnne-Marie%20O’Neil');ok((await p.innerText('#cook')).length<=23&&!await p.locator('#cook img').count(),'name '+await p.innerText('#cook'));
 // ---- the shop can't be read, or has changed: nothing is sold here
 const less=(a,z)=>{const s=SHOP.replace(a,z);if(s===SHOP)errs.push('nothing to change for '+a);return s};
-for(const x of ['down','<h1>Sorry</h1>',less("ONCE='","TWICE='"),less('EACH=400','EACH=four'),less(/<p>Contains <b>milk<\/b>\. May contain traces of celery, egg, mustard, soya or wheat\.<\/p>/g,''),less('What about allergens?','What else?')])for(const l of [LINK,'']){p=await open(390,l,null,x);
- const lost=x.includes('ONCE=')&&x.includes('EACH=400')&&x.includes('What about allergens?');   // only that dish is lost, so the others can still be sent
+for(const x of ['down','<h1>Sorry</h1>',less("ONCE='","TWICE='"),less('EACH=400','EACH=four'),less(/<p class="has">Contains <b>milk<\/b>\. May contain traces of celery, egg, mustard, soya or wheat\.<\/p>/g,''),less('id="allergy"','id="else"'),less('HOURS=[[','TIMES=[[')])for(const l of [LINK,'']){p=await open(390,l,null,x);
+ const lost=x.includes('ONCE=')&&x.includes('EACH=400')&&x.includes('id="allergy"')&&x.includes('HOURS=[[');   // only that dish is lost, so the others can still be sent
  ok(await p.locator('#eat').isHidden()&&!await p.locator('a[href*="buy.stripe.com"]').count()&&(lost&&!l||await p.locator('#off').isVisible()),'sells from a broken shop '+l+x.slice(0,30));if(x==='down'&&l)await shot(p,'dinner-down-390')}
 // ---- no same-day orders: the evening before is the last chance
 p=await open(390,LINK,null,less('NOTICE=2,','NOTICE=24,'));ok(/Order by the end of Friday/.test(await p.innerText('#by')),'by '+await p.innerText('#by'));p=await open(390,LINK,'2027-01-09T09:00:00Z',less('NOTICE=2,','NOTICE=24,'));ok(await p.locator('#off').isVisible(),'same day when there is none');

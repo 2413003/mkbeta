@@ -27,13 +27,13 @@
     var doc = new DOMParser().parseFromString(html, 'text/html'), code = [].map.call(doc.scripts, function (s) { return s.textContent; }).join('\n');
     var one = function (re) { return (re.exec(code) || [])[1]; }, list = function (re) { return (one(re) || '').match(/[\w-]+/g) || []; };
     var S = { each: +one(/\bEACH=(\d+)[,;]/), notice: +one(/\bNOTICE=(\d+)[,;]/), today: +one(/\bTODAY=(\d+)[,;]/), once: (one(/\bONCE='([\w ]+)'/) || '').split(' '), closed: list(/\bCLOSED=\[([^\]]*)\]/), noday: list(/\bNODAY=\[([^\]]*)\]/), dishes: [], hours: [] };
-    doc.querySelectorAll('[data-time][data-from]').forEach(function (b) { S.hours.push({ from: +b.dataset.from, say: b.dataset.time }); });
-    doc.querySelectorAll('#picks li').forEach(function (li) {
-      var name = li.querySelector('b').textContent, more = [].filter.call(doc.querySelectorAll('#meals li'), function (m) { return m.querySelector('h3').textContent === name; })[0];
-      var p = more ? more.querySelectorAll('details p') : [], img = more && more.querySelector('img');
-      if (p.length > 1 && /allergens|Contains/.test(p[1].textContent) && /^\w+$/.test(li.dataset.code)) S.dishes.push({ id: li.dataset.dish, code: li.dataset.code, name: name, what: more.querySelector('h3 + p').textContent, ingredients: p[0], contains: p[1], size: (/Per meal \((\d+g)\)/.exec(more.textContent) || [])[1], img: SHOP + img.getAttribute('src'), alt: img.alt });
+    (one(/\bHOURS=\[\[(.+?)\]\]/) || '').split('],[').forEach(function (h) { var m = /^(\d+),'([\w ]+)'$/.exec(h); if (m) S.hours.push({ from: +m[1], say: m[2] }); });
+    // The plates on the menu, each with its full name and what's in it from the ingredients
+    doc.querySelectorAll('#menu li').forEach(function (li) {
+      var more = doc.querySelector('#meals li[data-dish="' + li.dataset.dish + '"]'), has = more && more.querySelector('.has'), all = more && more.querySelector('details p'), img = more && more.querySelector('img');
+      if (has && all && img && /allergens|Contains/.test(has.textContent) && /^\w+$/.test(li.dataset.code)) S.dishes.push({ id: li.dataset.dish, code: li.dataset.code, name: more.querySelector('h3').textContent, what: more.querySelector('h3 + p').textContent, ingredients: all, contains: has, size: (/Per meal \((\d+g)\)/.exec(more.textContent) || [])[1], img: SHOP + img.getAttribute('src'), alt: img.alt });
     });
-    doc.querySelectorAll('#faq details').forEach(function (d) { if (/allergens/.test(d.querySelector('summary').textContent)) S.allergy = d.querySelector('p'); });
+    S.allergy = doc.getElementById('allergy');
     var sound = S.each >= 100 && S.notice >= 0 && S.today >= 1 && S.once.length >= MOST && S.once.slice(0, MOST).every(function (x) { return /^\w{12,}$/.test(x); }) && S.dishes.length && S.hours.length && S.allergy && /\bNODAY=/.test(code) && /\bCLOSED=/.test(code);
     if (!sound) throw new Error('mkfood.co.uk has changed');
     return S;
