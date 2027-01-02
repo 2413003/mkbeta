@@ -178,12 +178,19 @@ MK Done, MK Appeal, MK Start, MK Someone, MK Natter, MK Quest and MK Teach are t
   American page who were set up by friends, it worked for 9 and went badly for 7, 3 of them because friends watched or asked. The friend answers, not the single person, so we hold nobody's name and nothing that says
   who a named person wants to meet. The email's title gives sex, age and who they'd like to meet, so they can be counted unopened. `BY` in `date.js` is its last day, after which it says it has
   closed. The evening minute by minute, the bar and what would end it are in the MK Date tab of the MK Engine doc. MK Date's own site is in `mkdate`, not live. Test: `_tests/date.js`.
-- `music/`: MK Music, since 30 December 2026. Where to play with other people here, in order of how much of the room hears you on your own: ukulele groups that share a songbook, then
-  sessions where you take a turn or just listen, then a stage. Each shows its next date, and a message to ask a friend. The site it replaces, `mkmusic-site`, promised a jam and teachers nobody
-  has. Why this order: of six people describing an early try at playing with others on three old forum pages (mostly American, about whistles and folk tunes, read through a tool's summary), at least three couldn't keep up, so the page starts with
-  groups whose songs you can learn first. It doesn't match strangers: four people on one guitar site asked for someone near them to play with (2021 to 2026) and one is known to have met anyone, because
+- `music/`: MK Music, since 30 December 2026. Where to play or sing with other people here, in order of how much of the room hears you on your own: choirs, a wind band, an orchestra and ukulele
+  groups where everyone plays at once, then sessions where you take a turn or just listen, then a stage. Each shows its next date, and a message to ask a friend. The site it replaces, `mkmusic-site`,
+  promised a jam and teachers nobody has. Why this order: of six people describing an early try at playing with others on three old forum pages (mostly American, about whistles and folk tunes, read
+  through a tool's summary), at least three couldn't keep up.
+  "What do you play?" (2 January 2027): until then it only had places for ukulele, guitar and the brave. On four Mumsnet pages about going back to an instrument (2009, 2015 and 2018), 53 people between them name
+  piano (9), singing (9), clarinet (7) and flute (4), one guitar and no ukulele. 21 play or sing in a group and like it, and nobody disliked one they'd tried; one of the pages asked people to join a band, so it
+  drew people who had. Counted by a tool. `data-for` on each place says who it suits. Pianists still have nowhere, because nobody here is known to run anything for them.
+  The first choir asks newcomers to say they're coming so it can look out for them, so it goes first. `data-breaks` marks groups that stop for holidays: `BREAKS` in `music.js` has the
+  school holidays with days to spare, from England's usual pattern and not from each group, so near one the page says to check. `data-date` is a single evening, which takes itself off when it ends.
+  The place and time for Concrete Calves and Midsummer Players come from Amateur Orchestras UK's list, which has no date on it, so the page says to check with them first.
+  It doesn't match strangers: four people on one guitar site asked for someone near them to play with (2021 to 2026) and one is known to have met anyone, because
   nobody else was near. A room that meets on a fixed day has no such problem. MK does nothing in person here, so it isn't on the front page (see "The bar for a service"); it is in the sitemap, so people who search can
-  find it. "Checked" on the page is the oldest check. Three months later the page says at the top that it may be out of date. To check: read each session's own page, then change `data-checked` and the note.
+  find it. "Checked" on the page is the oldest check. Three months later the page says at the top that it may be out of date. To check: read each group's own page, then change `data-checked` and the note.
   The reasons, and what would end it, are in the MK Music tab of the MK Engine doc. Test: `_tests/music.js`.
 - `config.js`: MK Beta's own settings: where joins and feedback are sent.
 - `<short-name>/`: one folder per service site (`index.html` for the words, `config.js` for dates, prices and sign-ups).

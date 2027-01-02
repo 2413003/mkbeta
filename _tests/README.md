@@ -13,7 +13,7 @@ From the top of the repo:
     node _tests/date.js     # MK Date: a friend from the link to sent, passing it on, and the day it closes
     node _tests/dinner.js   # MK Food: whoever cooks writes one message, then someone opens its link and orders. Reads today's mkfood.co.uk, so it also says when that site has changed shape
     node _tests/maths.js    # MK Math: every answer worked out again, every sum in the worked lines, the printed folder, and booking an evening from start to finish
-    node _tests/music.js    # MK Music: the next date of every session on awkward days, asking a friend, and what shows once the page is old
+    node _tests/music.js    # MK Music: the next date of every group on awkward days, what suits what you play, asking a friend, and what shows once the page is old
 
 Each prints "clean", or lists what is wrong. Pictures go to /tmp/mkbeta-shots. When a service is added here,
 add it to pages.js and write a test that uses it from start to finish.

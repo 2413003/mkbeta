@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Play music with other people in Milton Keynes | MK Music</title>
-<meta name="description" content="Ukulele groups, acoustic sessions and open mics you can turn up to, easiest first, with the next date for each.">
+<title>Play or sing with others in Milton Keynes | MK Music</title>
+<meta name="description" content="Choirs with no audition, a woodwind band for adult beginners, ukulele groups, acoustic sessions and open mics. Easiest first, with the next date for each.">
 <link rel="canonical" href="https://mkbeta.co.uk/music/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MK Music">
-<meta property="og:title" content="Play music with other people in Milton Keynes">
+<meta property="og:title" content="Play or sing with others in Milton Keynes">
 <meta property="og:description" content="Groups and sessions you can turn up to, easiest first.">
 <meta property="og:url" content="https://mkbeta.co.uk/music/">
 <meta name="twitter:card" content="summary">
@@ -27,43 +27,83 @@
 
 <main id="main">
 <!-- Easiest first: how much of the room hears you on your own. Each li says when it meets, and music.js turns that into the next date.
-     data-week="4:1" is the first Thursday (0 Sunday to 6 Saturday, then which ones of the month; "0" alone is every Sunday). data-time is when it starts,
-     data-unsure a date nobody has confirmed. When you check them all again, change data-checked (the oldest check) and the dates in the note at the bottom. -->
+     data-week="4:1" is the first Thursday (0 Sunday to 6 Saturday, then which ones of the month; "0" alone is every Sunday). data-date is a single evening, gone once it's over.
+     data-time is when it starts, data-unsure a date nobody has confirmed, data-breaks one that stops for holidays. data-for is who it suits: the chips at the top.
+     When you check them all again, change data-checked (the oldest check) and the dates in the note at the bottom. -->
 <div class="top"><div class="wrap">
-<h1>Play music with other people</h1>
+<h1>Play or sing with other people</h1>
 <p class="lede">Around Milton Keynes. Easiest first.</p>
 </div></div>
 
 <div class="wrap" id="list" data-checked="2026-12-21">
 <p class="old" id="old" hidden></p>
+<fieldset class="play" id="play" hidden><legend class="legend">What do you play?</legend>
+<div class="chips">
+<label class="chip"><input type="checkbox" value="sing"><span>I sing</span></label>
+<label class="chip"><input type="checkbox" value="guitar"><span>Guitar</span></label>
+<label class="chip"><input type="checkbox" value="uke"><span>Ukulele</span></label>
+<label class="chip"><input type="checkbox" value="wind"><span>Flute, clarinet or sax</span></label>
+<label class="chip"><input type="checkbox" value="other"><span>Something else</span></label>
+<label class="chip"><input type="checkbox" value="new"><span>Nothing yet</span></label>
+</div></fieldset>
 
 <section aria-labelledby="h1"><h2 id="h1">Play along with everyone</h2>
-<p class="say">Ukulele groups that play from songbooks.</p>
+<p class="say">Everyone plays or sings at once.</p>
 <ul>
-<li data-week="4:1" data-time="13:30" data-ends="15:30" data-at="The Bull, Stony Stratford">
+<li data-for="sing new" data-week="2" data-time="19:30" data-ends="21:30" data-breaks data-at="the Church of the Servant King, Furzton">
+<p class="when">Tuesdays in term time, 7:30pm</p>
+<h3>Milton Keynes Community Choir</h3>
+<p>No audition, and you needn’t read music. Tell them you’re coming and they’ll look out for you. First visit free, then £65 a term.</p>
+<p class="where">Church of the Servant King, Dulverton Drive, Furzton, MK4 1NA. Get there for 7:15</p>
+<div class="do"><a href="https://www.miltonkeynescommunitychoir.org/dbpage.phppg=visit">Tell them you’re coming</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Church+of+the+Servant+King+Furzton+MK4+1NA">Map</a></div></li>
+<li data-for="wind" data-week="2" data-time="19:30" data-ends="21:30" data-breaks data-at="All Saints Church, Milton Keynes Village">
+<p class="when">Tuesdays in term time, 7:30pm</p>
+<h3>Concrete Calves Wind Band</h3>
+<p>Woodwind, for adults. Three notes is enough to start, and it goes up to about grade 5. Ask them the price, and check the place.</p>
+<p class="where">All Saints Church, Milton Keynes Village, MK10 9AF</p>
+<div class="do"><a href="https://concretecalves.co.uk/about-us/">Their page</a><a href="https://www.google.com/maps/search/?api=1&amp;query=All+Saints+Church+Milton+Keynes+Village+MK10+9AF">Map</a></div></li>
+<li data-for="guitar uke sing" data-date="2027-01-08" data-time="19:00" data-ends="22:00" data-at="Bucks Star Brewery, Stonebridge">
+<p class="when">Friday 8 January, 7pm</p>
+<h3>Acoustic Jam Night</h3>
+<p>More playing together than solos. Bring a couple of songs you love.</p>
+<p class="where">Bucks Star Brewery, 17 Twizel Close, Stonebridge, MK13 0DX</p>
+<div class="do"><a href="https://bucksstar.beer/event/%F0%9F%8E%B6-acoustic-jam-night-%F0%9F%8E%B6-by-bold-fusion/">Their page</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Bucks+Star+Brewery+MK13+0DX">Map</a></div></li>
+<li data-for="uke sing" data-week="4:1" data-time="13:30" data-ends="15:30" data-at="The Bull, Stony Stratford">
 <p class="when">First Thursday of the month, 1:30pm</p>
 <h3>Stony Ukulele Jam</h3>
 <p>Free singalong for any level. Bring a ukulele if you can. Learn two from their songbook before you go.</p>
 <p class="where">Stables Bar, The Bull Hotel, Stony Stratford, MK11 1AQ</p>
 <div class="do"><a href="https://www.facebook.com/groups/9775098915850736">Songbook, on Facebook</a><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Bull+Hotel+Stony+Stratford+MK11+1AQ">Map</a></div></li>
-<li data-week="3:2,4" data-at="The Green Man, Mursley">
+<li data-for="sing new" data-week="4" data-time="19:30" data-breaks data-at="the Methodist Hall, Stony Stratford">
+<p class="when">Most Thursdays, 7:30pm</p>
+<h3>Music Makers of MK</h3>
+<p>A choir that sings for fun. No audition. First visit free, then about £5 a time.</p>
+<p class="where">Methodist Hall, Silver Street, Stony Stratford, MK11 1JS</p>
+<div class="do"><a href="https://sites.google.com/site/musicmakersmk/">Their page</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Methodist+Hall+Silver+Street+Stony+Stratford+MK11+1JS">Map</a></div></li>
+<li data-for="uke new" data-week="3:2,4" data-at="The Green Man, Mursley">
 <p class="when">Second and fourth Wednesdays</p>
 <h3>D’Ukes Ukulele Club</h3>
 <p>Beginners welcome, with spare ukuleles to try. Ask them what time.</p>
 <p class="where">The Green Man, Mursley, 7 miles from the city centre</p>
 <div class="do"><a href="https://www.dukesukuleleclub.uk/">Their page</a><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Green+Man+Mursley">Map</a></div></li>
+<li data-for="wind other" data-week="1" data-time="20:00" data-ends="21:30" data-breaks data-at="the City Church, Central Milton Keynes">
+<p class="when">Mondays in term time, 8pm</p>
+<h3>Midsummer Players</h3>
+<p>An orchestra for adults, with no formal entry requirements. Ring them first.</p>
+<p class="where">City Church, Central Milton Keynes</p>
+<div class="do"><a href="https://amateurorchestras.org.uk/osouther.htm#:~:text=Midsummer%20Players">Their number</a><a href="https://www.google.com/maps/search/?api=1&amp;query=City+Church+Central+Milton+Keynes">Map</a></div></li>
 </ul></section>
 
 <section aria-labelledby="h2"><h2 id="h2">Take a turn, or just listen</h2>
 <p class="say">Any acoustic instrument, or your voice.</p>
 <ul>
-<li data-week="0" data-time="12:30" data-ends="15:00" data-at="the Vaults Bar, Stony Stratford" data-unsure="2027-01-03">
+<li data-for="sing guitar uke wind other" data-week="0" data-time="12:30" data-ends="15:00" data-at="the Vaults Bar, Stony Stratford" data-unsure="2027-01-03">
 <p class="when">Every Sunday, 12:30pm</p>
 <h3>Vaults Bar session</h3>
 <p>Free. It goes round the room, and anyone can lead a song.</p>
 <p class="where">Vaults Bar, The Bull Hotel, Stony Stratford, MK11 1AQ</p>
 <div class="do"><a href="https://thesongloft.com/vaults-sunday-session/">Their page</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Vaults+Bar+Stony+Stratford+MK11+1AQ">Map</a></div></li>
-<li data-week="4:2" data-time="20:30" data-ends="23:00" data-at="The Galleon, Old Wolverton">
+<li data-for="sing guitar uke wind other" data-week="4:2" data-time="20:30" data-ends="23:00" data-at="The Galleon, Old Wolverton">
 <p class="when">Second Thursday of the month, 8:30pm</p>
 <h3>The Galleon session</h3>
 <p>Come to play, sing or listen.</p>
@@ -74,13 +114,13 @@
 <section aria-labelledby="h3"><h2 id="h3">Get on a stage</h2>
 <p class="say">When you’re ready.</p>
 <ul>
-<li data-week="3" data-time="20:00" data-ends="23:00" data-at="The Craufurd Arms, Wolverton">
+<li data-for="sing guitar uke other" data-week="3" data-time="20:00" data-ends="23:00" data-at="The Craufurd Arms, Wolverton">
 <p class="when">Every Wednesday, 8pm</p>
 <h3>Craufurd Arms open mic</h3>
 <p>Free. Sign up on the night.</p>
 <p class="where">The Craufurd Arms, Wolverton</p>
 <div class="do"><a href="https://www.thecraufurdarms.com/gigs">Their page</a><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Craufurd+Arms+Wolverton">Map</a></div></li>
-<li data-week="5:1" data-time="20:00" data-ends="23:00" data-at="MK11, Kiln Farm" data-unsure="2027-01-01">
+<li data-for="sing" data-week="5:1" data-time="20:00" data-ends="23:00" data-at="MK11, Kiln Farm">
 <p class="when">First Friday of the month, 8pm</p>
 <h3>Band-e-oke</h3>
 <p>Sing with a live band. Free. Over 18s.</p>
@@ -89,13 +129,15 @@
 </ul></section>
 
 <section class="tips" aria-labelledby="h4"><h2 id="h4">First time?</h2>
-<p>Know two songs before you go. Get there early and tell whoever’s running it that it’s your first time. If you’d rather not walk in alone, ask a friend.</p>
+<p>Tell them you’re coming, or get there early and say it’s your first time. For a session, know two songs. If you’d rather not walk in alone, ask a friend.</p>
+<h2>Played for years?</h2>
+<p>More orchestras and bands near here, and how good you need to be. <a href="https://amateurorchestras.org.uk/osouther.htm">Amateur Orchestras UK’s list</a></p>
 <h2>Never played?</h2>
 <p data-until="2027-01-17T10:00">The Stables, in Wavendon, has Ukulele for beginners on Sunday 17 January at 10am, £40. <a href="https://stables.org/workshops-courses/ukulele-beginners-pt-1-2/">Book with them</a></p>
 <p data-from="2027-01-17T10:00" hidden>The Stables, in Wavendon, runs workshops for beginners. <a href="https://stables.org/whats-on/">See what’s on</a></p>
 </section>
 
-<p class="note">Other people run these, not MK Music, so check before you set off. They’re in pubs and bars: if you’re under 18, ask them first. Checked 21 to 30 December 2026.</p>
+<p class="note">Other people run these, not MK Music, so check before you set off. Most are in pubs or bars, and some are only for adults: if you’re under 18, ask first. Checked 21 December 2026 to 2 January 2027.</p>
 <p class="note"><a href="../feedback/?about=Music">Been to one, or want something else? Tell us</a></p>
 </div>
 </main>

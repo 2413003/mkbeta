@@ -4,7 +4,11 @@
 .top { background: var(--brass); padding: 32px 0 36px; }
 h1 { font-size: clamp(38px, 10.4vw, 76px); letter-spacing: -.04em; line-height: 1.02; max-width: 11em; }
 .lede { margin-top: 14px; font-size: clamp(18px, 2.1vw, 22px); line-height: 1.42; }
+.play { margin-top: 28px; }
+.legend { margin-bottom: 10px; font: 700 18px/1.35 var(--font); }
+.chip span { min-height: 48px; }
 #list section { margin-top: 44px; }
+#list [hidden] { display: none; }
 #list h2 { font-size: clamp(26px, 3.6vw, 36px); }
 .say { margin-top: 6px; color: var(--mute); }
 #list ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 12px; margin-top: 16px; }
@@ -26,4 +30,4 @@ h1 { font-size: clamp(38px, 10.4vw, 76px); letter-spacing: -.04em; line-height: 
 .note a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); }
 .old { margin-top: 24px; padding: 16px 18px; border-radius: 18px; background: #fff3d6; font-weight: 600; }
 .foot { margin-top: 48px; }
-@media (min-width: 768px) { .top { padding: 56px 0 60px; } #list section { margin-top: 60px; } #list li { padding: 24px 24px 14px; } }
+@media (min-width: 768px) { .top { padding: 56px 0 60px; } .play { margin-top: 40px; } #list section { margin-top: 60px; } #list li { padding: 24px 24px 14px; } }
